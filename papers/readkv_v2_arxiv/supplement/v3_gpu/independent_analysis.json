@@ -1,0 +1,3085 @@
+{
+  "source": ".worktrees\\gpu-v3",
+  "note": "recomputed from scores.jsonl; no GPU and no new data",
+  "E1": {
+    "A_0": {
+      "legacy_bundle": {
+        "run": "v3_E1_A_legacy_bundle_s0",
+        "data_task_change": false,
+        "train_hash": "81da04a041a4e7757caa02e502c10ca9a9236d7f98da5419fb226ca95a02b00a",
+        "val_hash": "19e9839e4e27b584c53d30242411ab14a659ac5cc487849b205928f5caa3c595",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.816667,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.483333,
+          "ecf_mean": 5.363281,
+          "ecf_family_equal": [
+            5.319615,
+            2.889852,
+            7.534682
+          ],
+          "ecf_sample_weighted": [
+            5.363281,
+            2.92496,
+            7.526537
+          ],
+          "ecf_pair": [
+            5.363281,
+            4.370814,
+            6.372923
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.333333,
+          "L_family": [
+            0.333333,
+            0.051724,
+            0.566667
+          ],
+          "L_pair": [
+            0.333333,
+            0.166667,
+            0.483333
+          ]
+        }
+      },
+      "dedup_only": {
+        "run": "v3_E1_A_dedup_only_s0",
+        "data_task_change": false,
+        "train_hash": "81da04a041a4e7757caa02e502c10ca9a9236d7f98da5419fb226ca95a02b00a",
+        "val_hash": "19e9839e4e27b584c53d30242411ab14a659ac5cc487849b205928f5caa3c595",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.816667,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.483333,
+          "ecf_mean": 5.363281,
+          "ecf_family_equal": [
+            5.319615,
+            2.889852,
+            7.534682
+          ],
+          "ecf_sample_weighted": [
+            5.363281,
+            2.92496,
+            7.526537
+          ],
+          "ecf_pair": [
+            5.363281,
+            4.370814,
+            6.372923
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.333333,
+          "L_family": [
+            0.333333,
+            0.051724,
+            0.566667
+          ],
+          "L_pair": [
+            0.333333,
+            0.166667,
+            0.483333
+          ]
+        }
+      },
+      "entity_disjoint_only": {
+        "run": "v3_E1_A_entity_disjoint_only_s0",
+        "data_task_change": false,
+        "train_hash": "81da04a041a4e7757caa02e502c10ca9a9236d7f98da5419fb226ca95a02b00a",
+        "val_hash": "19e9839e4e27b584c53d30242411ab14a659ac5cc487849b205928f5caa3c595",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.816667,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.483333,
+          "ecf_mean": 5.363281,
+          "ecf_family_equal": [
+            5.319615,
+            2.889852,
+            7.534682
+          ],
+          "ecf_sample_weighted": [
+            5.363281,
+            2.92496,
+            7.526537
+          ],
+          "ecf_pair": [
+            5.363281,
+            4.370814,
+            6.372923
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.333333,
+          "L_family": [
+            0.333333,
+            0.051724,
+            0.566667
+          ],
+          "L_pair": [
+            0.333333,
+            0.166667,
+            0.483333
+          ]
+        }
+      },
+      "template_disjoint_only": {
+        "run": "v3_E1_A_template_disjoint_only_s0",
+        "data_task_change": false,
+        "train_hash": "81da04a041a4e7757caa02e502c10ca9a9236d7f98da5419fb226ca95a02b00a",
+        "val_hash": "19e9839e4e27b584c53d30242411ab14a659ac5cc487849b205928f5caa3c595",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.816667,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.483333,
+          "ecf_mean": 5.363281,
+          "ecf_family_equal": [
+            5.319615,
+            2.889852,
+            7.534682
+          ],
+          "ecf_sample_weighted": [
+            5.363281,
+            2.92496,
+            7.526537
+          ],
+          "ecf_pair": [
+            5.363281,
+            4.370814,
+            6.372923
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.333333,
+          "L_family": [
+            0.333333,
+            0.051724,
+            0.566667
+          ],
+          "L_pair": [
+            0.333333,
+            0.166667,
+            0.483333
+          ]
+        }
+      },
+      "fully_repaired": {
+        "run": "v3_E1_A_fully_repaired_s0",
+        "data_task_change": false,
+        "train_hash": "9b03522746825f3fe0794c7f62ec7b1fb430f46734bb175b90a55a788d91e953",
+        "val_hash": "19e9839e4e27b584c53d30242411ab14a659ac5cc487849b205928f5caa3c595",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.816667,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.416667,
+          "ecf_mean": 7.05634,
+          "ecf_family_equal": [
+            6.979248,
+            3.602474,
+            10.157846
+          ],
+          "ecf_sample_weighted": [
+            7.05634,
+            3.687174,
+            10.203954
+          ],
+          "ecf_pair": [
+            7.05634,
+            5.660727,
+            8.47648
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.4,
+          "L_family": [
+            0.4,
+            0.186441,
+            0.612903
+          ],
+          "L_pair": [
+            0.4,
+            0.25,
+            0.55
+          ]
+        }
+      }
+    },
+    "A_1": {
+      "legacy_bundle": {
+        "run": "v3_E1_A_legacy_bundle_s1",
+        "data_task_change": false,
+        "train_hash": "7385245c6b2db4e4f78abc837aaa31817cd7025eaa23dc099b2dc92c9f4a793e",
+        "val_hash": "b4f9587fc7e28a780b923c7e4a3e1aec96ddf6cde3c63a50fd0cc4b8423e7921",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.9,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.633333,
+          "ecf_mean": 6.320312,
+          "ecf_family_equal": [
+            6.234515,
+            3.427455,
+            8.83374
+          ],
+          "ecf_sample_weighted": [
+            6.320312,
+            3.467315,
+            8.883525
+          ],
+          "ecf_pair": [
+            6.320312,
+            5.252845,
+            7.382331
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.266667,
+          "L_family": [
+            0.266667,
+            0.084746,
+            0.459016
+          ],
+          "L_pair": [
+            0.266667,
+            0.15,
+            0.383333
+          ]
+        }
+      },
+      "dedup_only": {
+        "run": "v3_E1_A_dedup_only_s1",
+        "data_task_change": false,
+        "train_hash": "94fc68b17b1a25ab3fc51ef7d62279a19a2265fa0342e910338c4e91a79d6e46",
+        "val_hash": "b4f9587fc7e28a780b923c7e4a3e1aec96ddf6cde3c63a50fd0cc4b8423e7921",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.9,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.633333,
+          "ecf_mean": 6.328646,
+          "ecf_family_equal": [
+            6.242362,
+            3.441248,
+            8.841394
+          ],
+          "ecf_sample_weighted": [
+            6.328646,
+            3.474398,
+            8.891099
+          ],
+          "ecf_pair": [
+            6.328646,
+            5.257005,
+            7.397402
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.266667,
+          "L_family": [
+            0.266667,
+            0.084746,
+            0.459016
+          ],
+          "L_pair": [
+            0.266667,
+            0.15,
+            0.383333
+          ]
+        }
+      },
+      "entity_disjoint_only": {
+        "run": "v3_E1_A_entity_disjoint_only_s1",
+        "data_task_change": false,
+        "train_hash": "7385245c6b2db4e4f78abc837aaa31817cd7025eaa23dc099b2dc92c9f4a793e",
+        "val_hash": "b4f9587fc7e28a780b923c7e4a3e1aec96ddf6cde3c63a50fd0cc4b8423e7921",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.9,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.633333,
+          "ecf_mean": 6.320312,
+          "ecf_family_equal": [
+            6.234515,
+            3.427455,
+            8.83374
+          ],
+          "ecf_sample_weighted": [
+            6.320312,
+            3.467315,
+            8.883525
+          ],
+          "ecf_pair": [
+            6.320312,
+            5.252845,
+            7.382331
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.266667,
+          "L_family": [
+            0.266667,
+            0.084746,
+            0.459016
+          ],
+          "L_pair": [
+            0.266667,
+            0.15,
+            0.383333
+          ]
+        }
+      },
+      "template_disjoint_only": {
+        "run": "v3_E1_A_template_disjoint_only_s1",
+        "data_task_change": false,
+        "train_hash": "7385245c6b2db4e4f78abc837aaa31817cd7025eaa23dc099b2dc92c9f4a793e",
+        "val_hash": "b4f9587fc7e28a780b923c7e4a3e1aec96ddf6cde3c63a50fd0cc4b8423e7921",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.9,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.633333,
+          "ecf_mean": 6.320312,
+          "ecf_family_equal": [
+            6.234515,
+            3.427455,
+            8.83374
+          ],
+          "ecf_sample_weighted": [
+            6.320312,
+            3.467315,
+            8.883525
+          ],
+          "ecf_pair": [
+            6.320312,
+            5.252845,
+            7.382331
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.266667,
+          "L_family": [
+            0.266667,
+            0.084746,
+            0.459016
+          ],
+          "L_pair": [
+            0.266667,
+            0.15,
+            0.383333
+          ]
+        }
+      },
+      "fully_repaired": {
+        "run": "v3_E1_A_fully_repaired_s1",
+        "data_task_change": false,
+        "train_hash": "024a69e9f35c777ad1030227eed37ef8f3dd43a82fb0a905a569e9150a37633f",
+        "val_hash": "b4f9587fc7e28a780b923c7e4a3e1aec96ddf6cde3c63a50fd0cc4b8423e7921",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.9,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.416667,
+          "ecf_mean": 7.60223,
+          "ecf_family_equal": [
+            7.513748,
+            3.840865,
+            10.800044
+          ],
+          "ecf_sample_weighted": [
+            7.60223,
+            3.89377,
+            10.764485
+          ],
+          "ecf_pair": [
+            7.60223,
+            6.234692,
+            8.973517
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.483333,
+          "L_family": [
+            0.483333,
+            0.305085,
+            0.650794
+          ],
+          "L_pair": [
+            0.483333,
+            0.35,
+            0.616667
+          ]
+        }
+      }
+    },
+    "A_2": {
+      "legacy_bundle": {
+        "run": "v3_E1_A_legacy_bundle_s2",
+        "data_task_change": false,
+        "train_hash": "3ad49eea2a41ff0e0ffd516b0fb1b8dc5282dce9a8336d7f371bf28adc97bb11",
+        "val_hash": "5633a8bf052f33c44ec694704baef64c96898a1548fc313abc2fb537a5e5b475",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.8,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.483333,
+          "ecf_mean": 6.426172,
+          "ecf_family_equal": [
+            6.365705,
+            3.753261,
+            8.863809
+          ],
+          "ecf_sample_weighted": [
+            6.426172,
+            3.827467,
+            8.86104
+          ],
+          "ecf_pair": [
+            6.426172,
+            5.292542,
+            7.56277
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.316667,
+          "L_family": [
+            0.316667,
+            0.103448,
+            0.517241
+          ],
+          "L_pair": [
+            0.316667,
+            0.166667,
+            0.466667
+          ]
+        }
+      },
+      "dedup_only": {
+        "run": "v3_E1_A_dedup_only_s2",
+        "data_task_change": false,
+        "train_hash": "3ad49eea2a41ff0e0ffd516b0fb1b8dc5282dce9a8336d7f371bf28adc97bb11",
+        "val_hash": "5633a8bf052f33c44ec694704baef64c96898a1548fc313abc2fb537a5e5b475",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.8,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.483333,
+          "ecf_mean": 6.426172,
+          "ecf_family_equal": [
+            6.365705,
+            3.753261,
+            8.863809
+          ],
+          "ecf_sample_weighted": [
+            6.426172,
+            3.827467,
+            8.86104
+          ],
+          "ecf_pair": [
+            6.426172,
+            5.292542,
+            7.56277
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.316667,
+          "L_family": [
+            0.316667,
+            0.103448,
+            0.517241
+          ],
+          "L_pair": [
+            0.316667,
+            0.166667,
+            0.466667
+          ]
+        }
+      },
+      "entity_disjoint_only": {
+        "run": "v3_E1_A_entity_disjoint_only_s2",
+        "data_task_change": false,
+        "train_hash": "3ad49eea2a41ff0e0ffd516b0fb1b8dc5282dce9a8336d7f371bf28adc97bb11",
+        "val_hash": "5633a8bf052f33c44ec694704baef64c96898a1548fc313abc2fb537a5e5b475",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.8,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.483333,
+          "ecf_mean": 6.426172,
+          "ecf_family_equal": [
+            6.365705,
+            3.753261,
+            8.863809
+          ],
+          "ecf_sample_weighted": [
+            6.426172,
+            3.827467,
+            8.86104
+          ],
+          "ecf_pair": [
+            6.426172,
+            5.292542,
+            7.56277
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.316667,
+          "L_family": [
+            0.316667,
+            0.103448,
+            0.517241
+          ],
+          "L_pair": [
+            0.316667,
+            0.166667,
+            0.466667
+          ]
+        }
+      },
+      "template_disjoint_only": {
+        "run": "v3_E1_A_template_disjoint_only_s2",
+        "data_task_change": false,
+        "train_hash": "3ad49eea2a41ff0e0ffd516b0fb1b8dc5282dce9a8336d7f371bf28adc97bb11",
+        "val_hash": "5633a8bf052f33c44ec694704baef64c96898a1548fc313abc2fb537a5e5b475",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.8,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.483333,
+          "ecf_mean": 6.426172,
+          "ecf_family_equal": [
+            6.365705,
+            3.753261,
+            8.863809
+          ],
+          "ecf_sample_weighted": [
+            6.426172,
+            3.827467,
+            8.86104
+          ],
+          "ecf_pair": [
+            6.426172,
+            5.292542,
+            7.56277
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.316667,
+          "L_family": [
+            0.316667,
+            0.103448,
+            0.517241
+          ],
+          "L_pair": [
+            0.316667,
+            0.166667,
+            0.466667
+          ]
+        }
+      },
+      "fully_repaired": {
+        "run": "v3_E1_A_fully_repaired_s2",
+        "data_task_change": false,
+        "train_hash": "53258777ab214fb9226b85389673672c9c4b1b17c8cb9d07cf1a97beddcf3e6e",
+        "val_hash": "5633a8bf052f33c44ec694704baef64c96898a1548fc313abc2fb537a5e5b475",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.8,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.4,
+          "ecf_mean": 8.430423,
+          "ecf_family_equal": [
+            8.379439,
+            5.158434,
+            11.476953
+          ],
+          "ecf_sample_weighted": [
+            8.430423,
+            5.268373,
+            11.427757
+          ],
+          "ecf_pair": [
+            8.430423,
+            6.989635,
+            9.868241
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.4,
+          "L_family": [
+            0.4,
+            0.2,
+            0.590164
+          ],
+          "L_pair": [
+            0.4,
+            0.25,
+            0.533333
+          ]
+        }
+      }
+    },
+    "B_0": {
+      "legacy_bundle": {
+        "run": "v3_E1_B_legacy_bundle_s0",
+        "data_task_change": false,
+        "train_hash": "9b03522746825f3fe0794c7f62ec7b1fb430f46734bb175b90a55a788d91e953",
+        "val_hash": "24a5077bec11657c70d8eeddeed6fbe4871253d6d141daf16989903d1ebccaaa",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.683333,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.35,
+          "ecf_mean": 4.907284,
+          "ecf_family_equal": [
+            4.874956,
+            2.784347,
+            6.786313
+          ],
+          "ecf_sample_weighted": [
+            4.907284,
+            2.822656,
+            6.79278
+          ],
+          "ecf_pair": [
+            4.907284,
+            3.980716,
+            5.835308
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.333333,
+          "L_family": [
+            0.333333,
+            0.137931,
+            0.508475
+          ],
+          "L_pair": [
+            0.333333,
+            0.216667,
+            0.45
+          ]
+        }
+      },
+      "dedup_only": {
+        "run": "v3_E1_B_dedup_only_s0",
+        "data_task_change": false,
+        "train_hash": "9b03522746825f3fe0794c7f62ec7b1fb430f46734bb175b90a55a788d91e953",
+        "val_hash": "24a5077bec11657c70d8eeddeed6fbe4871253d6d141daf16989903d1ebccaaa",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.683333,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.35,
+          "ecf_mean": 4.907284,
+          "ecf_family_equal": [
+            4.874956,
+            2.784347,
+            6.786313
+          ],
+          "ecf_sample_weighted": [
+            4.907284,
+            2.822656,
+            6.79278
+          ],
+          "ecf_pair": [
+            4.907284,
+            3.980716,
+            5.835308
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.333333,
+          "L_family": [
+            0.333333,
+            0.137931,
+            0.508475
+          ],
+          "L_pair": [
+            0.333333,
+            0.216667,
+            0.45
+          ]
+        }
+      },
+      "entity_disjoint_only": {
+        "run": "v3_E1_B_entity_disjoint_only_s0_r2",
+        "data_task_change": false,
+        "train_hash": "9b03522746825f3fe0794c7f62ec7b1fb430f46734bb175b90a55a788d91e953",
+        "val_hash": "1f0fdae041261fa7c79a0ce71b7724eeef0b65783cbe79fbef210714004af254",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.15,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.116667,
+          "ecf_mean": 0.621065,
+          "ecf_family_equal": [
+            0.665427,
+            0.0,
+            1.541173
+          ],
+          "ecf_sample_weighted": [
+            0.621065,
+            0.0,
+            1.488029
+          ],
+          "ecf_pair": [
+            0.621065,
+            0.334276,
+            0.93155
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.033333,
+          "L_family": [
+            0.033333,
+            0.0,
+            0.103448
+          ],
+          "L_pair": [
+            0.033333,
+            0.0,
+            0.083333
+          ]
+        }
+      },
+      "template_disjoint_only": {
+        "run": "v3_E1_B_template_disjoint_only_s0_r2",
+        "data_task_change": false,
+        "train_hash": "9b03522746825f3fe0794c7f62ec7b1fb430f46734bb175b90a55a788d91e953",
+        "val_hash": "d92225e4eddd40ea949ce59e33a941488f6e732172e33719ad34e2d5afd03a63",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.683333,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.416667,
+          "ecf_mean": 5.38806,
+          "ecf_family_equal": [
+            5.294165,
+            3.16973,
+            7.348793
+          ],
+          "ecf_sample_weighted": [
+            5.38806,
+            3.270714,
+            7.423335
+          ],
+          "ecf_pair": [
+            5.38806,
+            4.342764,
+            6.47295
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.266667,
+          "L_family": [
+            0.266667,
+            0.033333,
+            0.467742
+          ],
+          "L_pair": [
+            0.266667,
+            0.133333,
+            0.4
+          ]
+        }
+      },
+      "fully_repaired": {
+        "run": "v3_E1_B_fully_repaired_s0",
+        "data_task_change": false,
+        "train_hash": "9b03522746825f3fe0794c7f62ec7b1fb430f46734bb175b90a55a788d91e953",
+        "val_hash": "19e9839e4e27b584c53d30242411ab14a659ac5cc487849b205928f5caa3c595",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.816667,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.416667,
+          "ecf_mean": 7.05634,
+          "ecf_family_equal": [
+            6.979248,
+            3.602474,
+            10.157846
+          ],
+          "ecf_sample_weighted": [
+            7.05634,
+            3.687174,
+            10.203954
+          ],
+          "ecf_pair": [
+            7.05634,
+            5.660727,
+            8.47648
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.4,
+          "L_family": [
+            0.4,
+            0.186441,
+            0.612903
+          ],
+          "L_pair": [
+            0.4,
+            0.25,
+            0.55
+          ]
+        }
+      }
+    },
+    "B_1": {
+      "legacy_bundle": {
+        "run": "v3_E1_B_legacy_bundle_s1",
+        "data_task_change": false,
+        "train_hash": "024a69e9f35c777ad1030227eed37ef8f3dd43a82fb0a905a569e9150a37633f",
+        "val_hash": "6f5c2b553832bdb2e03dd56ab39a7e6b2a6e4b5ec726448692f9fae1ebb849ff",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.6,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.3,
+          "ecf_mean": 5.094727,
+          "ecf_family_equal": [
+            5.03217,
+            3.048741,
+            6.953382
+          ],
+          "ecf_sample_weighted": [
+            5.094727,
+            3.148987,
+            6.98861
+          ],
+          "ecf_pair": [
+            5.094727,
+            4.16731,
+            6.066233
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.3,
+          "L_family": [
+            0.3,
+            0.068966,
+            0.516667
+          ],
+          "L_pair": [
+            0.3,
+            0.166667,
+            0.433333
+          ]
+        }
+      },
+      "dedup_only": {
+        "run": "v3_E1_B_dedup_only_s1",
+        "data_task_change": false,
+        "train_hash": "024a69e9f35c777ad1030227eed37ef8f3dd43a82fb0a905a569e9150a37633f",
+        "val_hash": "6f5c2b553832bdb2e03dd56ab39a7e6b2a6e4b5ec726448692f9fae1ebb849ff",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.6,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.3,
+          "ecf_mean": 5.094727,
+          "ecf_family_equal": [
+            5.03217,
+            3.048741,
+            6.953382
+          ],
+          "ecf_sample_weighted": [
+            5.094727,
+            3.148987,
+            6.98861
+          ],
+          "ecf_pair": [
+            5.094727,
+            4.16731,
+            6.066233
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.3,
+          "L_family": [
+            0.3,
+            0.068966,
+            0.516667
+          ],
+          "L_pair": [
+            0.3,
+            0.166667,
+            0.433333
+          ]
+        }
+      },
+      "entity_disjoint_only": {
+        "run": "v3_E1_B_entity_disjoint_only_s1_r2",
+        "data_task_change": false,
+        "train_hash": "024a69e9f35c777ad1030227eed37ef8f3dd43a82fb0a905a569e9150a37633f",
+        "val_hash": "4c60f81d49501bc2e330ef7d50ad27b5748cd950c033a50f36fd9513f5e75cc9",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.166667,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.133333,
+          "ecf_mean": 0.850684,
+          "ecf_family_equal": [
+            0.911447,
+            0.0,
+            2.149344
+          ],
+          "ecf_sample_weighted": [
+            0.850684,
+            0.0,
+            2.075229
+          ],
+          "ecf_pair": [
+            0.850684,
+            0.439053,
+            1.323245
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.033333,
+          "L_family": [
+            0.033333,
+            0.0,
+            0.103448
+          ],
+          "L_pair": [
+            0.033333,
+            0.0,
+            0.083333
+          ]
+        }
+      },
+      "template_disjoint_only": {
+        "run": "v3_E1_B_template_disjoint_only_s1_r2",
+        "data_task_change": false,
+        "train_hash": "024a69e9f35c777ad1030227eed37ef8f3dd43a82fb0a905a569e9150a37633f",
+        "val_hash": "008c9da6817fd463a2898b4a0e44e410e5598eb62b662cf2e48c5172b7b50920",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.633333,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.4,
+          "ecf_mean": 5.278646,
+          "ecf_family_equal": [
+            5.206992,
+            3.167278,
+            7.236042
+          ],
+          "ecf_sample_weighted": [
+            5.278646,
+            3.275427,
+            7.249573
+          ],
+          "ecf_pair": [
+            5.278646,
+            4.260434,
+            6.365172
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.233333,
+          "L_family": [
+            0.233333,
+            0.0,
+            0.448276
+          ],
+          "L_pair": [
+            0.233333,
+            0.1,
+            0.366667
+          ]
+        }
+      },
+      "fully_repaired": {
+        "run": "v3_E1_B_fully_repaired_s1",
+        "data_task_change": false,
+        "train_hash": "024a69e9f35c777ad1030227eed37ef8f3dd43a82fb0a905a569e9150a37633f",
+        "val_hash": "b4f9587fc7e28a780b923c7e4a3e1aec96ddf6cde3c63a50fd0cc4b8423e7921",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.9,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.416667,
+          "ecf_mean": 7.60223,
+          "ecf_family_equal": [
+            7.513748,
+            3.840865,
+            10.800044
+          ],
+          "ecf_sample_weighted": [
+            7.60223,
+            3.89377,
+            10.764485
+          ],
+          "ecf_pair": [
+            7.60223,
+            6.234692,
+            8.973517
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.483333,
+          "L_family": [
+            0.483333,
+            0.305085,
+            0.650794
+          ],
+          "L_pair": [
+            0.483333,
+            0.35,
+            0.616667
+          ]
+        }
+      }
+    },
+    "B_2": {
+      "legacy_bundle": {
+        "run": "v3_E1_B_legacy_bundle_s2",
+        "data_task_change": false,
+        "train_hash": "53258777ab214fb9226b85389673672c9c4b1b17c8cb9d07cf1a97beddcf3e6e",
+        "val_hash": "df24f7cf9d6fae8ce2e8a7af9b2a68aefe040a447534d30119aed99cd7f0c759",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.65,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.383333,
+          "ecf_mean": 5.113346,
+          "ecf_family_equal": [
+            5.08347,
+            2.987311,
+            7.235692
+          ],
+          "ecf_sample_weighted": [
+            5.113346,
+            3.055094,
+            7.198325
+          ],
+          "ecf_pair": [
+            5.113346,
+            4.129408,
+            6.118398
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.266667,
+          "L_family": [
+            0.266667,
+            0.08617,
+            0.438649
+          ],
+          "L_pair": [
+            0.266667,
+            0.15,
+            0.383333
+          ]
+        }
+      },
+      "dedup_only": {
+        "run": "v3_E1_B_dedup_only_s2",
+        "data_task_change": false,
+        "train_hash": "53258777ab214fb9226b85389673672c9c4b1b17c8cb9d07cf1a97beddcf3e6e",
+        "val_hash": "df24f7cf9d6fae8ce2e8a7af9b2a68aefe040a447534d30119aed99cd7f0c759",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.65,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.383333,
+          "ecf_mean": 5.113346,
+          "ecf_family_equal": [
+            5.08347,
+            2.987311,
+            7.235692
+          ],
+          "ecf_sample_weighted": [
+            5.113346,
+            3.055094,
+            7.198325
+          ],
+          "ecf_pair": [
+            5.113346,
+            4.129408,
+            6.118398
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.266667,
+          "L_family": [
+            0.266667,
+            0.08617,
+            0.438649
+          ],
+          "L_pair": [
+            0.266667,
+            0.15,
+            0.383333
+          ]
+        }
+      },
+      "entity_disjoint_only": {
+        "run": "v3_E1_B_entity_disjoint_only_s2_r2",
+        "data_task_change": false,
+        "train_hash": "53258777ab214fb9226b85389673672c9c4b1b17c8cb9d07cf1a97beddcf3e6e",
+        "val_hash": "9f87de4f6eddb9cdb959740dec3acf4b5afbfd34f3ec705c286510baeb49c3bd",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.15,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.116667,
+          "ecf_mean": 0.878255,
+          "ecf_family_equal": [
+            0.940988,
+            0.0,
+            2.248326
+          ],
+          "ecf_sample_weighted": [
+            0.878255,
+            0.0,
+            2.145922
+          ],
+          "ecf_pair": [
+            0.878255,
+            0.464316,
+            1.34512
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.033333,
+          "L_family": [
+            0.033333,
+            0.0,
+            0.103448
+          ],
+          "L_pair": [
+            0.033333,
+            0.0,
+            0.083333
+          ]
+        }
+      },
+      "template_disjoint_only": {
+        "run": "v3_E1_B_template_disjoint_only_s2_r2",
+        "data_task_change": false,
+        "train_hash": "53258777ab214fb9226b85389673672c9c4b1b17c8cb9d07cf1a97beddcf3e6e",
+        "val_hash": "0e7875a5e9fa78b4372ab942dfe9e4b813fc232e8418bbd017e173d12ab37257",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.683333,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.433333,
+          "ecf_mean": 5.236816,
+          "ecf_family_equal": [
+            5.192226,
+            3.158796,
+            7.154787
+          ],
+          "ecf_sample_weighted": [
+            5.236816,
+            3.229036,
+            7.155016
+          ],
+          "ecf_pair": [
+            5.236816,
+            4.220117,
+            6.269527
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.25,
+          "L_family": [
+            0.25,
+            0.016949,
+            0.466667
+          ],
+          "L_pair": [
+            0.25,
+            0.116667,
+            0.383333
+          ]
+        }
+      },
+      "fully_repaired": {
+        "run": "v3_E1_B_fully_repaired_s2",
+        "data_task_change": false,
+        "train_hash": "53258777ab214fb9226b85389673672c9c4b1b17c8cb9d07cf1a97beddcf3e6e",
+        "val_hash": "5633a8bf052f33c44ec694704baef64c96898a1548fc313abc2fb537a5e5b475",
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.8,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.4,
+          "ecf_mean": 8.430423,
+          "ecf_family_equal": [
+            8.379439,
+            5.158434,
+            11.476953
+          ],
+          "ecf_sample_weighted": [
+            8.430423,
+            5.268373,
+            11.427757
+          ],
+          "ecf_pair": [
+            8.430423,
+            6.989635,
+            9.868241
+          ]
+        },
+        "L": {
+          "n": 60,
+          "families": 8,
+          "L": 0.4,
+          "L_family": [
+            0.4,
+            0.2,
+            0.590164
+          ],
+          "L_pair": [
+            0.4,
+            0.25,
+            0.533333
+          ]
+        }
+      }
+    }
+  },
+  "E2": {
+    "cells": {
+      "affine_0": {
+        "n": 300,
+        "families": 16,
+        "dual": 0.28,
+        "ecf_family_equal": [
+          8.455207,
+          6.381617,
+          10.300163
+        ],
+        "ecf_sample_weighted": [
+          8.500661,
+          6.469263,
+          10.314734
+        ],
+        "ecf_pair": [
+          8.500661,
+          7.94038,
+          9.070618
+        ],
+        "metric_ecf_mean": 8.500660807291666
+      },
+      "affine_1": {
+        "n": 300,
+        "families": 16,
+        "dual": 0.366667,
+        "ecf_family_equal": [
+          7.99934,
+          5.941075,
+          9.828485
+        ],
+        "ecf_sample_weighted": [
+          8.044519,
+          6.01409,
+          9.842893
+        ],
+        "ecf_pair": [
+          8.044519,
+          7.486447,
+          8.587969
+        ],
+        "metric_ecf_mean": 8.044518737792968
+      },
+      "affine_2": {
+        "n": 300,
+        "families": 16,
+        "dual": 0.32,
+        "ecf_family_equal": [
+          8.348096,
+          6.298197,
+          10.157886
+        ],
+        "ecf_sample_weighted": [
+          8.393978,
+          6.371956,
+          10.174408
+        ],
+        "ecf_pair": [
+          8.393978,
+          7.855007,
+          8.915629
+        ],
+        "metric_ecf_mean": 8.393978373209636
+      },
+      "kd_only_0": {
+        "n": 300,
+        "families": 16,
+        "dual": 0.763333,
+        "ecf_family_equal": [
+          6.976162,
+          5.2657,
+          8.503735
+        ],
+        "ecf_sample_weighted": [
+          7.016887,
+          5.336837,
+          8.51375
+        ],
+        "ecf_pair": [
+          7.016887,
+          6.598909,
+          7.425093
+        ],
+        "metric_ecf_mean": 7.016886800130209
+      },
+      "kd_only_1": {
+        "n": 300,
+        "families": 16,
+        "dual": 0.593333,
+        "ecf_family_equal": [
+          7.241227,
+          5.44797,
+          8.796935
+        ],
+        "ecf_sample_weighted": [
+          7.283379,
+          5.515152,
+          8.808295
+        ],
+        "ecf_pair": [
+          7.283379,
+          6.845773,
+          7.704269
+        ],
+        "metric_ecf_mean": 7.28337890625
+      },
+      "kd_only_2": {
+        "n": 300,
+        "families": 16,
+        "dual": 0.666667,
+        "ecf_family_equal": [
+          7.338277,
+          5.560845,
+          8.910375
+        ],
+        "ecf_sample_weighted": [
+          7.381352,
+          5.622733,
+          8.922402
+        ],
+        "ecf_pair": [
+          7.381352,
+          6.951141,
+          7.794259
+        ],
+        "metric_ecf_mean": 7.381351725260417
+      }
+    },
+    "paired_affine_minus_kd": {
+      "0": {
+        "n": 300,
+        "families": 16,
+        "affine_minus_kd_ecf_family": [
+          1.479044,
+          -1.01534,
+          3.974368
+        ],
+        "affine_minus_kd_dual_family": [
+          -0.481542,
+          -0.631944,
+          -0.315968
+        ]
+      },
+      "1": {
+        "n": 300,
+        "families": 16,
+        "affine_minus_kd_ecf_family": [
+          0.758113,
+          -1.863785,
+          3.334253
+        ],
+        "affine_minus_kd_dual_family": [
+          -0.226608,
+          -0.336084,
+          -0.115132
+        ]
+      },
+      "2": {
+        "n": 300,
+        "families": 16,
+        "affine_minus_kd_ecf_family": [
+          1.009819,
+          -1.583652,
+          3.551145
+        ],
+        "affine_minus_kd_dual_family": [
+          -0.345577,
+          -0.487025,
+          -0.198648
+        ]
+      }
+    }
+  },
+  "E5": {
+    "0": {
+      "arms": {
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.816667,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.15,
+          "ecf_mean": 6.985417,
+          "ecf_family_equal": [
+            6.976074,
+            3.908691,
+            9.922583
+          ],
+          "ecf_sample_weighted": [
+            6.985417,
+            4.00099,
+            9.881346
+          ],
+          "ecf_pair": [
+            6.985417,
+            5.810937,
+            8.124479
+          ]
+        },
+        "k_only": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.733333,
+          "ecf_mean": 4.157292,
+          "ecf_family_equal": [
+            4.164062,
+            2.080448,
+            6.288316
+          ],
+          "ecf_sample_weighted": [
+            4.157292,
+            2.150387,
+            6.23108
+          ],
+          "ecf_pair": [
+            4.157292,
+            3.302083,
+            5.033359
+          ]
+        },
+        "v_only": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.316667,
+          "ecf_mean": 6.51875,
+          "ecf_family_equal": [
+            6.50014,
+            3.72492,
+            9.179269
+          ],
+          "ecf_sample_weighted": [
+            6.51875,
+            3.800847,
+            9.136693
+          ],
+          "ecf_pair": [
+            6.51875,
+            5.440625,
+            7.573958
+          ]
+        },
+        "control:mismatch": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.133333,
+          "ecf_mean": 7.274479,
+          "ecf_family_equal": [
+            7.254046,
+            4.173661,
+            10.222171
+          ],
+          "ecf_sample_weighted": [
+            7.274479,
+            4.273519,
+            10.203125
+          ],
+          "ecf_pair": [
+            7.274479,
+            6.098945,
+            8.454701
+          ]
+        },
+        "control:zero": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.116667,
+          "ecf_mean": 7.125,
+          "ecf_family_equal": [
+            7.106445,
+            4.040039,
+            10.110229
+          ],
+          "ecf_sample_weighted": [
+            7.125,
+            4.109263,
+            10.069353
+          ],
+          "ecf_pair": [
+            7.125,
+            5.943724,
+            8.285469
+          ]
+        },
+        "control:random": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.25,
+          "ecf_mean": 7.900521,
+          "ecf_family_equal": [
+            7.859092,
+            4.341518,
+            11.495812
+          ],
+          "ecf_sample_weighted": [
+            7.900521,
+            4.45,
+            11.507853
+          ],
+          "ecf_pair": [
+            7.900521,
+            6.370986,
+            9.479992
+          ]
+        }
+      },
+      "contrasts": {
+        "joint_minus_k_only": {
+          "a": "joint",
+          "b": "k_only",
+          "n": 60,
+          "families": 8,
+          "diff_family_equal": [
+            2.812012,
+            -0.88177,
+            6.397187
+          ],
+          "diff_sample_weighted": [
+            2.828125,
+            -0.81885,
+            6.362049
+          ],
+          "diff_pair": [
+            2.828125,
+            2.234375,
+            3.410417
+          ]
+        },
+        "joint_minus_v_only": {
+          "a": "joint",
+          "b": "v_only",
+          "n": 60,
+          "families": 8,
+          "diff_family_equal": [
+            0.475935,
+            -3.595707,
+            4.492402
+          ],
+          "diff_sample_weighted": [
+            0.466667,
+            -3.525721,
+            4.431253
+          ],
+          "diff_pair": [
+            0.466667,
+            0.207292,
+            0.7375
+          ]
+        },
+        "joint_minus_control:mismatch": {
+          "a": "joint",
+          "b": "control:mismatch",
+          "n": 60,
+          "families": 8,
+          "diff_family_equal": [
+            -0.277972,
+            -4.576941,
+            3.951278
+          ],
+          "diff_sample_weighted": [
+            -0.289062,
+            -4.497434,
+            3.87057
+          ],
+          "diff_pair": [
+            -0.289062,
+            -0.525,
+            -0.046354
+          ]
+        },
+        "joint_minus_control:zero": {
+          "a": "joint",
+          "b": "control:zero",
+          "n": 60,
+          "families": 8,
+          "diff_family_equal": [
+            -0.130371,
+            -4.465967,
+            4.11736
+          ],
+          "diff_sample_weighted": [
+            -0.139583,
+            -4.378605,
+            4.068813
+          ],
+          "diff_pair": [
+            -0.139583,
+            -0.353646,
+            0.079687
+          ]
+        },
+        "joint_minus_control:random": {
+          "a": "joint",
+          "b": "control:random",
+          "n": 60,
+          "families": 8,
+          "diff_family_equal": [
+            -0.883017,
+            -5.607631,
+            3.661827
+          ],
+          "diff_sample_weighted": [
+            -0.915104,
+            -5.611526,
+            3.573833
+          ],
+          "diff_pair": [
+            -0.915104,
+            -1.966907,
+            0.155977
+          ]
+        }
+      },
+      "L": {
+        "n": 60,
+        "families": 8,
+        "L": 0.666667,
+        "L_family": [
+          0.666667,
+          0.362069,
+          0.916667
+        ],
+        "L_pair": [
+          0.666667,
+          0.55,
+          0.783333
+        ]
+      }
+    },
+    "1": {
+      "arms": {
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.866667,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.183333,
+          "ecf_mean": 7.632292,
+          "ecf_family_equal": [
+            7.556501,
+            4.411877,
+            10.556063
+          ],
+          "ecf_sample_weighted": [
+            7.632292,
+            4.511979,
+            10.587933
+          ],
+          "ecf_pair": [
+            7.632292,
+            6.386445,
+            8.87974
+          ]
+        },
+        "k_only": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.683333,
+          "ecf_mean": 4.603125,
+          "ecf_family_equal": [
+            4.567941,
+            2.644217,
+            6.445033
+          ],
+          "ecf_sample_weighted": [
+            4.603125,
+            2.746748,
+            6.453629
+          ],
+          "ecf_pair": [
+            4.603125,
+            3.730208,
+            5.496901
+          ]
+        },
+        "v_only": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.216667,
+          "ecf_mean": 6.833333,
+          "ecf_family_equal": [
+            6.765206,
+            3.81145,
+            9.577187
+          ],
+          "ecf_sample_weighted": [
+            6.833333,
+            3.927083,
+            9.595238
+          ],
+          "ecf_pair": [
+            6.833333,
+            5.717656,
+            7.948984
+          ]
+        },
+        "control:mismatch": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.166667,
+          "ecf_mean": 7.292708,
+          "ecf_family_equal": [
+            7.226562,
+            4.189802,
+            10.097656
+          ],
+          "ecf_sample_weighted": [
+            7.292708,
+            4.31627,
+            10.112103
+          ],
+          "ecf_pair": [
+            7.292708,
+            6.099466,
+            8.481289
+          ]
+        },
+        "control:zero": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.133333,
+          "ecf_mean": 7.335417,
+          "ecf_family_equal": [
+            7.262835,
+            4.087333,
+            10.2863
+          ],
+          "ecf_sample_weighted": [
+            7.335417,
+            4.221398,
+            10.29661
+          ],
+          "ecf_pair": [
+            7.335417,
+            6.127083,
+            8.549036
+          ]
+        },
+        "control:random": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.283333,
+          "ecf_mean": 8.281185,
+          "ecf_family_equal": [
+            8.155021,
+            4.686907,
+            11.592229
+          ],
+          "ecf_sample_weighted": [
+            8.281185,
+            4.801767,
+            11.650423
+          ],
+          "ecf_pair": [
+            8.281185,
+            6.868223,
+            9.696439
+          ]
+        }
+      },
+      "contrasts": {
+        "joint_minus_k_only": {
+          "a": "joint",
+          "b": "k_only",
+          "n": 60,
+          "families": 8,
+          "diff_family_equal": [
+            2.98856,
+            -0.635343,
+            6.536421
+          ],
+          "diff_sample_weighted": [
+            3.029167,
+            -0.538292,
+            6.507331
+          ],
+          "diff_pair": [
+            3.029167,
+            2.286458,
+            3.792734
+          ]
+        },
+        "joint_minus_v_only": {
+          "a": "joint",
+          "b": "v_only",
+          "n": 60,
+          "families": 8,
+          "diff_family_equal": [
+            0.791295,
+            -3.426383,
+            5.007375
+          ],
+          "diff_sample_weighted": [
+            0.798958,
+            -3.378699,
+            4.982101
+          ],
+          "diff_pair": [
+            0.798958,
+            0.482812,
+            1.116667
+          ]
+        },
+        "joint_minus_control:mismatch": {
+          "a": "joint",
+          "b": "control:mismatch",
+          "n": 60,
+          "families": 8,
+          "diff_family_equal": [
+            0.329939,
+            -3.947942,
+            4.593556
+          ],
+          "diff_sample_weighted": [
+            0.339583,
+            -3.871477,
+            4.556477
+          ],
+          "diff_pair": [
+            0.339583,
+            -0.054701,
+            0.710951
+          ]
+        },
+        "joint_minus_control:zero": {
+          "a": "joint",
+          "b": "control:zero",
+          "n": 60,
+          "families": 8,
+          "diff_family_equal": [
+            0.293666,
+            -4.070163,
+            4.681512
+          ],
+          "diff_sample_weighted": [
+            0.296875,
+            -4.011221,
+            4.623526
+          ],
+          "diff_pair": [
+            0.296875,
+            0.007812,
+            0.580208
+          ]
+        },
+        "joint_minus_control:random": {
+          "a": "joint",
+          "b": "control:random",
+          "n": 60,
+          "families": 8,
+          "diff_family_equal": [
+            -0.598519,
+            -5.309658,
+            4.068054
+          ],
+          "diff_sample_weighted": [
+            -0.648893,
+            -5.284721,
+            3.950024
+          ],
+          "diff_pair": [
+            -0.648893,
+            -1.186012,
+            -0.110068
+          ]
+        }
+      },
+      "L": {
+        "n": 60,
+        "families": 8,
+        "L": 0.683333,
+        "L_family": [
+          0.683333,
+          0.37931,
+          0.934426
+        ],
+        "L_pair": [
+          0.683333,
+          0.533333,
+          0.8
+        ]
+      }
+    },
+    "2": {
+      "arms": {
+        "self": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.833333,
+          "ecf_mean": 0.0,
+          "ecf_family_equal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_sample_weighted": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ecf_pair": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.166667,
+          "ecf_mean": 7.661458,
+          "ecf_family_equal": [
+            7.619001,
+            4.391647,
+            10.777553
+          ],
+          "ecf_sample_weighted": [
+            7.661458,
+            4.518225,
+            10.732594
+          ],
+          "ecf_pair": [
+            7.661458,
+            6.409362,
+            8.900013
+          ]
+        },
+        "k_only": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.616667,
+          "ecf_mean": 4.647396,
+          "ecf_family_equal": [
+            4.633092,
+            2.516462,
+            6.820197
+          ],
+          "ecf_sample_weighted": [
+            4.647396,
+            2.594809,
+            6.753627
+          ],
+          "ecf_pair": [
+            4.647396,
+            3.679674,
+            5.633333
+          ]
+        },
+        "v_only": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.183333,
+          "ecf_mean": 7.104167,
+          "ecf_family_equal": [
+            7.076172,
+            4.192383,
+            9.906131
+          ],
+          "ecf_sample_weighted": [
+            7.104167,
+            4.287527,
+            9.866525
+          ],
+          "ecf_pair": [
+            7.104167,
+            5.971875,
+            8.229193
+          ]
+        },
+        "control:mismatch": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.166667,
+          "ecf_mean": 7.834896,
+          "ecf_family_equal": [
+            7.797642,
+            4.635606,
+            10.892604
+          ],
+          "ecf_sample_weighted": [
+            7.834896,
+            4.743111,
+            10.84031
+          ],
+          "ecf_pair": [
+            7.834896,
+            6.578646,
+            9.096367
+          ]
+        },
+        "control:zero": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.116667,
+          "ecf_mean": 7.796875,
+          "ecf_family_equal": [
+            7.760463,
+            4.597416,
+            10.889258
+          ],
+          "ecf_sample_weighted": [
+            7.796875,
+            4.677966,
+            10.834016
+          ],
+          "ecf_pair": [
+            7.796875,
+            6.553047,
+            9.030234
+          ]
+        },
+        "control:random": {
+          "n": 60,
+          "families": 8,
+          "dual": 0.283333,
+          "ecf_mean": 7.927409,
+          "ecf_family_equal": [
+            7.896676,
+            4.947974,
+            10.721211
+          ],
+          "ecf_sample_weighted": [
+            7.927409,
+            5.042969,
+            10.669425
+          ],
+          "ecf_pair": [
+            7.927409,
+            6.405467,
+            9.507129
+          ]
+        }
+      },
+      "contrasts": {
+        "joint_minus_k_only": {
+          "a": "joint",
+          "b": "k_only",
+          "n": 60,
+          "families": 8,
+          "diff_family_equal": [
+            2.98591,
+            -0.840845,
+            6.818595
+          ],
+          "diff_sample_weighted": [
+            3.014062,
+            -0.715729,
+            6.703315
+          ],
+          "diff_pair": [
+            3.014062,
+            2.328607,
+            3.707812
+          ]
+        },
+        "joint_minus_v_only": {
+          "a": "joint",
+          "b": "v_only",
+          "n": 60,
+          "families": 8,
+          "diff_family_equal": [
+            0.542829,
+            -3.746453,
+            4.866738
+          ],
+          "diff_sample_weighted": [
+            0.557292,
+            -3.631611,
+            4.726723
+          ],
+          "diff_pair": [
+            0.557292,
+            0.278646,
+            0.836992
+          ]
+        },
+        "joint_minus_control:mismatch": {
+          "a": "joint",
+          "b": "control:mismatch",
+          "n": 60,
+          "families": 8,
+          "diff_family_equal": [
+            -0.178641,
+            -4.616757,
+            4.338871
+          ],
+          "diff_sample_weighted": [
+            -0.173438,
+            -4.496535,
+            4.222593
+          ],
+          "diff_pair": [
+            -0.173438,
+            -0.417187,
+            0.06668
+          ]
+        },
+        "joint_minus_control:zero": {
+          "a": "joint",
+          "b": "control:zero",
+          "n": 60,
+          "families": 8,
+          "diff_family_equal": [
+            -0.141462,
+            -4.620473,
+            4.396298
+          ],
+          "diff_sample_weighted": [
+            -0.135417,
+            -4.497371,
+            4.271022
+          ],
+          "diff_pair": [
+            -0.135417,
+            -0.343229,
+            0.078659
+          ]
+        },
+        "joint_minus_control:random": {
+          "a": "joint",
+          "b": "control:random",
+          "n": 60,
+          "families": 8,
+          "diff_family_equal": [
+            -0.277675,
+            -4.57053,
+            4.069764
+          ],
+          "diff_sample_weighted": [
+            -0.265951,
+            -4.442443,
+            3.951208
+          ],
+          "diff_pair": [
+            -0.265951,
+            -1.32286,
+            0.775
+          ]
+        }
+      },
+      "L": {
+        "n": 60,
+        "families": 8,
+        "L": 0.666667,
+        "L_family": [
+          0.666667,
+          0.366667,
+          0.931034
+        ],
+        "L_pair": [
+          0.666667,
+          0.533333,
+          0.783333
+        ]
+      }
+    }
+  },
+  "E6": {
+    "0": {
+      "trainable_params": null,
+      "self": {
+        "n": 60,
+        "families": 8,
+        "dual": 0.816667,
+        "ecf_mean": 0.0,
+        "ecf_family_equal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ecf_sample_weighted": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ecf_pair": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "joint": {
+        "n": 60,
+        "families": 8,
+        "dual": 0.216667,
+        "ecf_mean": 8.2173,
+        "ecf_family_equal": [
+          8.165573,
+          4.422469,
+          11.510319
+        ],
+        "ecf_sample_weighted": [
+          8.2173,
+          4.518933,
+          11.512177
+        ],
+        "ecf_pair": [
+          8.2173,
+          6.817641,
+          9.567708
+        ]
+      },
+      "L": {
+        "n": 60,
+        "families": 8,
+        "L": 0.6,
+        "L_family": [
+          0.6,
+          0.333333,
+          0.833333
+        ],
+        "L_pair": [
+          0.6,
+          0.45,
+          0.733333
+        ]
+      }
+    },
+    "1": {
+      "trainable_params": null,
+      "self": {
+        "n": 60,
+        "families": 8,
+        "dual": 0.9,
+        "ecf_mean": 0.0,
+        "ecf_family_equal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ecf_sample_weighted": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ecf_pair": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "joint": {
+        "n": 60,
+        "families": 8,
+        "dual": 0.366667,
+        "ecf_mean": 8.593359,
+        "ecf_family_equal": [
+          8.508231,
+          4.75769,
+          11.909058
+        ],
+        "ecf_sample_weighted": [
+          8.593359,
+          4.836906,
+          11.951053
+        ],
+        "ecf_pair": [
+          8.593359,
+          7.179245,
+          9.99779
+        ]
+      },
+      "L": {
+        "n": 60,
+        "families": 8,
+        "L": 0.533333,
+        "L_family": [
+          0.533333,
+          0.316667,
+          0.737705
+        ],
+        "L_pair": [
+          0.533333,
+          0.4,
+          0.666667
+        ]
+      }
+    },
+    "2": {
+      "trainable_params": null,
+      "self": {
+        "n": 60,
+        "families": 8,
+        "dual": 0.8,
+        "ecf_mean": 0.0,
+        "ecf_family_equal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ecf_sample_weighted": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ecf_pair": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "joint": {
+        "n": 60,
+        "families": 8,
+        "dual": 0.216667,
+        "ecf_mean": 9.498713,
+        "ecf_family_equal": [
+          9.398003,
+          5.386416,
+          13.201371
+        ],
+        "ecf_sample_weighted": [
+          9.498713,
+          5.497709,
+          13.204604
+        ],
+        "ecf_pair": [
+          9.498713,
+          7.927279,
+          11.053233
+        ]
+      },
+      "L": {
+        "n": 60,
+        "families": 8,
+        "L": 0.583333,
+        "L_family": [
+          0.583333,
+          0.301587,
+          0.836066
+        ],
+        "L_pair": [
+          0.583333,
+          0.45,
+          0.716667
+        ]
+      }
+    }
+  }
+}
