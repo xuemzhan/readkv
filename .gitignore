@@ -5,6 +5,7 @@ __pycache__/
 build/
 dist/
 .reports/
+.worktrees/
 reports/runs/*/cache/
 data/cache/**
 !data/cache/.gitkeep
