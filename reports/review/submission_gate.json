@@ -1,0 +1,30 @@
+{
+  "artifact": "submission_gate",
+  "paper": "papers/readkv_v2_arxiv/main.tex",
+  "generated_at": "2026-11-26",
+  "verdict": "CONDITIONAL",
+  "checks": [
+    {"id":"1_evidence_ledger","status":"pass","evidence":"reports/review/paper_evidence_ledger.json","note":"verdict PASS; 22 exact_match, 2 rounding_ok, 3 scope_ok; zero blocking statuses"},
+    {"id":"2_cross_model_review","status":"warn","evidence":"reports/review/independent_research_and_manuscript_review_sequence_b0_2026-11-24.md; current session review","note":"Automated/LLM review is a criticism generator, not an acceptance gate. Reviews in this session are same-family; two independent human reviews are still required. Automated review ≠ peer review."},
+    {"id":"3_citation_verification","status":"warn","evidence":"papers/readkv_v2_arxiv/references.bib; arxiv_conversion_notes.md:91-112","note":"Structural parity 19/19 and two metadata errors fixed (kapoor2023 Narayanan A. + DOI; kaushik2020 Kaushik D.). Full-text/DOI lookup for every entry was not available in this environment; PI should verify each arXiv ID/DOI against source before submission."},
+    {"id":"4_reproducibility","status":"pass","evidence":"papers/readkv_v2_arxiv/supplement/v3_gpu/runs/; reports/runs/; reports/consistency_report.json","note":"13 core v2 runs and 7 packaged v3 runs exist with config/metrics/scores. Packaged v3 files are LF-normalized; 27/30 match manifest SHA-256; 3 E5 manifest self-references are a documented schema artifact (v3 G4 R2)."},
+    {"id":"5_contribution_gate","status":"pass","evidence":"docs/protocol.md §10; docs/decisions/final_boundary_study_signoff.md","note":"Failure-boundary negative study; contributions (1)(2) withdrawn, (3) withheld; no mechanism or method-gain claim."},
+    {"id":"6_negative_result_disclosure","status":"pass","evidence":"papers/readkv_v2_arxiv/main.tex:sec:v3gpu, sec:limitations","note":"Dual collapse, kd nonzero gap, seed-1 magnitude sensitivity, non-uniform TOST, E1 non-identifiability, held-out E_CF CIs crossing zero, and BM worse dual are all in main text."},
+    {"id":"7_tmlr_identity","status":"warn","evidence":"papers/readkv_v2_arxiv/main.tex title page","note":"This is the arXiv named preprint, not the TMLR anonymous submission; TMLR anonymity/LLM-footnote rules apply to the separate TMLR package, not this file. If reused for TMLR, author line and LLM-use disclosure must be handled there."},
+    {"id":"8_human_signoff","status":"warn","evidence":"docs/decisions/p5_final_signoff.md; docs/decisions/human_decisions.md","note":"Prior PI sign-offs predate the current GPU-supplement revision. The real PI must sign off on the revised claims and submit personally; no agent submits."},
+    {"id":"9_format_and_length","status":"warn","evidence":"papers/readkv_v2_arxiv/README.md; arxiv_conversion_notes.md:153-174","note":"Static checks pass (references, figures, table columns, environments). No LaTeX compiler available locally, so no compiled PDF and no visual overfull-box check was performed; must compile in a TeX environment."}
+  ],
+  "blockers": [],
+  "conditions": [
+    "Real PI must review and sign off on the revised arXiv text including the GPU supplement.",
+    "Verify the 19 references against arXiv/Crossref full-text records before submission (structural parity and two metadata fixes are already done).",
+    "Compile the package with pdflatex/bibtex (or latexmk) and inspect for overfull boxes, especially the wide tables and figure widths.",
+    "Obtain at least one independent human review; treat automated review only as criticism generation."
+  ],
+  "automated_review_is_gate": false,
+  "human_vs_automated_disagreements": [
+    "No independent human review exists for the current revision; automatic review cannot be compared against a human verdict."
+  ],
+  "human_signoff_required": true,
+  "note": "CONDITIONAL means mechanical checks pass with warnings; it does not mean scientifically ready to submit, and it never authorizes agent submission."
+}

@@ -1,10 +1,11 @@
 # arXiv conversion notes — `papers/readkv_v2_arxiv`
 
-Date: 2026-11-24 (third sync round). Scope: format conversion of the
-negative/empirical version-contrast and data-audit study into a self-contained
-arXiv submission package. **No code, data, preregistration file, run artifact,
-`papers/readkv_v2_draft/**`, or `papers/readkv_v2_tmlr_anonymous/**` file was
-modified by this work.** No statistic was recomputed.
+Date: 2026-11-26 (post-GPU-supplement sync). Scope: arXiv package for the
+version-contrast, data-audit and failure-boundary study, including the
+supplementary GPU checks. **No code, data, frozen preregistration file, or run
+artifact was modified.** Main-table numbers are transcribed; the control,
+metric, scoring and GPU-supplement diagnostics were independently recomputed
+from saved per-pair scores on the CPU.
 
 ## 1. Conversion assumptions
 
@@ -17,9 +18,10 @@ modified by this work.** No statistic was recomputed.
 3. **Citations.** Draft `\cite{...}` → natbib `\citep`/`\citet`;
    `\bibliographystyle{plain}` + embedded `thebibliography` →
    `\bibliographystyle{plainnat}` + `\bibliography{references}`.
-4. **Figures.** Figures 1--3 remain text-only `fbox`/`parbox` schematics inside
-   `main.tex` (no external image files). No mechanism heatmap, method-ablation,
-   or generalization/cost figure is added: those results were withdrawn or never
+4. **Figures.** Figures 1--6 are real vector PDFs under `figures/`, generated
+   from the frozen ledgers and checked for effective font size, stroke width
+   and grayscale contrast. No mechanism heatmap, method-ablation, or
+   generalization/cost figure is added: those results were withdrawn or never
    run and would have to be fabricated.
 5. **Tables.** All tables use `booktabs`; wide tables use `table*`. Every table
    reporting $E_{\mathrm{CF}}$ (clean affine, clean kd, reversal) lists the
@@ -96,13 +98,15 @@ latest draft.
   10.18653/v1/2020.findings-emnlp.117. Heo uses corrected initials
   (T. Heo, R. Shafipour, R. Zhao, M. Golub, M. M. Kamani, R. Borkar, M. T.
   Chandran, P. Zardoshti, B. D. Rouhani) with [cs.LG] and 4 Aug 2026. BridgeKV
-  (n9b, arXiv:2611.11761) now carries the full author list (Behnam, Sanyal, ...
+  (behnam2026, arXiv:2611.11761) now carries the full author list (Behnam, Sanyal, ...
   Tumanov) with [cs.CL], 9 Nov 2026, instead of the earlier "author not verified"
   placeholder. N1--N9 author names are from arXiv API metadata (parent-session
   verification); only title/abstract-level claims are made about them in text.
-- **arXiv-only entries.** N1--N9 are recorded only as arXiv preprints + year
-  (with arXiv class / date where the draft records them); no conference venue is
-  invented.
+- **arXiv-only entries.** The nine arXiv preprints (semantic BibTeX keys
+  `tao2026`, `deng2026`, `lin2026`, `liu2026acct`, `alabdulkareem2026`,
+  `sarkar2026`, `cheng2026`, `khare2026`, `kvedaras2026`, `behnam2026`) are
+  recorded only as arXiv preprints + year (with arXiv class / date where the
+  draft records them); no conference venue is invented.
 - **Still unverified.** No protocol §9 full-text verification was performed in
   this session. Section-level details of CacheLink, Heo, N7 causal-audit, and
   ``Does Accuracy Equal Evidence?'' are stated only at abstract level in the
@@ -158,13 +162,13 @@ Text-search checks completed:
   comments, or bib keys; the only bare `E_CF` in text (a `\textbf{E_CF ...}`
   in Limitations) was found and fixed to `\textbf{$E_{\mathrm{CF}}$ ...}`.
 - **Bare `E_CF`:** one hit, fixed; all other uses are `$E_{\mathrm{CF}}$`.
-- **`\begin`/`\end` balance:** 34 of each; `document`, `abstract`, three
-  `figure`, two `enumerate`, one `description`, one `align`, one `center`,
-  and the `table`/`table*`/`tabular` sets all pair.
-- **Table column counts:** each row matches its `\begin{tabular}{...}` spec
-  (e.g. `tab:cleanmvp` 9 columns, `tab:cleankd` 8, `tab:seqcell` 3,
-  `tab:seqdiff` 4, `tab:audit2x2` 4, status table 3).
-- **Citation keys:** all `\citep`/`\citet` keys resolve to the 19 bib entries.
+- **`\begin`/`\end` balance:** checked by `python -m scripts.check_manuscript`;
+  all `figure`/`figure*`, `table`/`table*`, `tabular`, `enumerate`,
+  `description`, `align` and `center` environments pair correctly.
+- **Table column counts:** each row matches its `\begin{tabular}{...}` spec;
+  wide tables use `table*` to avoid two-column overflow.
+- **Citation keys:** all `\citep`/`\citet` keys resolve to the 19 semantic BibTeX
+  entries; no `n1`--`n9` residue remains.
 
 **Limitation.** No LaTeX compiler (`pdflatex`/`tectonic`) is available on this
 machine, so the package was **not** compiled to PDF; the above are static checks
@@ -180,9 +184,11 @@ this should be re-checked when a compiler is available.
   significance claim, no single-defect causal attribution; `P>0.05` not treated
   as equivalence; mock numbers not used as evidence.
 - `real=0` (M4 blocked), SQuAD/ARC anchors evaluation-only (ARC not run), v2.6
-  AI-data proposal withdrawn and not activated (no artifacts), sealed test
-  unevaluated, contributions (1)(2) withdrawn and (3) withheld, P2/P3/P4
-  permanently cancelled, G1 not performed, primary endpoint unevaluated.
+  AI-data proposal withdrawn and not activated (no artifacts), the previously
+  unevaluated held-out split now assessed only as a fixed-configuration check
+  (not a sealed independent replicate), contributions (1)(2) withdrawn and (3)
+  withheld, P2/P3/P4 permanently cancelled, G1 not performed, primary endpoint
+  unevaluated.
 - Sequence-scoring branch 1 reported only as point-estimate direction
   consistency under two scorings; no strong-significance, method-gain, or
   contribution-restoration claim; $E_{\mathrm{CF}}$ not compared across readings.
