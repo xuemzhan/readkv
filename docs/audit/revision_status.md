@@ -1,5 +1,25 @@
 # 本轮修订状态（基于 docs/audit 审稿结论与修改方案）
 
+## 2026-11-27 第二轮：audit2 修订（canonical arXiv 稿）
+
+按 `docs/audit/audit2.md` 完成 Phase 0/1 全部分析与 Phase 3 重写；Phase 2 的 GPU 项未执行。
+详细逐条状态见 `docs/audit/audit2_status.md`，数值见
+`docs/audit/audit2_reanalysis_results.md`。要点：
+
+- Phase 0 核实三处推断：零缓存恒等式在长度匹配时严格成立（否则残余 ≤0.66）；随机对照是
+  逐对矩匹配高斯；三个对照臂缺逐文档正确率。
+- Phase 1 新增：族内置换基线（Joint p≤.036，但随机对照同量级）、2×2 主效应分解
+  （Joint 侧占 55–65%，校准版本主导）、评测侧筛查（退化对 ≤0.36 pp；实体重叠全域不可分层）、
+  E_CF 偏相关/AUC/配对功效、cal↔val 骨架 8/8 共享。
+- Phase 3 重写：审计定位标题、三句摘要、新结果节、删除内部痕迹与机器标签、
+  合并 Scope of claims、修正 mismatched 规则与局限第 4 条。
+- 产物：`scripts/audit2_reanalysis.py`、`scripts/audit2_tables.py`、
+  `scripts/audit2_verify.py`、`reports/audit2_reanalysis.json`、
+  `papers/readkv_v2_arxiv/audit2_tables.tex`。
+- 验证：PDF 16 页、0 overfull、0 版面问题、引用全解析；`audit2_verify` 全过。
+
+## 上一轮（E3/E4/E7）
+
 **范围**：用户选定「先做可行部分」+「四份稿件同步」。本机无 CUDA（`torch 2.14.0+cpu`），因此所有需要 GPU 的实验没有运行，也没有伪造其结果。
 
 ## 已完成

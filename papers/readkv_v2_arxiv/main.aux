@@ -1,0 +1,121 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\bibstyle{plainnat}
+\citation{zhang2026beyond}
+\citation{zhang2026cache}
+\citation{kapoor2023}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\citation{heo2026}
+\citation{kvlingo}
+\citation{cachelink}
+\citation{tao2026}
+\citation{deng2026}
+\citation{lin2026}
+\citation{liu2026acct}
+\citation{alabdulkareem2026}
+\citation{sarkar2026}
+\citation{khare2026}
+\citation{kvedaras2026,behnam2026}
+\citation{cheng2026}
+\citation{contrastsets}
+\citation{kaushik2020}
+\citation{acc_evidence}
+\citation{kapoor2023}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Background and related work}{2}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{2}{Background and related work}{section.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Data and defect audit}{2}{section.3}\protected@file@percent }
+\newlabel{sec:dataaudit}{{3}{2}{Data and defect audit}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Construction, slices and denominators}{3}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:data}{{3.1}{3}{Construction, slices and denominators}{subsection.3.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Defects, repair and what the repair does not fix}{3}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:datafix}{{3.2}{3}{Defects, repair and what the repair does not fix}{subsection.3.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Data defects in the original synthetic release and status after the rebuild. Counts are over the whole corpus; the template-skeleton row is the quantity this audit found still unchanged.}}{4}{table.caption.2}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:datafix}{{1}{4}{Data defects in the original synthetic release and status after the rebuild. Counts are over the whole corpus; the template-skeleton row is the quantity this audit found still unchanged}{table.caption.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Defects in the validation split before and after the rebuild, recomputed from the released corpus files. (a) Count of must-flip pairs whose two candidates are identical; (b) count of exact document strings shared between the calibration and validation splits; (c) count of query strings shared between the two splits. Counts are per data seed and cover the validation split only; each panel uses its own vertical scale, and all three counts are zero on the rebuilt corpus. These per-seed validation counts are not additive with, and are not the same quantity as, the corpus-level defect totals in Table~\ref {tab:datafix}.}}{4}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:corpus}{{1}{4}{Defects in the validation split before and after the rebuild, recomputed from the released corpus files. (a) Count of must-flip pairs whose two candidates are identical; (b) count of exact document strings shared between the calibration and validation splits; (c) count of query strings shared between the two splits. Counts are per data seed and cover the validation split only; each panel uses its own vertical scale, and all three counts are zero on the rebuilt corpus. These per-seed validation counts are not additive with, and are not the same quantity as, the corpus-level defect totals in Table~\ref {tab:datafix}}{figure.caption.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Setup, metrics and inference}{4}{section.4}\protected@file@percent }
+\newlabel{sec:method}{{4}{4}{Setup, metrics and inference}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Setup, arms and implementation check}{4}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:arms}{{4.1}{4}{Setup, arms and implementation check}{subsection.4.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Arm definitions and deployability. Only \emph  {Joint} satisfies strict zero re-prefill; the remaining arms are offline diagnostics or anchors.}}{5}{table.caption.5}\protected@file@percent }
+\newlabel{tab:arms}{{2}{5}{Arm definitions and deployability. Only \emph {Joint} satisfies strict zero re-prefill; the remaining arms are offline diagnostics or anchors}{table.caption.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Metrics}{5}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:metrics}{{4.2}{5}{Metrics}{subsection.4.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Inference and multiplicity}{5}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:inference}{{4.3}{5}{Inference and multiplicity}{subsection.4.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Cache path and corpus-version design. (a) The sender's per-layer keys and values are mapped by a per-layer, per-head affine ridge fit and injected into the frozen receiver, which sees only the query and candidate prefix; the dashed Self arm bypasses the mapper and routes the receiver's own cache straight back to the decoder. (b) Original (0) and rebuilt (1) calibration and validation corpora crossed with three data seeds, showing $L=\mathrm  {mean}(\text  {Self dual})-\mathrm  {mean}(\text  {Joint dual})$ in percentage points per cell and seed; the historical A00 cell is shaded.}}{6}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:design}{{2}{6}{Cache path and corpus-version design. (a) The sender's per-layer keys and values are mapped by a per-layer, per-head affine ridge fit and injected into the frozen receiver, which sees only the query and candidate prefix; the dashed Self arm bypasses the mapper and routes the receiver's own cache straight back to the decoder. (b) Original (0) and rebuilt (1) calibration and validation corpora crossed with three data seeds, showing $L=\mathrm {mean}(\text {Self dual})-\mathrm {mean}(\text {Joint dual})$ in percentage points per cell and seed; the historical A00 cell is shaded}{figure.caption.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Mappers and their optimisation budgets}{6}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:mappers}{{4.4}{6}{Mappers and their optimisation budgets}{subsection.4.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Results}{7}{section.5}\protected@file@percent }
+\newlabel{sec:results}{{5}{7}{Results}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Corpus-version contrast}{7}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:contrast}{{5.1}{7}{Corpus-version contrast}{subsection.5.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Which side moves? A main-effect decomposition}{7}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:decomp}{{5.2}{7}{Which side moves? A main-effect decomposition}{subsection.5.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Evaluation-side defect checks}{7}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:evalscreen}{{5.3}{7}{Evaluation-side defect checks}{subsection.5.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Controlled 2$\times $2 corpus-version contrast: $L$ in percentage points (pp) with its primary \texttt  {template\_family} bootstrap 95\% CI, for seeds 0/1/2. Each cell name gives the calibration and then the validation version; A00/A10 use the \emph  {legacy} validation set and A01/A11 the \emph  {reconstructed} one. All cells are \texttt  {exploratory} (8 clusters $<24$).}}{8}{table.caption.6}\protected@file@percent }
+\newlabel{tab:audit2x2}{{3}{8}{Controlled 2$\times $2 corpus-version contrast: $L$ in percentage points (pp) with its primary \texttt {template\_family} bootstrap 95\% CI, for seeds 0/1/2. Each cell name gives the calibration and then the validation version; A00/A10 use the \emph {legacy} validation set and A01/A11 the \emph {reconstructed} one. All cells are \texttt {exploratory} (8 clusters $<24$)}{table.caption.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Corpus-version result. (a) $L$ in points with its exploratory template-family interval, one row per cell and seed; historical A00 rows are shaded and the dashed line marks a zero gap. (b) The Self and transferred dual-correctness levels behind each gap. Marker shape encodes the seed; colour encodes Self/Joint in (b) and A00/non-A00 in (a). Samples are compared within a row only.}}{8}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:factorial}{{3}{8}{Corpus-version result. (a) $L$ in points with its exploratory template-family interval, one row per cell and seed; historical A00 rows are shaded and the dashed line marks a zero gap. (b) The Self and transferred dual-correctness levels behind each gap. Marker shape encodes the seed; colour encodes Self/Joint in (b) and A00/non-A00 in (a). Samples are compared within a row only}{figure.caption.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Controls, direction information, and the permutation baseline}{8}{subsection.5.4}\protected@file@percent }
+\newlabel{sec:direction}{{5.4}{8}{Controls, direction information, and the permutation baseline}{subsection.5.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Main-effect decomposition of the version contrast, in percentage points with 95\% family bootstrap intervals. Within one validation version the contrasts are paired (A10$-$A00, A11$-$A01); across validation versions the two family samples are resampled independently (A01$-$A00, A11$-$A10). The last two rows give the total change A00$\to $A11 and the share of it contributed by the native and the transferred side.}}{9}{table.caption.8}\protected@file@percent }
+\newlabel{tab:decomp}{{4}{9}{Main-effect decomposition of the version contrast, in percentage points with 95\% family bootstrap intervals. Within one validation version the contrasts are paired (A10$-$A00, A11$-$A01); across validation versions the two family samples are resampled independently (A01$-$A00, A11$-$A10). The last two rows give the total change A00$\to $A11 and the share of it contributed by the native and the transferred side}{table.caption.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Behaviour of each arm on the rebuilt validation sets (60 pairs, 8 families per seed): dual correctness, single-document accuracies, sign agreement on $|D_{\mathrm  {self}}|\ge 0.1$, Pearson correlation between $D_{\mathrm  {trans}}$ and $D_{\mathrm  {self}}$ with its family bootstrap 95\% CI, and one-sided within-family permutation $p$-values for sign agreement and correlation (1{,}000 draws). Per-document accuracies are available only for the Self, Joint-affine and kd-only arms; the three controls archive dual correctness and $D_{\mathrm  {trans}}$ only, so their $d_A/d_B$ entries are marked ``--''.}}{9}{table.caption.9}\protected@file@percent }
+\newlabel{tab:perm}{{5}{9}{Behaviour of each arm on the rebuilt validation sets (60 pairs, 8 families per seed): dual correctness, single-document accuracies, sign agreement on $|D_{\mathrm {self}}|\ge 0.1$, Pearson correlation between $D_{\mathrm {trans}}$ and $D_{\mathrm {self}}$ with its family bootstrap 95\% CI, and one-sided within-family permutation $p$-values for sign agreement and correlation (1{,}000 draws). Per-document accuracies are available only for the Self, Joint-affine and kd-only arms; the three controls archive dual correctness and $D_{\mathrm {trans}}$ only, so their $d_A/d_B$ entries are marked ``--''}{table.caption.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Mapper comparison and the missing positive control}{10}{subsection.5.5}\protected@file@percent }
+\newlabel{sec:mappercomp}{{5.5}{10}{Mapper comparison and the missing positive control}{subsection.5.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}What counterfactual error measures}{10}{subsection.5.6}\protected@file@percent }
+\newlabel{sec:metricvalid}{{5.6}{10}{What counterfactual error measures}{subsection.5.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Joint minus control counterfactual error on the rebuilt validation sets. Difference and 90\% family $t$ interval in log-probability units; $p_2$ is the two-sided paired $t$ test over eight family means; the two one-sided tests (TOST) use the internally specified, non-externally-registered $\delta =2$ margin. ``yes'' marks equivalence.}}{11}{table.caption.10}\protected@file@percent }
+\newlabel{tab:control-test}{{6}{11}{Joint minus control counterfactual error on the rebuilt validation sets. Difference and 90\% family $t$ interval in log-probability units; $p_2$ is the two-sided paired $t$ test over eight family means; the two one-sided tests (TOST) use the internally specified, non-externally-registered $\delta =2$ margin. ``yes'' marks equivalence}{table.caption.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Counterfactual error on the rebuilt validation sets. (a) First-token $E_{\mathrm  {CF}}$ for the affine map next to the mismatched, zero and randomized cache controls; the interval is the template-family interval for the Joint arm. (b) Per-pair score differences $D_{\mathrm  {self}}$ against the transferred reading $D_{\mathrm  {trans}}$ (the Joint arm) on the semantic slices with $|D_{\mathrm  {self}}|>0.1$; points near the diagonal agree in sign, shaded quadrants mark sign flips, and the inset gives the agreement numerator and denominator per seed.}}{11}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:controls}{{4}{11}{Counterfactual error on the rebuilt validation sets. (a) First-token $E_{\mathrm {CF}}$ for the affine map next to the mismatched, zero and randomized cache controls; the interval is the template-family interval for the Joint arm. (b) Per-pair score differences $D_{\mathrm {self}}$ against the transferred reading $D_{\mathrm {trans}}$ (the Joint arm) on the semantic slices with $|D_{\mathrm {self}}|>0.1$; points near the diagonal agree in sign, shaded quadrants mark sign flips, and the inset gives the agreement numerator and denominator per seed}{figure.caption.11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Affine versus distillation baseline on the rebuilt validation sets: Joint $E_{\mathrm  {CF}}$ with primary family CI, Joint dual correctness, and paired differences (affine $-$ kd) with 95\% family bootstrap intervals; MDE is the minimum detectable paired difference in $E_{\mathrm  {CF}}$ at 80\% power.}}{11}{table.caption.12}\protected@file@percent }
+\newlabel{tab:mapper}{{7}{11}{Affine versus distillation baseline on the rebuilt validation sets: Joint $E_{\mathrm {CF}}$ with primary family CI, Joint dual correctness, and paired differences (affine $-$ kd) with 95\% family bootstrap intervals; MDE is the minimum detectable paired difference in $E_{\mathrm {CF}}$ at 80\% power}{table.caption.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Scale of the native reference and of Joint's error, per seed, in log-probability units. The normalized value uses $\tau =1$; the ratio column is $E_{\mathrm  {CF}}/|D_{\mathrm  {self}}|$.}}{12}{table.caption.13}\protected@file@percent }
+\newlabel{tab:scale}{{8}{12}{Scale of the native reference and of Joint's error, per seed, in log-probability units. The normalized value uses $\tau =1$; the ratio column is $E_{\mathrm {CF}}/|D_{\mathrm {self}}|$}{table.caption.13}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Counterfactual error and correctness on the rebuilt validation sets: Spearman association, partial Spearman controlling $|D_{\mathrm  {self}}|$, and AUC of $-E_{\mathrm  {CF}}$ for dual correctness. ``pooled'' stacks the three seeds (180 pairs per mapper) with family$\times $seed as the cluster unit. An AUC above $0.5$ means that smaller $E_{\mathrm  {CF}}$ predicts correct pairs.}}{12}{table.caption.14}\protected@file@percent }
+\newlabel{tab:validity}{{9}{12}{Counterfactual error and correctness on the rebuilt validation sets: Spearman association, partial Spearman controlling $|D_{\mathrm {self}}|$, and AUC of $-E_{\mathrm {CF}}$ for dual correctness. ``pooled'' stacks the three seeds (180 pairs per mapper) with family$\times $seed as the cluster unit. An AUC above $0.5$ means that smaller $E_{\mathrm {CF}}$ predicts correct pairs}{table.caption.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}Sequence-scoring robustness}{12}{subsection.5.7}\protected@file@percent }
+\newlabel{sec:seqscore}{{5.7}{12}{Sequence-scoring robustness}{subsection.5.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Sequence-scoring primary analysis (F1--F4, 6 families): $L$ by reading (upper block) and the version contrast A11$-$A00 of $L$ (lower block). Point estimates; all exploratory.}}{12}{table.caption.16}\protected@file@percent }
+\newlabel{tab:seq}{{10}{12}{Sequence-scoring primary analysis (F1--F4, 6 families): $L$ by reading (upper block) and the version contrast A11$-$A00 of $L$ (lower block). Point estimates; all exploratory}{table.caption.16}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{12}{section.6}\protected@file@percent }
+\newlabel{sec:discussion}{{6}{12}{Discussion}{section.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Counterfactual error as a diagnostic. (a) Joint dual correctness against first-token $E_{\mathrm  {CF}}$ for all 180 rebuilt-validation pairs per mapper; the raw rank association differs in sign between mappers, but controlling $|D_{\mathrm  {self}}|$ makes both associations negative (Table~\ref {tab:validity}). (b) Mean $E_{\mathrm  {CF}}$ divided by mean $|D_{\mathrm  {self}}|$: the rebuilt cell is not merely a rescaled version of the original one.}}{13}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:ecf}{{5}{13}{Counterfactual error as a diagnostic. (a) Joint dual correctness against first-token $E_{\mathrm {CF}}$ for all 180 rebuilt-validation pairs per mapper; the raw rank association differs in sign between mappers, but controlling $|D_{\mathrm {self}}|$ makes both associations negative (Table~\ref {tab:validity}). (b) Mean $E_{\mathrm {CF}}$ divided by mean $|D_{\mathrm {self}}|$: the rebuilt cell is not merely a rescaled version of the original one}{figure.caption.15}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Candidate-score sensitivity on the primary analysis set (F1--F4, six template families). (a) $L$ under the three scoring readouts for the two diagonal cells. (b) The version contrast $L_{\mathrm  {A11}}-L_{\mathrm  {A00}}$ with template-family intervals; shading marks positive contrasts. Full-sequence scoring was run for the two diagonal cells only; the all-pair extension is reported in the text.}}{13}{figure.caption.17}\protected@file@percent }
+\newlabel{fig:scoring}{{6}{13}{Candidate-score sensitivity on the primary analysis set (F1--F4, six template families). (a) $L$ under the three scoring readouts for the two diagonal cells. (b) The version contrast $L_{\mathrm {A11}}-L_{\mathrm {A00}}$ with template-family intervals; shading marks positive contrasts. Full-sequence scoring was run for the two diagonal cells only; the all-pair extension is reported in the text}{figure.caption.17}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Limitations}{14}{section.7}\protected@file@percent }
+\newlabel{sec:limitations}{{7}{14}{Limitations}{section.7}{}}
+\newlabel{sec:dataavail}{{7}{14}{Data availability}{section*.18}{}}
+\bibdata{references}
+\bibcite{acc_evidence}{{1}{2026}{{Ai et~al.}}{{Ai, He, and Guo}}}
+\bibcite{alabdulkareem2026}{{2}{2026}{{Alabdulkareem et~al.}}{{Alabdulkareem, Tenison, Zhang, Zhu, Katz, and Gutfreund}}}
+\bibcite{behnam2026}{{3}{2026}{{Behnam et~al.}}{{Behnam, Sanyal, Ponnusamy, Ravi, Sastry, Bandaru, Khare, Lee, and Tumanov}}}
+\bibcite{kvlingo}{{4}{2026}{{Castin et~al.}}{{Castin, Sakamoto, Filippova, Monteiro, Cuturi, and Ablin}}}
+\bibcite{cheng2026}{{5}{2026}{{Cheng et~al.}}{{Cheng, Das, and Ramnath}}}
+\bibcite{deng2026}{{6}{2026}{{Deng et~al.}}{{Deng, Liu, and Zhu}}}
+\bibcite{contrastsets}{{7}{2020}{{Gardner et~al.}}{{Gardner, Artzi, Basmov, Berant, Bogin, Chen, Dasigi, Dua, Elazar, Gottumukkala, Gupta, Hajishirzi, Ilharco, Khashabi, Lin, Liu, Liu, Mulcaire, Ning, Singh, Smith, Subramanian, Tsarfaty, Wallace, Zhang, and Zhou}}}
+\bibcite{heo2026}{{8}{2026}{{Heo et~al.}}{{Heo, Shafipour, Zhao, Golub, Kamani, Borkar, Chandran, Zardoshti, and Rouhani}}}
+\bibcite{kapoor2023}{{9}{2023}{{Kapoor and Narayanan}}{{}}}
+\bibcite{kaushik2020}{{10}{2020}{{Kaushik et~al.}}{{Kaushik, Hovy, and Lipton}}}
+\bibcite{khare2026}{{11}{2026}{{Khare}}{{}}}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Preliminary GPU checks (non-evidence)}{15}{appendix.A}\protected@file@percent }
+\newlabel{app:gpu}{{A}{15}{Preliminary GPU checks (non-evidence)}{appendix.A}{}}
+\bibcite{kvedaras2026}{{12}{2026}{{Kvedaras and Rasymas}}{{}}}
+\bibcite{lin2026}{{13}{2026}{{Lin et~al.}}{{Lin, Liu, Liu, and Wang}}}
+\bibcite{liu2026acct}{{14}{2026}{{Liu et~al.}}{{Liu, Tian, and Wang}}}
+\bibcite{cachelink}{{15}{2026}{{Qiu et~al.}}{{Qiu, Tang, Song, Han, Qiao, and Zhang}}}
+\bibcite{sarkar2026}{{16}{2026}{{Sarkar et~al.}}{{Sarkar, Mitra, Huang, Kundu, and Beerel}}}
+\bibcite{tao2026}{{17}{2026}{{Tao et~al.}}{{Tao, Jin, and Zhao}}}
+\bibcite{zhang2026cache}{{18}{2026{a}}{{Zhang et~al.}}{{Zhang, Hu, Yi, Zhong, and Yu}}}
+\bibcite{zhang2026beyond}{{19}{2026{b}}{{Zhang et~al.}}{{Zhang, Zhong, Hu, Yu, and Yi}}}
+\gdef \@abspage@last{16}

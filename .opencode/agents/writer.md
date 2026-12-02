@@ -1,6 +1,8 @@
 ---
 description: 写作者：LaTeX 论文撰写、图 1–7 与表 1–3、cover letter/supplementary，只读冻结结果，严守贡献表述门槛
 mode: subagent
+model: opencode-go/claude-haiku-5-5
+steps: 50
 permissions:
   - action: read
     resource: "*"

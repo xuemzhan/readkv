@@ -1,3 +1,5 @@
+> **STATUS: superseded** by `p5_final_signoff.md` (2026-11-23) and subsequently by `p5_full_candidate_resignoff.md` (2026-11-24). Historical record only; its kd table uses pair-level CIs, superseded by the v2.3 dual-CI convention in the manuscript. Do not use as a submission authorization. See `docs/decisions/DECISION_LOG.md`.
+
 # 最终收口裁决：失败边界 / 数据泄漏教训研究（V2.0 · 终稿）
 
 > 裁决人：PI / 课题组长。日期：2026-11-23。

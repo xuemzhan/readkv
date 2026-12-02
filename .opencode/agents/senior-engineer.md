@@ -1,6 +1,8 @@
 ---
 description: 高级工程师/Implementation Auditor：高风险实现深度审计，审查 GPU hooks/数据管线/评测统计/数值稳定性，不改冻结判据
 mode: subagent
+model: opencode-go/glm-5.3
+steps: 30
 permissions:
   - action: read
     resource: "*"

@@ -1,6 +1,8 @@
 ---
 description: 工程师：代码实现（含 GPU hooks）、构造反事实对、跑 P0–P5 阶段脚本、产出 scores.jsonl 与可复现环境，不改冻结判据
 mode: subagent
+model: opencode-go/kimi-k2.7-code
+steps: 60
 permissions:
   - action: edit
     resource: "*"

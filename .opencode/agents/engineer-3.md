@@ -1,6 +1,8 @@
 ---
 description: 工程师（并行实例 3）：分担 Huber δ 网格并行锁定与审计辅助；权限与工程师一致，不改冻结判据
 mode: subagent
+model: opencode/deepseek-v4.1-flash-free
+steps: 40
 permissions:
   - action: edit
     resource: "*"

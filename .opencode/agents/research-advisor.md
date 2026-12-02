@@ -1,6 +1,8 @@
 ---
 description: 研究问题顾问（联网独立评估）：结合互联网文献与仓库冻结产物，评估方向/方案/实验/结果的合理性，给出带证据与不确定性说明的 Go / Conditional Go / Pivot / No-Go 结论
 mode: subagent
+model: opencode-go/deepseek-v4-pro
+steps: 30
 permissions:
   - action: edit
     resource: "*"

@@ -1,3 +1,5 @@
+> **STATUS: superseded** by `final_boundary_study_signoff.md` (2026-11-23), then by `p5_final_signoff.md` / `p5_final_resignoff.md` / `p5_full_candidate_resignoff.md`. Historical record only; P2 was later formally cancelled. Do not use as a submission authorization. See `docs/decisions/DECISION_LOG.md`.
+
 # 最终裁决与投递签 off（反事实功能保真 V2.0 · P0–P1 阶段）
 
 > 裁决人：PI / 课题组长。日期：2026-11-23。

@@ -1,14 +1,406 @@
 [
   {
+    "run_id": "verify_stage3b_adapter",
+    "ok": false,
+    "problems": [
+      "git_hash='no-git' not in HEAD history (HEAD='f782046')",
+      "commit tree lacks run code: experiments/P0_gpu.py,experiments/P1_gpu.py,experiments/P1_kd_gpu.py,src/readkv/models/gpu_backend.py",
+      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair",
+      "protocol_version '1.0' incompatible with frozen V2 prereg"
+    ],
+    "superseded": false,
+    "git_hash": "no-git",
+    "head_hash": "f782046",
+    "git_hash_in_history": false,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": false,
+    "missing_code_paths": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": false,
+      "model_pair": "",
+      "exempt": false,
+      "problems": [
+        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      ]
+    },
+    "protocol_compat": {
+      "ok": false,
+      "protocol_version": "1.0",
+      "problems": [
+        "protocol_version '1.0' incompatible with frozen V2 prereg"
+      ]
+    }
+  },
+  {
+    "run_id": "verify_stage3b_behavioral",
+    "ok": false,
+    "problems": [
+      "git_hash='no-git' not in HEAD history (HEAD='f782046')",
+      "commit tree lacks run code: experiments/P0_gpu.py,experiments/P1_gpu.py,experiments/P1_kd_gpu.py,src/readkv/models/gpu_backend.py",
+      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair",
+      "protocol_version '1.0' incompatible with frozen V2 prereg"
+    ],
+    "superseded": false,
+    "git_hash": "no-git",
+    "head_hash": "f782046",
+    "git_hash_in_history": false,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": false,
+    "missing_code_paths": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": false,
+      "model_pair": "",
+      "exempt": false,
+      "problems": [
+        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      ]
+    },
+    "protocol_compat": {
+      "ok": false,
+      "protocol_version": "1.0",
+      "problems": [
+        "protocol_version '1.0' incompatible with frozen V2 prereg"
+      ]
+    }
+  },
+  {
+    "run_id": "verify_stage3b_closed_form",
+    "ok": false,
+    "problems": [
+      "git_hash='no-git' not in HEAD history (HEAD='f782046')",
+      "commit tree lacks run code: experiments/P0_gpu.py,experiments/P1_gpu.py,experiments/P1_kd_gpu.py,src/readkv/models/gpu_backend.py",
+      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair",
+      "protocol_version '1.0' incompatible with frozen V2 prereg"
+    ],
+    "superseded": false,
+    "git_hash": "no-git",
+    "head_hash": "f782046",
+    "git_hash_in_history": false,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": false,
+    "missing_code_paths": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": false,
+      "model_pair": "",
+      "exempt": false,
+      "problems": [
+        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      ]
+    },
+    "protocol_compat": {
+      "ok": false,
+      "protocol_version": "1.0",
+      "problems": [
+        "protocol_version '1.0' incompatible with frozen V2 prereg"
+      ]
+    }
+  },
+  {
+    "run_id": "verify_stage3b_summary",
+    "ok": false,
+    "problems": [
+      "git_hash='no-git' not in HEAD history (HEAD='f782046')",
+      "commit tree lacks run code: experiments/P0_gpu.py,experiments/P1_gpu.py,experiments/P1_kd_gpu.py,src/readkv/models/gpu_backend.py",
+      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair",
+      "protocol_version '1.0' incompatible with frozen V2 prereg"
+    ],
+    "superseded": false,
+    "git_hash": "no-git",
+    "head_hash": "f782046",
+    "git_hash_in_history": false,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": false,
+    "missing_code_paths": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": false,
+      "model_pair": "",
+      "exempt": false,
+      "problems": [
+        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      ]
+    },
+    "protocol_compat": {
+      "ok": false,
+      "protocol_version": "1.0",
+      "problems": [
+        "protocol_version '1.0' incompatible with frozen V2 prereg"
+      ]
+    }
+  },
+  {
+    "run_id": "verify_stage4_probes",
+    "ok": false,
+    "problems": [
+      "git_hash='no-git' not in HEAD history (HEAD='f782046')",
+      "commit tree lacks run code: experiments/P0_gpu.py,experiments/P1_gpu.py,experiments/P1_kd_gpu.py,src/readkv/models/gpu_backend.py",
+      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair",
+      "protocol_version '1.0' incompatible with frozen V2 prereg"
+    ],
+    "superseded": false,
+    "git_hash": "no-git",
+    "head_hash": "f782046",
+    "git_hash_in_history": false,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": false,
+    "missing_code_paths": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": false,
+      "model_pair": "",
+      "exempt": false,
+      "problems": [
+        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      ]
+    },
+    "protocol_compat": {
+      "ok": false,
+      "protocol_version": "1.0",
+      "problems": [
+        "protocol_version '1.0' incompatible with frozen V2 prereg"
+      ]
+    }
+  },
+  {
+    "run_id": "verify_stage4_summary",
+    "ok": false,
+    "problems": [
+      "git_hash='no-git' not in HEAD history (HEAD='f782046')",
+      "commit tree lacks run code: experiments/P0_gpu.py,experiments/P1_gpu.py,experiments/P1_kd_gpu.py,src/readkv/models/gpu_backend.py",
+      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair",
+      "protocol_version '1.0' incompatible with frozen V2 prereg"
+    ],
+    "superseded": false,
+    "git_hash": "no-git",
+    "head_hash": "f782046",
+    "git_hash_in_history": false,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": false,
+    "missing_code_paths": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": false,
+      "model_pair": "",
+      "exempt": false,
+      "problems": [
+        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      ]
+    },
+    "protocol_compat": {
+      "ok": false,
+      "protocol_version": "1.0",
+      "problems": [
+        "protocol_version '1.0' incompatible with frozen V2 prereg"
+      ]
+    }
+  },
+  {
     "run_id": "anchor_squad_affine_seed0",
-    "ok": true,
-    "problems": [],
+    "ok": false,
+    "problems": [
+      "run-producing code differs between config.git_hash and HEAD"
+    ],
     "superseded": false,
     "git_hash": "b7b9f50",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": true,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -46,14 +438,16 @@
   },
   {
     "run_id": "anchor_squad_kd_seed0",
-    "ok": true,
-    "problems": [],
+    "ok": false,
+    "problems": [
+      "run-producing code differs between config.git_hash and HEAD"
+    ],
     "superseded": false,
     "git_hash": "b7b9f50",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": true,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -93,14 +487,14 @@
     "run_id": "audit_2x2_A00_s0",
     "ok": false,
     "problems": [
-      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      "run-producing code differs between config.git_hash and HEAD"
     ],
     "superseded": false,
     "git_hash": "fec8a64",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": false,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -122,12 +516,14 @@
     "missing_code_paths": [],
     "dirty_run_paths": [],
     "model_pair_check": {
-      "ok": false,
+      "ok": true,
       "model_pair": "",
-      "exempt": false,
-      "problems": [
-        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
-      ]
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
     },
     "protocol_compat": {
       "ok": true,
@@ -139,14 +535,14 @@
     "run_id": "audit_2x2_A00_s1",
     "ok": false,
     "problems": [
-      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      "run-producing code differs between config.git_hash and HEAD"
     ],
     "superseded": false,
     "git_hash": "c58f0d1",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": false,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -168,12 +564,14 @@
     "missing_code_paths": [],
     "dirty_run_paths": [],
     "model_pair_check": {
-      "ok": false,
+      "ok": true,
       "model_pair": "",
-      "exempt": false,
-      "problems": [
-        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
-      ]
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
     },
     "protocol_compat": {
       "ok": true,
@@ -185,14 +583,14 @@
     "run_id": "audit_2x2_A00_s2",
     "ok": false,
     "problems": [
-      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      "run-producing code differs between config.git_hash and HEAD"
     ],
     "superseded": false,
     "git_hash": "9485596",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": false,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -214,12 +612,14 @@
     "missing_code_paths": [],
     "dirty_run_paths": [],
     "model_pair_check": {
-      "ok": false,
+      "ok": true,
       "model_pair": "",
-      "exempt": false,
-      "problems": [
-        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
-      ]
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
     },
     "protocol_compat": {
       "ok": true,
@@ -231,14 +631,14 @@
     "run_id": "audit_2x2_A01_s0",
     "ok": false,
     "problems": [
-      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      "run-producing code differs between config.git_hash and HEAD"
     ],
     "superseded": false,
     "git_hash": "2ef23ab",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": false,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -260,12 +660,14 @@
     "missing_code_paths": [],
     "dirty_run_paths": [],
     "model_pair_check": {
-      "ok": false,
+      "ok": true,
       "model_pair": "",
-      "exempt": false,
-      "problems": [
-        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
-      ]
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
     },
     "protocol_compat": {
       "ok": true,
@@ -277,14 +679,14 @@
     "run_id": "audit_2x2_A01_s1",
     "ok": false,
     "problems": [
-      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      "run-producing code differs between config.git_hash and HEAD"
     ],
     "superseded": false,
     "git_hash": "eca1b1d",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": false,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -306,12 +708,14 @@
     "missing_code_paths": [],
     "dirty_run_paths": [],
     "model_pair_check": {
-      "ok": false,
+      "ok": true,
       "model_pair": "",
-      "exempt": false,
-      "problems": [
-        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
-      ]
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
     },
     "protocol_compat": {
       "ok": true,
@@ -323,14 +727,14 @@
     "run_id": "audit_2x2_A01_s2",
     "ok": false,
     "problems": [
-      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      "run-producing code differs between config.git_hash and HEAD"
     ],
     "superseded": false,
     "git_hash": "dce2ee4",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": false,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -352,12 +756,14 @@
     "missing_code_paths": [],
     "dirty_run_paths": [],
     "model_pair_check": {
-      "ok": false,
+      "ok": true,
       "model_pair": "",
-      "exempt": false,
-      "problems": [
-        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
-      ]
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
     },
     "protocol_compat": {
       "ok": true,
@@ -369,14 +775,14 @@
     "run_id": "audit_2x2_A10_s0",
     "ok": false,
     "problems": [
-      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      "run-producing code differs between config.git_hash and HEAD"
     ],
     "superseded": false,
     "git_hash": "290e959",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": false,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -398,12 +804,14 @@
     "missing_code_paths": [],
     "dirty_run_paths": [],
     "model_pair_check": {
-      "ok": false,
+      "ok": true,
       "model_pair": "",
-      "exempt": false,
-      "problems": [
-        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
-      ]
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
     },
     "protocol_compat": {
       "ok": true,
@@ -415,14 +823,14 @@
     "run_id": "audit_2x2_A10_s1",
     "ok": false,
     "problems": [
-      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      "run-producing code differs between config.git_hash and HEAD"
     ],
     "superseded": false,
     "git_hash": "97e6fe0",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": false,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -444,12 +852,14 @@
     "missing_code_paths": [],
     "dirty_run_paths": [],
     "model_pair_check": {
-      "ok": false,
+      "ok": true,
       "model_pair": "",
-      "exempt": false,
-      "problems": [
-        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
-      ]
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
     },
     "protocol_compat": {
       "ok": true,
@@ -461,14 +871,14 @@
     "run_id": "audit_2x2_A10_s2",
     "ok": false,
     "problems": [
-      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      "run-producing code differs between config.git_hash and HEAD"
     ],
     "superseded": false,
     "git_hash": "8e85071",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": false,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -490,12 +900,14 @@
     "missing_code_paths": [],
     "dirty_run_paths": [],
     "model_pair_check": {
-      "ok": false,
+      "ok": true,
       "model_pair": "",
-      "exempt": false,
-      "problems": [
-        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
-      ]
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
     },
     "protocol_compat": {
       "ok": true,
@@ -507,14 +919,14 @@
     "run_id": "audit_2x2_A11_s0",
     "ok": false,
     "problems": [
-      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      "run-producing code differs between config.git_hash and HEAD"
     ],
     "superseded": false,
     "git_hash": "43cc800",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": false,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -536,12 +948,14 @@
     "missing_code_paths": [],
     "dirty_run_paths": [],
     "model_pair_check": {
-      "ok": false,
+      "ok": true,
       "model_pair": "",
-      "exempt": false,
-      "problems": [
-        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
-      ]
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
     },
     "protocol_compat": {
       "ok": true,
@@ -553,14 +967,14 @@
     "run_id": "audit_2x2_A11_s1",
     "ok": false,
     "problems": [
-      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      "run-producing code differs between config.git_hash and HEAD"
     ],
     "superseded": false,
     "git_hash": "26feb0d",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": false,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -582,12 +996,14 @@
     "missing_code_paths": [],
     "dirty_run_paths": [],
     "model_pair_check": {
-      "ok": false,
+      "ok": true,
       "model_pair": "",
-      "exempt": false,
-      "problems": [
-        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
-      ]
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
     },
     "protocol_compat": {
       "ok": true,
@@ -599,11 +1015,118 @@
     "run_id": "audit_2x2_A11_s2",
     "ok": false,
     "problems": [
-      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      "run-producing code differs between config.git_hash and HEAD"
     ],
     "superseded": false,
     "git_hash": "14b1a57",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
+    "git_hash_in_history": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": true,
+    "missing_code_paths": [],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": true,
+      "model_pair": "",
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
+    },
+    "protocol_compat": {
+      "ok": true,
+      "protocol_version": "2.0",
+      "problems": []
+    }
+  },
+  {
+    "run_id": "audit_seq_A00_s0",
+    "ok": false,
+    "problems": [
+      "run-producing code differs between config.git_hash and HEAD"
+    ],
+    "superseded": true,
+    "git_hash": "a05e9b3",
+    "head_hash": "f782046",
+    "git_hash_in_history": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": true,
+    "missing_code_paths": [],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": true,
+      "model_pair": "",
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
+    },
+    "protocol_compat": {
+      "ok": true,
+      "protocol_version": "2.8",
+      "problems": [],
+      "v28_fields": {
+        "ok": true,
+        "problems": [],
+        "version_tag": "legacy_458de18",
+        "seed": 0,
+        "input_sha256_present": {
+          "train": true,
+          "val": true
+        },
+        "zero_re_prefill": true,
+        "sealed_test_read": false,
+        "tokenizer_fingerprint": "5b99b5662966bd3f"
+      }
+    }
+  },
+  {
+    "run_id": "audit_seq_A00_s0_b0",
+    "ok": true,
+    "problems": [],
+    "superseded": false,
+    "git_hash": "35e78e0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": true,
     "traceable": true,
@@ -628,17 +1151,632 @@
     "missing_code_paths": [],
     "dirty_run_paths": [],
     "model_pair_check": {
-      "ok": false,
+      "ok": true,
       "model_pair": "",
-      "exempt": false,
-      "problems": [
-        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
-      ]
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
     },
     "protocol_compat": {
       "ok": true,
-      "protocol_version": "2.0",
+      "protocol_version": "2.8",
+      "problems": [],
+      "v28_fields": {
+        "ok": true,
+        "problems": [],
+        "version_tag": "legacy_458de18",
+        "seed": 0,
+        "input_sha256_present": {
+          "train": true,
+          "val": true
+        },
+        "zero_re_prefill": true,
+        "sealed_test_read": false,
+        "tokenizer_fingerprint": "5b99b5662966bd3f"
+      }
+    }
+  },
+  {
+    "run_id": "audit_seq_A00_s1",
+    "ok": false,
+    "problems": [
+      "run-producing code differs between config.git_hash and HEAD"
+    ],
+    "superseded": true,
+    "git_hash": "a05e9b3",
+    "head_hash": "f782046",
+    "git_hash_in_history": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": true,
+    "missing_code_paths": [],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": true,
+      "model_pair": "",
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
       "problems": []
+    },
+    "protocol_compat": {
+      "ok": true,
+      "protocol_version": "2.8",
+      "problems": [],
+      "v28_fields": {
+        "ok": true,
+        "problems": [],
+        "version_tag": "legacy_458de18",
+        "seed": 1,
+        "input_sha256_present": {
+          "train": true,
+          "val": true
+        },
+        "zero_re_prefill": true,
+        "sealed_test_read": false,
+        "tokenizer_fingerprint": "5b99b5662966bd3f"
+      }
+    }
+  },
+  {
+    "run_id": "audit_seq_A00_s1_b0",
+    "ok": true,
+    "problems": [],
+    "superseded": false,
+    "git_hash": "35e78e0",
+    "head_hash": "f782046",
+    "git_hash_in_history": true,
+    "run_code_unchanged_vs_head": true,
+    "traceable": true,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": true,
+    "missing_code_paths": [],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": true,
+      "model_pair": "",
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
+    },
+    "protocol_compat": {
+      "ok": true,
+      "protocol_version": "2.8",
+      "problems": [],
+      "v28_fields": {
+        "ok": true,
+        "problems": [],
+        "version_tag": "legacy_458de18",
+        "seed": 1,
+        "input_sha256_present": {
+          "train": true,
+          "val": true
+        },
+        "zero_re_prefill": true,
+        "sealed_test_read": false,
+        "tokenizer_fingerprint": "5b99b5662966bd3f"
+      }
+    }
+  },
+  {
+    "run_id": "audit_seq_A00_s2",
+    "ok": false,
+    "problems": [
+      "run-producing code differs between config.git_hash and HEAD"
+    ],
+    "superseded": true,
+    "git_hash": "a05e9b3",
+    "head_hash": "f782046",
+    "git_hash_in_history": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": true,
+    "missing_code_paths": [],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": true,
+      "model_pair": "",
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
+    },
+    "protocol_compat": {
+      "ok": true,
+      "protocol_version": "2.8",
+      "problems": [],
+      "v28_fields": {
+        "ok": true,
+        "problems": [],
+        "version_tag": "legacy_458de18",
+        "seed": 2,
+        "input_sha256_present": {
+          "train": true,
+          "val": true
+        },
+        "zero_re_prefill": true,
+        "sealed_test_read": false,
+        "tokenizer_fingerprint": "5b99b5662966bd3f"
+      }
+    }
+  },
+  {
+    "run_id": "audit_seq_A00_s2_b0",
+    "ok": true,
+    "problems": [],
+    "superseded": false,
+    "git_hash": "35e78e0",
+    "head_hash": "f782046",
+    "git_hash_in_history": true,
+    "run_code_unchanged_vs_head": true,
+    "traceable": true,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": true,
+    "missing_code_paths": [],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": true,
+      "model_pair": "",
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
+    },
+    "protocol_compat": {
+      "ok": true,
+      "protocol_version": "2.8",
+      "problems": [],
+      "v28_fields": {
+        "ok": true,
+        "problems": [],
+        "version_tag": "legacy_458de18",
+        "seed": 2,
+        "input_sha256_present": {
+          "train": true,
+          "val": true
+        },
+        "zero_re_prefill": true,
+        "sealed_test_read": false,
+        "tokenizer_fingerprint": "5b99b5662966bd3f"
+      }
+    }
+  },
+  {
+    "run_id": "audit_seq_A11_s0",
+    "ok": false,
+    "problems": [
+      "run-producing code differs between config.git_hash and HEAD"
+    ],
+    "superseded": true,
+    "git_hash": "a05e9b3",
+    "head_hash": "f782046",
+    "git_hash_in_history": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": true,
+    "missing_code_paths": [],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": true,
+      "model_pair": "",
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
+    },
+    "protocol_compat": {
+      "ok": true,
+      "protocol_version": "2.8",
+      "problems": [],
+      "v28_fields": {
+        "ok": true,
+        "problems": [],
+        "version_tag": "fixed_efc3ba3",
+        "seed": 0,
+        "input_sha256_present": {
+          "train": true,
+          "val": true
+        },
+        "zero_re_prefill": true,
+        "sealed_test_read": false,
+        "tokenizer_fingerprint": "5b99b5662966bd3f"
+      }
+    }
+  },
+  {
+    "run_id": "audit_seq_A11_s0_b0",
+    "ok": true,
+    "problems": [],
+    "superseded": false,
+    "git_hash": "35e78e0",
+    "head_hash": "f782046",
+    "git_hash_in_history": true,
+    "run_code_unchanged_vs_head": true,
+    "traceable": true,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": true,
+    "missing_code_paths": [],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": true,
+      "model_pair": "",
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
+    },
+    "protocol_compat": {
+      "ok": true,
+      "protocol_version": "2.8",
+      "problems": [],
+      "v28_fields": {
+        "ok": true,
+        "problems": [],
+        "version_tag": "fixed_efc3ba3",
+        "seed": 0,
+        "input_sha256_present": {
+          "train": true,
+          "val": true
+        },
+        "zero_re_prefill": true,
+        "sealed_test_read": false,
+        "tokenizer_fingerprint": "5b99b5662966bd3f"
+      }
+    }
+  },
+  {
+    "run_id": "audit_seq_A11_s1",
+    "ok": false,
+    "problems": [
+      "run-producing code differs between config.git_hash and HEAD"
+    ],
+    "superseded": true,
+    "git_hash": "a05e9b3",
+    "head_hash": "f782046",
+    "git_hash_in_history": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": true,
+    "missing_code_paths": [],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": true,
+      "model_pair": "",
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
+    },
+    "protocol_compat": {
+      "ok": true,
+      "protocol_version": "2.8",
+      "problems": [],
+      "v28_fields": {
+        "ok": true,
+        "problems": [],
+        "version_tag": "fixed_efc3ba3",
+        "seed": 1,
+        "input_sha256_present": {
+          "train": true,
+          "val": true
+        },
+        "zero_re_prefill": true,
+        "sealed_test_read": false,
+        "tokenizer_fingerprint": "5b99b5662966bd3f"
+      }
+    }
+  },
+  {
+    "run_id": "audit_seq_A11_s1_b0",
+    "ok": true,
+    "problems": [],
+    "superseded": false,
+    "git_hash": "35e78e0",
+    "head_hash": "f782046",
+    "git_hash_in_history": true,
+    "run_code_unchanged_vs_head": true,
+    "traceable": true,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": true,
+    "missing_code_paths": [],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": true,
+      "model_pair": "",
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
+    },
+    "protocol_compat": {
+      "ok": true,
+      "protocol_version": "2.8",
+      "problems": [],
+      "v28_fields": {
+        "ok": true,
+        "problems": [],
+        "version_tag": "fixed_efc3ba3",
+        "seed": 1,
+        "input_sha256_present": {
+          "train": true,
+          "val": true
+        },
+        "zero_re_prefill": true,
+        "sealed_test_read": false,
+        "tokenizer_fingerprint": "5b99b5662966bd3f"
+      }
+    }
+  },
+  {
+    "run_id": "audit_seq_A11_s2",
+    "ok": false,
+    "problems": [
+      "run-producing code differs between config.git_hash and HEAD"
+    ],
+    "superseded": true,
+    "git_hash": "a05e9b3",
+    "head_hash": "f782046",
+    "git_hash_in_history": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": true,
+    "missing_code_paths": [],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": true,
+      "model_pair": "",
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
+    },
+    "protocol_compat": {
+      "ok": true,
+      "protocol_version": "2.8",
+      "problems": [],
+      "v28_fields": {
+        "ok": true,
+        "problems": [],
+        "version_tag": "fixed_efc3ba3",
+        "seed": 2,
+        "input_sha256_present": {
+          "train": true,
+          "val": true
+        },
+        "zero_re_prefill": true,
+        "sealed_test_read": false,
+        "tokenizer_fingerprint": "5b99b5662966bd3f"
+      }
+    }
+  },
+  {
+    "run_id": "audit_seq_A11_s2_b0",
+    "ok": true,
+    "problems": [],
+    "superseded": false,
+    "git_hash": "35e78e0",
+    "head_hash": "f782046",
+    "git_hash_in_history": true,
+    "run_code_unchanged_vs_head": true,
+    "traceable": true,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": true,
+    "missing_code_paths": [],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": true,
+      "model_pair": "",
+      "inferred_model_pair": "qwen3-1.7b-to-0.6b",
+      "exempt": true,
+      "infer_2x2": true,
+      "inference_note": "2×2 audit run: model determined by hardcoded 1.7B→0.6B entrypoint default + equal-depth assertion (v2.7 §1); model_pair field replaced by calibration_version/validation_version + input_sha256 (no run_id hardcoded)",
+      "equal_depth_asserted": true,
+      "problems": []
+    },
+    "protocol_compat": {
+      "ok": true,
+      "protocol_version": "2.8",
+      "problems": [],
+      "v28_fields": {
+        "ok": true,
+        "problems": [],
+        "version_tag": "fixed_efc3ba3",
+        "seed": 2,
+        "input_sha256_present": {
+          "train": true,
+          "val": true
+        },
+        "zero_re_prefill": true,
+        "sealed_test_read": false,
+        "tokenizer_fingerprint": "5b99b5662966bd3f"
+      }
     }
   },
   {
@@ -649,7 +1787,7 @@
     ],
     "superseded": true,
     "git_hash": "458de18",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -700,7 +1838,7 @@
     ],
     "superseded": true,
     "git_hash": "ff578b5",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -751,7 +1889,7 @@
     ],
     "superseded": true,
     "git_hash": "a04990d",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -796,14 +1934,16 @@
   },
   {
     "run_id": "e0_clean_mvp_seed0",
-    "ok": true,
-    "problems": [],
+    "ok": false,
+    "problems": [
+      "run-producing code differs between config.git_hash and HEAD"
+    ],
     "superseded": false,
     "git_hash": "efc3ba3",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": false,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -852,7 +1992,7 @@
     ],
     "superseded": true,
     "git_hash": "53e9bc5",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -909,7 +2049,7 @@
     ],
     "superseded": true,
     "git_hash": "458de18",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -961,7 +2101,7 @@
     ],
     "superseded": true,
     "git_hash": "53e9bc5",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -1012,14 +2152,16 @@
   },
   {
     "run_id": "p1_clean_mvp_seed0",
-    "ok": true,
-    "problems": [],
+    "ok": false,
+    "problems": [
+      "run-producing code differs between config.git_hash and HEAD"
+    ],
     "superseded": false,
     "git_hash": "efc3ba3",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": false,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -1061,14 +2203,16 @@
   },
   {
     "run_id": "p1_clean_mvp_seed1",
-    "ok": true,
-    "problems": [],
+    "ok": false,
+    "problems": [
+      "run-producing code differs between config.git_hash and HEAD"
+    ],
     "superseded": false,
     "git_hash": "efc3ba3",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": false,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -1110,14 +2254,16 @@
   },
   {
     "run_id": "p1_clean_mvp_seed2",
-    "ok": true,
-    "problems": [],
+    "ok": false,
+    "problems": [
+      "run-producing code differs between config.git_hash and HEAD"
+    ],
     "superseded": false,
     "git_hash": "efc3ba3",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": false,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -1165,7 +2311,7 @@
     ],
     "superseded": true,
     "git_hash": "458de18",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -1216,7 +2362,7 @@
     ],
     "superseded": true,
     "git_hash": "a04990d",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -1267,7 +2413,7 @@
     ],
     "superseded": true,
     "git_hash": "a04990d",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -1322,7 +2468,7 @@
     ],
     "superseded": true,
     "git_hash": "53e9bc5",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -1387,7 +2533,7 @@
     ],
     "superseded": true,
     "git_hash": "53e9bc5",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -1452,7 +2598,7 @@
     ],
     "superseded": true,
     "git_hash": "53e9bc5",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -1513,7 +2659,7 @@
     ],
     "superseded": true,
     "git_hash": "458de18",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -1564,7 +2710,7 @@
     ],
     "superseded": true,
     "git_hash": "458de18",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -1615,7 +2761,7 @@
     ],
     "superseded": true,
     "git_hash": "458de18",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -1667,7 +2813,7 @@
     ],
     "superseded": true,
     "git_hash": "53e9bc5",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -1725,7 +2871,7 @@
     ],
     "superseded": true,
     "git_hash": "53e9bc5",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -1783,7 +2929,7 @@
     ],
     "superseded": true,
     "git_hash": "53e9bc5",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -1834,14 +2980,16 @@
   },
   {
     "run_id": "p1_kd_clean_mvp_seed0",
-    "ok": true,
-    "problems": [],
+    "ok": false,
+    "problems": [
+      "run-producing code differs between config.git_hash and HEAD"
+    ],
     "superseded": false,
     "git_hash": "6413ba0",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": false,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -1883,14 +3031,16 @@
   },
   {
     "run_id": "p1_kd_clean_mvp_seed1",
-    "ok": true,
-    "problems": [],
+    "ok": false,
+    "problems": [
+      "run-producing code differs between config.git_hash and HEAD"
+    ],
     "superseded": false,
     "git_hash": "6413ba0",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": false,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -1932,14 +3082,16 @@
   },
   {
     "run_id": "p1_kd_clean_mvp_seed2",
-    "ok": true,
-    "problems": [],
+    "ok": false,
+    "problems": [
+      "run-producing code differs between config.git_hash and HEAD"
+    ],
     "superseded": false,
     "git_hash": "6413ba0",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
-    "run_code_unchanged_vs_head": true,
-    "traceable": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
     "anchor_run": false,
     "code_paths_checked": [
       "experiments/P0_gpu.py",
@@ -1987,7 +3139,7 @@
     ],
     "superseded": true,
     "git_hash": "9d474be",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -2038,7 +3190,7 @@
     ],
     "superseded": true,
     "git_hash": "6784780",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -2089,7 +3241,7 @@
     ],
     "superseded": true,
     "git_hash": "6784780",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -2140,7 +3292,7 @@
     ],
     "superseded": true,
     "git_hash": "6784780",
-    "head_hash": "3ed85f0",
+    "head_hash": "f782046",
     "git_hash_in_history": true,
     "run_code_unchanged_vs_head": false,
     "traceable": false,
@@ -2176,6 +3328,184 @@
       },
       "problems": [],
       "errata_hint": null
+    },
+    "protocol_compat": {
+      "ok": true,
+      "protocol_version": "2.0",
+      "problems": []
+    }
+  },
+  {
+    "run_id": "v2_p2_final",
+    "ok": false,
+    "problems": [
+      "run-producing code differs between config.git_hash and HEAD",
+      "commit tree lacks run code: experiments/P0_gpu.py,experiments/P1_gpu.py,experiments/P1_kd_gpu.py,src/readkv/models/gpu_backend.py",
+      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+    ],
+    "superseded": false,
+    "git_hash": "bf2a2c0",
+    "head_hash": "f782046",
+    "git_hash_in_history": true,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": false,
+    "missing_code_paths": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/train/kd_gpu.py"
+    ],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": false,
+      "model_pair": "",
+      "exempt": false,
+      "problems": [
+        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      ]
+    },
+    "protocol_compat": {
+      "ok": true,
+      "protocol_version": "2.0",
+      "problems": []
+    }
+  },
+  {
+    "run_id": "v2_p5_full",
+    "ok": false,
+    "problems": [
+      "git_hash='no-git' not in HEAD history (HEAD='f782046')",
+      "commit tree lacks run code: experiments/P0_gpu.py,experiments/P1_gpu.py,experiments/P1_kd_gpu.py,src/readkv/models/gpu_backend.py",
+      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+    ],
+    "superseded": false,
+    "git_hash": "no-git",
+    "head_hash": "f782046",
+    "git_hash_in_history": false,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": false,
+    "missing_code_paths": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": false,
+      "model_pair": "",
+      "exempt": false,
+      "problems": [
+        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      ]
+    },
+    "protocol_compat": {
+      "ok": true,
+      "protocol_version": "2.0",
+      "problems": []
+    }
+  },
+  {
+    "run_id": "v2_reference_p1",
+    "ok": false,
+    "problems": [
+      "git_hash='no-git' not in HEAD history (HEAD='f782046')",
+      "commit tree lacks run code: experiments/P0_gpu.py,experiments/P1_gpu.py,experiments/P1_kd_gpu.py,src/readkv/models/gpu_backend.py",
+      "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+    ],
+    "superseded": false,
+    "git_hash": "no-git",
+    "head_hash": "f782046",
+    "git_hash_in_history": false,
+    "run_code_unchanged_vs_head": false,
+    "traceable": false,
+    "anchor_run": false,
+    "code_paths_checked": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "anchor_code_checked": false,
+    "code_tracked": false,
+    "missing_code_paths": [
+      "experiments/P0_gpu.py",
+      "experiments/P1_gpu.py",
+      "experiments/P1_kd_gpu.py",
+      "src/readkv/models/gpu_backend.py",
+      "src/readkv/models/hooks.py",
+      "src/readkv/evaluate/cf_pipeline.py",
+      "scripts/gen_teacher_cache.py",
+      "scripts/consistency_check.py",
+      "src/readkv/train/kd_gpu.py",
+      "src/readkv/models/cf_rct.py",
+      "src/readkv/train/cf_rct.py",
+      "src/readkv/models/layer_map.py",
+      "src/readkv/models/loader.py"
+    ],
+    "dirty_run_paths": [],
+    "model_pair_check": {
+      "ok": false,
+      "model_pair": "",
+      "exempt": false,
+      "problems": [
+        "unknown model_pair '': no PAIR_EXPECT entry and teacher/student paths do not identify a known pair"
+      ]
     },
     "protocol_compat": {
       "ok": true,

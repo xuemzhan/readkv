@@ -1,0 +1,194 @@
+# ============================================================
+# GPU 实验协议草案（protocol-v4.0-draft）—— audit3 消融 / kd 机制 / 密封评测
+# 本文件为**提案草案，未冻结、未授权**；在 PI 书面批准并由 PI/指定人签署前，
+# 不得启动任何 GPU run。任何正式运行前必须把 status 改为 frozen 并填 frozen_on。
+# 本文件不回写 v2.1–v2.9，也不改变已发表稿的冻结数字。
+# 配套说明：docs/audit/GPU_experiment_plan_audit2.md
+# ============================================================
+version: "4.0-draft"
+status: "proposed-draft"          # proposed-draft -> frozen（需 PI 签核）
+frozen: false
+frozen_on: null
+frozen_by: null
+decision_ref: []                  # 批准后填入 PI 裁决文件
+requires:
+  - "PI written approval of the experiment scope (E1-E5 or a subset)"
+  - "external registration only if E4 is claimed as confirmatory"
+
+# ------------------------------------------------------------
+# 0. 不可变边界
+# ------------------------------------------------------------
+invariants:
+  contributes_to: "only tests the mechanism/family questions left open by docs/audit/audit2.md; adds no method claim"
+  contribution_1: "withdrawn — must not be restored"
+  contribution_2: "withdrawn — must not be restored"
+  contribution_3: "withheld — no method gain may be claimed"
+  p2_p3_p4: "permanently cancelled — this is not a P3 restart"
+  sealed_test: "the v2.1 test split is not used for tuning or new confirmatory evaluation; E3 K3 only reanalyses already-archived v3 scores and split metadata; E4 uses a new sealed corpus only"
+  prior_runs: "A00/A01/A10/A11 and audit_seq_*_b0 are reused only after fingerprint verification; never re-run"
+  no_post_hoc: "no seed, lambda, threshold or sample may be added/changed after seeing results"
+  exploratory_rule: "any family-cluster analysis with <24 clusters is exploratory; E4 with >=24 families may drop the label for its own table only"
+
+# ------------------------------------------------------------
+# 1. 固定运行环境
+# ------------------------------------------------------------
+common_setup:
+  model_pair: "qwen3-1.7b-to-0.6b (28->28 identity layer map; 8 KV heads; head_dim 128)"
+  dtype: "bfloat16"
+  kernel: "sdpa"
+  zero_re_prefill: true
+  seeds: [0, 1, 2]
+  data:
+    fixed: "cf_pairs_v2.1 train 120 / val 60; data/audit_2x2/fixed/{train,val}_seed{0,1,2}.jsonl"
+    legacy: "v2.0 train 120 / val 60; data/audit_2x2/legacy/{train,val}_seed{0,1,2}.jsonl (E5 only)"
+    sealed: "cf_pairs_sealed_v3 (new; >=24 new structures, >=240 pairs; E4 only)"
+  fingerprints: "teacher/student/tokenizer file sha256 (not the master alias), data manifest sha256, code commit, CUDA/driver/transformers versions"
+  scoring: "first-token candidate proxy, identical to the published endpoint"
+  logging:
+    required_fields: "pair_id, sample_id, sample_hash, version_tag, split, slice_id, template_family, cluster, arm, seed, token_len_A/B, cache_seq_len_A/B, g_self_A/B, g_trans_A/B, correct_A/B, pred_A/B, correct_doc_A/B, D_self, D_trans, E_CF, normalized_E_CF, dual_correct, flip_consistency, evaluable, lam, mapper, control, head_perm_seed, n_train_pairs, params, fit_seconds, note"
+    reason: "audit2 Phase 0 found the three control arms lacked per-document correctness"
+  statistics:
+    primary_interval: "template_family cluster bootstrap, 10,000 resamples, 95%"
+    sensitivity: "pair-level interval, reported alongside"
+    reporting: "per seed; never pool seeds; report cluster counts"
+    multiplicity: "primary endpoint per experiment pre-declared; secondary endpoints Holm within family; all unadjusted values reported"
+
+technical_gate:
+  - "input split/pair counts/candidates/gold/family/sample hashes match the manifest"
+  - "Self/Identity anchor, zero re-prefill, K/V capture, position offset, sample order audited"
+  - "peak GPU memory, per-cell time, forward count, cache size recorded"
+  - "smoke run on a separate non-authoritative id; smoke numbers never enter the paper"
+
+# ------------------------------------------------------------
+# 2. 实验矩阵
+# ------------------------------------------------------------
+experiments:
+  E1_pipeline_controls:
+    question: "can the pipeline recover identity, and does it fail when head correspondence is destroyed?"
+    teacher_student: "qwen3-0.6b-to-0.6b (machinery control; not a paper result)"
+    head_perm_rule: "fixed derangement of the 8 KV heads (no fixed point), same across layers; teacher cache only; permutation vector logged in config.json"
+    cells:
+      C1: {control: none, mapper: affine_per_head, lam: 1.0e-3, seed: [0]}
+      C2: {control: head_perm, mapper: affine_per_head, head_perm_seed: [0, 1, 2]}
+      C3: {control: head_perm, mapper: linear_fw, head_perm_seed: [0, 1, 2]}
+    endpoints: ["Joint dual", "Self dual", "E_CF", "per-layer reconstruction R2", "max abs E_CF"]
+    pass_rules:
+      C1: "Joint dual >= Self dual - 0.03 AND R2 >= 0.98 AND max|E_CF| <= 0.5"
+      C2: "Joint dual <= 0.30 (floor); if it recovers, the head permutation was not injected"
+      C3: "per-layer R2 >= 0.95 AND Joint dual >= 0.55"
+      if_C1_fails: "STOP; fix the pipeline; no E2-E5; suspend failure-boundary claims"
+      if_C3_fails: "restrict H3 to per-head affine only"
+
+  E2_mapper_ablation:
+    question: "is the failure a property of the linear family, of per-head factorisation, of lambda, of calibration size, or of the pipeline?"
+    data: "fixed train/val, seeds 0/1/2"
+    cells:
+      M0: {mapper: affine_per_head, lam: 1.0e-3, n_train: 120, reuse: "authoritative A11 after fingerprint check"}
+      M1: {mapper: linear_fw, design: "per-layer, per-channel 1024->1024 ridge with intercept", lam: "family-grouped CV within calibration", cells: 3}
+      M2: {mapper: ridge_per_head, design: "no intercept", lam: "family-grouped CV", cells: 3}
+      M3: {mapper: affine_per_head, lam_grid: [1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1, 1.0], selection: "CV-selected; oracle-lambda reported as diagnostic only", cells: 18}
+      M4: {mapper: affine_per_head, n_train: [30, 60, 120], cells: 6}
+      M5: {mapper: affine_per_head, target: "shuffled (another document's cache, fixed derangement)", cells: 3}
+      M6: {mapper: affine_per_head, layer_map: "fixed permutation", cells: 3}
+    endpoints: ["Joint dual (primary)", "L = Self - Joint in pp", "E_CF", "d_A/d_B", "sign agreement", "R2", "parameter count", "fit seconds"]
+    decision_rules:
+      M1_floor: "Joint dual <= 0.30 -> linear-family failure stands; per-head factorisation is not the cause"
+      M1_recovered: "Joint dual >= 0.60 -> failure is the per-head factorisation/conditioning; rewrite branch B"
+      M1_ambiguous: "0.30 < dual < 0.60 -> no family-failure claim; descriptive only"
+      M3_significant: "any lambda improving dual by >=10 pp with CI excluding 0 -> tuning explains part of the failure; report CV vs oracle"
+      M4_rising: ">=5 pp still rising from 60 to 120 pairs -> data-limited; no family-failure claim"
+      M5_high: "dual >= 0.30 -> leakage; STOP and audit"
+      M6_high: "dual >= 0.30 -> layer-map implementation defect; audit with E1"
+
+  E3_kd_content_vs_template:
+    question: "is kd's advantage content transfer or template memorisation?"
+    cells:
+      K1: {eval: "wrong-doc mapped cache (cyclic next pair)", mappers: [kd_only], cells: 3}
+      K2: {eval: "CPU reanalysis of archived p1_kd_clean_* for d_A/d_B, sign, corr, permutation", cells: 0}
+      K3: {eval: "structurally new split (test, 300 pairs, 16 U-* families)", mappers: [affine_per_head, kd_only], cells: 6, precondition: "locked CPU reanalysis of archived v3 E2 scores; re-run only if fields are missing"}
+      K4: {eval: "seen-skeleton (val S-*) vs new-structure (test U-*) stratified kd-affine dual gap", cells: 0}
+    decision_rules:
+      K1: "kd dual <= 0.30 -> content-specific; >= 0.60 -> non-content shortcut, kd interpretation invalid"
+      K3_K4: "kd-affine dual gap >= 20 pp on U-* with CI excluding 0 -> advantage not skeleton-bound; <10 pp or CI crossing 0 -> advantage is skeleton-bound and must be stated as such"
+
+  E4_sealed_evaluation:
+    question: "does the fixed-configuration ordering reproduce on >=24 genuinely new structures?"
+    data: "cf_pairs_sealed_v3: >=24 new structures, >=240 pairs, new entity/project/date pools; held by a custodian"
+    acceptance_gate:
+      - "skeleton intersection with v2.1 S-* and U-* is empty"
+      - "verbatim document, query and candidate-entity overlap with v2.1 is empty"
+      - "candidate distinctness and gold-label audit pass at 100%"
+      - ">=10 pairs per structure; 24 structures = 24 families"
+      - "evaluator dry run on a public practice set (not part of the result)"
+      - "per-sample hashes and file sha256 in the manifest; evaluation directory read-only"
+    registration: "OSF/AsPredicted before evaluation; lock analysis plan, code commit, data hash; only then may 'pre-registered/confirmatory' be used"
+    cells: "affine (3 calibration seeds) + kd (3 seeds) = 6 evaluation cells, plus one shared Self anchor; single look"
+    primary_endpoint: "Joint dual difference kd - affine, family-cluster 95% CI"
+    secondary: ["L", "E_CF", "sign agreement"]
+    decision_rules:
+      reproduces: "difference >= 0 and CI excludes 0"
+      not_reproduced: "CI includes 0 -> no ordering claim"
+      affine_floor: "affine dual <= 0.30 -> failure boundary reproduced; >= 0.60 -> boundary does not hold and the paper is rewritten from E4"
+      single_look: "no rerun after seeing results; no sample/seed edits"
+
+  E5_calibration_deleak_refit:
+    question: "does A00's Joint advantage come from cal-val query/document/entity overlap?"
+    data: "legacy train/val, seeds 0/1/2; fixed legacy val"
+    variants:
+      V0: {name: legacy_all, drop: none, cells: 3}
+      V1: {name: drop_query, drop: "training pairs whose query occurs in val"}
+      V2: {name: drop_doc, drop: "training pairs sharing a verbatim context with val"}
+      V3: {name: drop_entity, drop: "training pairs sharing any candidate entity with val", note: "likely few pairs; if <30, descriptive only"}
+      V4: {name: drop_all, drop: "union of V1-V3"}
+    endpoints: ["Joint dual on legacy val", "L in pp"]
+    decision_rules:
+      overlap_is_mechanism: "V4 Joint dual within 5 pp of the clean level AND L near 0"
+      overlap_is_not_mechanism: "V4 Joint dual >= 0.55 -> keep 'not identified' wording"
+      insufficient: "if V3 or V4 leaves < 30 training pairs -> descriptive only, excluded from the main verdict; conclusion stays 'not identified'"
+
+# ------------------------------------------------------------
+# 3. 判读分支（预承诺）
+# ------------------------------------------------------------
+interpretation:
+  rule: "freeze before any run; map results to exactly one branch; no post-hoc relabelling"
+  branches:
+    A_family_failure: "C1 passes, M1 floor, M3/M4 not significant -> per-head/full-width linear fails; failure is not tuning or sample size"
+    B_factorisation: "C1 passes, M1 recovered -> failure is per-head factorisation/conditioning, not linearity; rewrite title/abstract claims"
+    C_underfit: "M3 or M4 improves materially -> withdraw the strong 'failure boundary' wording; report archived-lambda/size scope"
+    D_pipeline: "C1 fails or M5/M6 not at floor -> STOP; fix pipeline; all failure claims suspended"
+    E_kd_not_content: "K1 high or K3/K4 advantage collapses -> kd only beats affine on seen skeletons; remove the general 'only arm above the statistics-only control' implication"
+    F_sealed_contradicts: "E4 primary direction/CI contradicts the exploratory ordering -> E4 governs; downgrade all exploratory results"
+    G_overlap: "E5 V4 returns to the clean level -> calibration-side overlap explains A00; §5.3 changes from 'not identified' to 'overlap explains, single defect still not separable'"
+
+# ------------------------------------------------------------
+# 4. 停止规则与预算
+# ------------------------------------------------------------
+stop_rules:
+  - "C1 fails -> stop all GPU work"
+  - "M5 or M6 not at floor -> stop and audit the pipeline"
+  - "E4 registration not completed -> no confirmatory wording; E4 becomes exploratory"
+  - "spend > 12 GPU hours -> reduce to seeds 0-1 and report the reduced scope"
+  - "any OOM/version mismatch -> fix and re-gate; never change dtype/kernel and merge with main results"
+budget_gpu_hours: 8
+budget_notes: "E1 0.5 + E2 1.5 + E3 2.0 + E5 0.6 + E4 1.5 + 20% buffer"
+
+# ------------------------------------------------------------
+# 5. 交付物
+# ------------------------------------------------------------
+deliverables:
+  scripts:
+    - "experiments/ablate_mapper_gpu.py"
+    - "experiments/sealed_eval_gpu.py"
+    - "scripts/build_sealed_set.py"
+    - "scripts/audit3_analysis.py"
+    - "scripts/audit3_verify.py"
+    - "tests/test_ablate_mapper.py"
+  artifacts:
+    - "reports/runs/audit3_* (config/metrics/scores/manifest)"
+    - "reports/audit3_reanalysis.json"
+    - "docs/audit/audit3_results.md"
+  paper:
+    - "replace 'What we did not run' with the ablation subsection"
+    - "add the kd wrong-doc / new-structure stratification"
+    - "add the sealed evaluation subsection as the only confirmatory result"
+    - "update Limitations and, if branch B/C/E/F/G fires, the abstract and title claims"

@@ -1,0 +1,142 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ai et~al.(2026)Ai, He, and Guo]{acc_evidence}
+X.~Ai, H.~He, and W.~Guo.
+\newblock {Does accuracy equal evidence? Reasoning faithfulness under KV cache
+  compression}.
+\newblock In \emph{Findings of the 2026 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP Findings)}, 2026.
+\newblock arXiv preprint arXiv:2608.01631.
+
+\bibitem[Alabdulkareem et~al.(2026)Alabdulkareem, Tenison, Zhang, Zhu, Katz,
+  and Gutfreund]{alabdulkareem2026}
+A.~Alabdulkareem, I.~Tenison, Y.~Zhang, Y.~Zhu, B.~Katz, and D.~Gutfreund.
+\newblock {Swarm telepathy: Prefill-free KV-cache transfer across families},
+  2026.
+\newblock arXiv preprint arXiv:2610.15095.
+
+\bibitem[Behnam et~al.(2026)Behnam, Sanyal, Ponnusamy, Ravi, Sastry, Bandaru,
+  Khare, Lee, and Tumanov]{behnam2026}
+P.~Behnam, D.~Sanyal, P.~Ponnusamy, K.~M. Ravi, P.~Sastry, M.~C. Bandaru,
+  A.~Khare, M.~Lee, and A.~Tumanov.
+\newblock {BridgeKV: Large-model prefill and small-model decoding for LLM
+  inference via KV cache translation}, 2026.
+\newblock arXiv preprint arXiv:2611.11761 [cs.CL]; submitted 9 Nov 2026.
+
+\bibitem[Castin et~al.(2026)Castin, Sakamoto, Filippova, Monteiro, Cuturi, and
+  Ablin]{kvlingo}
+V.~Castin, K.~Sakamoto, A.~Filippova, J.~Monteiro, M.~Cuturi, and P.~Ablin.
+\newblock {KV-Lingo: Learning KV-cache translators with distillation}, 2026.
+\newblock arXiv preprint arXiv:2609.32610; doi:10.48550/arXiv.2609.32610.
+
+\bibitem[Cheng et~al.(2026)Cheng, Das, and Ramnath]{cheng2026}
+J.~Cheng, S.~Das, and R.~Ramnath.
+\newblock {When does latent communication pay? A causal audit of relayed KV
+  caches in multi-agent LLMs}, 2026.
+\newblock arXiv preprint arXiv:2608.04893.
+
+\bibitem[Deng et~al.(2026)Deng, Liu, and Zhu]{deng2026}
+A.~Deng, S.~Liu, and Y.~Zhu.
+\newblock {Close enough is nowhere near: Fidelity-consumability decoupling in
+  KV caches}, 2026.
+\newblock arXiv preprint arXiv:2610.22016.
+
+\bibitem[Gardner et~al.(2020)Gardner, Artzi, Basmov, Berant, Bogin, Chen,
+  Dasigi, Dua, Elazar, Gottumukkala, Gupta, Hajishirzi, Ilharco, Khashabi, Lin,
+  Liu, Liu, Mulcaire, Ning, Singh, Smith, Subramanian, Tsarfaty, Wallace,
+  Zhang, and Zhou]{contrastsets}
+M.~Gardner, Y.~Artzi, V.~Basmov, J.~Berant, B.~Bogin, S.~Chen, P.~Dasigi,
+  D.~Dua, Y.~Elazar, A.~Gottumukkala, N.~Gupta, H.~Hajishirzi, G.~Ilharco,
+  D.~Khashabi, K.~Lin, J.~Liu, N.~F. Liu, P.~Mulcaire, Q.~Ning, S.~Singh, N.~A.
+  Smith, S.~Subramanian, R.~Tsarfaty, E.~Wallace, A.~Zhang, and B.~Zhou.
+\newblock {Evaluating models' local decision boundaries via contrast sets}.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  EMNLP 2020}, pages 1307--1323, 2020.
+\newblock arXiv preprint arXiv:2004.02709;
+  doi:10.18653/v1/2020.findings-emnlp.117.
+
+\bibitem[Heo et~al.(2026)Heo, Shafipour, Zhao, Golub, Kamani, Borkar, Chandran,
+  Zardoshti, and Rouhani]{heo2026}
+T.~Heo, R.~Shafipour, R.~Zhao, M.~Golub, M.~M. Kamani, R.~Borkar, M.~T.
+  Chandran, P.~Zardoshti, and B.~D. Rouhani.
+\newblock {Cross-model KV cache transfer in LLM families: A closed-form linear
+  mapping for prefill reuse}, 2026.
+\newblock arXiv preprint arXiv:2608.03893 [cs.LG]; submitted 4 Aug 2026.
+
+\bibitem[Kapoor and Narayanan(2023)]{kapoor2023}
+S.~Kapoor and A.~Narayanan.
+\newblock {Leakage and the reproducibility crisis in machine-learning-based
+  science}.
+\newblock \emph{Patterns}, 4\penalty0 (9):\penalty0 100804, 2023.
+\newblock \doi{10.1016/j.patter.2023.100804}.
+
+\bibitem[Kaushik et~al.(2020)Kaushik, Hovy, and Lipton]{kaushik2020}
+D.~Kaushik, E.~Hovy, and Z.~Lipton.
+\newblock {Learning the difference that makes a difference with
+  counterfactually-augmented data}.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2020.
+\newblock arXiv preprint arXiv:1909.12434.
+
+\bibitem[Khare(2026)]{khare2026}
+R.~Khare.
+\newblock {Think before you speak: Enabling training-free latent communication
+  between language models}, 2026.
+\newblock arXiv preprint arXiv:2610.16165.
+
+\bibitem[Kvedaras and Rasymas(2026)]{kvedaras2026}
+P.~Kvedaras and T.~Rasymas.
+\newblock {Translating KV caches between hybrid-attention language models},
+  2026.
+\newblock arXiv preprint arXiv:2611.12062.
+
+\bibitem[Lin et~al.(2026)Lin, Liu, Liu, and Wang]{lin2026}
+Z.~Lin, J.~Liu, Y.~Liu, and C.~Wang.
+\newblock {To cache or not to cache: Understanding and mitigating safety
+  incompatibility in cross-model KV cache reuse}, 2026.
+\newblock arXiv preprint arXiv:2610.15721.
+
+\bibitem[Liu et~al.(2026)Liu, Tian, and Wang]{liu2026acct}
+Y.~Liu, H.~Tian, and T.~Wang.
+\newblock {ACCT: Asymmetric cross-LLM context transfer}, 2026.
+\newblock arXiv preprint arXiv:2610.42116.
+
+\bibitem[Qiu et~al.(2026)Qiu, Tang, Song, Han, Qiao, and Zhang]{cachelink}
+H.~Qiu, Y.~Tang, Z.~Song, R.~Han, Z.~Qiao, and M.~Zhang.
+\newblock {CacheLink: Functional KV transport for zero-prefill cross-model
+  context handoff}, 2026.
+\newblock arXiv preprint arXiv:2610.15509; doi:10.48550/arXiv.2610.15509.
+
+\bibitem[Sarkar et~al.(2026)Sarkar, Mitra, Huang, Kundu, and
+  Beerel]{sarkar2026}
+S.~Sarkar, S.~Mitra, S.~Huang, S.~Kundu, and P.~A. Beerel.
+\newblock {RaReCache: Bridging the gap in cross-model KV cache reuse via rank
+  disagreement-based selective recomputation}, 2026.
+\newblock arXiv preprint arXiv:2610.11358.
+
+\bibitem[Tao et~al.(2026)Tao, Jin, and Zhao]{tao2026}
+Z.~Tao, F.~Jin, and J.~Zhao.
+\newblock {Can KV cache be reused across model updates? A DeepSeek-V4-Flash
+  case study}, 2026.
+\newblock arXiv preprint arXiv:2611.14051.
+
+\bibitem[Zhang et~al.(2026{\natexlab{a}})Zhang, Hu, Yi, Zhong, and
+  Yu]{zhang2026cache}
+X.~Zhang, L.~Hu, K.~Yi, L.~Zhong, and J.~Yu.
+\newblock {Cache translation across model scale: An audit with identity
+  controls and teacher-content probes}.
+\newblock Manuscript, 2026{\natexlab{a}}.
+
+\bibitem[Zhang et~al.(2026{\natexlab{b}})Zhang, Zhong, Hu, Yu, and
+  Yi]{zhang2026beyond}
+X.~Zhang, L.~Zhong, L.~Hu, J.~Yu, and K.~Yi.
+\newblock {Beyond representation fidelity: Functional compatibility for
+  cross-model KV transfer}.
+\newblock Manuscript, 2026{\natexlab{b}}.
+
+\end{thebibliography}

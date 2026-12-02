@@ -1,6 +1,8 @@
 ---
 description: 文档工程师：维护 README 与项目文档，同步实现状态、真实结果、运行命令与目录结构；不改代码、判据与运行产物
 mode: subagent
+model: opencode/big-pickle
+steps: 25
 permissions:
   - action: edit
     resource: "*"

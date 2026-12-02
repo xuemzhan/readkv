@@ -1,31 +1,89 @@
 % ===========================================================================
-% arXiv-ready source. No local .cls/.sty; figures are self-contained PDFs in
-% figures/. Main numeric values are transcribed from frozen artifacts
-% (reports/bootstrap_summary.json, reports/audit_2x2_l_ci.json,
-% reports/audit_2x2_formal_summary.json, the six audit_seq_*_b0 cells) and from
-% the documented CPU-only reanalyses in docs/audit/reanalysis_results.md
-% (equivalence tests, metric-validity diagnostics, extended scoring). The GPU
-% supplement uses the separately frozen gpu_followup_v3.0.yaml and is
-% independently checked in supplement/v3_gpu/independent_analysis.json.
-% See arxiv_conversion_notes.md.
+% Canonical arXiv source. Self-contained: figures are PDFs in figures/,
+% bibliography in references.bib, generated table rows in audit2_tables.tex.
+% Numbers come from the frozen ledgers (reports/runs/audit_2x2_*, audit_seq_*_b0,
+% p1_*), the CPU reanalyses in docs/audit/reanalysis_results.md and the audit2
+% reanalyses in docs/audit/audit2_reanalysis_results.md.
 % Compile: pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
 % ===========================================================================
 \documentclass[11pt,twocolumn]{article}
 
+\usepackage[letterpaper,margin=1in]{geometry}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{url}
+\usepackage[font=small,labelfont=bf,labelsep=colon]{caption}
+\usepackage{microtype}
 \usepackage{natbib}
 \usepackage[hidelinks]{hyperref}
 
 \bibliographystyle{plainnat}
 
-\title{A Benchmark Rebuild Reverses a Cross-Model KV Transfer Finding:
-Controlled Version Contrasts, Control Tests, and Metric Diagnostics}
+% table-row macros generated from reports/audit2_reanalysis.json
+\input{audit2_tables}
 
-\author{Zhang Xuein~\texttt{zxm0813@gmail.com}}
+% --- float placement -------------------------------------------------------
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setcounter{dbltopnumber}{3}
+
+% --- headings --------------------------------------------------------------
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-3.25ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand\paragraph[1]{%
+  \par\addvspace{3.25ex \@plus 1ex \@minus .2ex}%
+  \noindent
+  \begingroup\normalfont\normalsize\bfseries
+  \setbox\z@\hbox{#1}%
+  \ifdim\wd\z@<\dimexpr\columnwidth-4em\relax
+    \leavevmode\box\z@
+  \else
+    #1%
+  \fi
+  \endgroup
+  \hspace{1em}\nobreak\ignorespaces}
+\makeatother
+
+\setlength{\emergencystretch}{2em}
+\clubpenalty=1000
+\widowpenalty=1000
+\brokenpenalty=1000
+\hyphenation{Table Tables Figure Figures Section Sections Appendix}
+
+\hypersetup{
+  pdftitle={Auditing Paired Counterfactual Benchmarks for Cross-Model KV Cache Transfer},
+  pdfauthor={Zhang Xuemin, Zhong Liheng, Hu Liangbin, Yu Junpeng, Yi Kun},
+  pdfsubject={Benchmark audit of cross-model KV cache transfer},
+  pdfkeywords={cross-model KV cache transfer, benchmark audit, counterfactual evaluation,
+    corpus-version contrast, metric validity, reproducibility}
+}
+
+\title{Auditing Paired Counterfactual Benchmarks for\\ Cross-Model KV Cache Transfer}
+
+\author{Zhang Xuemin\thanks{zxm0813@gmail.com} \and
+        Zhong Liheng\thanks{lihengzhong@berkeley.edu} \and
+        Hu Liangbin\thanks{huliangbing2000@163.com} \and
+        Yu Junpeng\thanks{yujunpeng@cetc.com.cn} \and
+        Yi Kun\thanks{yikun@bit.edu.cn}}
 \date{}
 
 \begin{document}
@@ -33,76 +91,275 @@ Controlled Version Contrasts, Control Tests, and Metric Diagnostics}
 
 % ===========================================================================
 \begin{abstract}
-Cross-model key--value (KV) cache handoff is evaluated on paired counterfactual
-benchmarks. We audit one such benchmark for Qwen3-1.7B$\to$0.6B and find 18
-degenerate must-flip pairs, at least 15 groups of verbatim cross-split document
-overlap, and shared template skeletons between calibration and held-out data.
-Rebuilding the corpus reverses the apparent success of an affine mapper: its
-native-minus-transferred dual-correctness gap is $-5.0$ to $3.3$ percentage
-points in the original/original condition, versus $23.3$ to $61.7$ points in
-the other nine cell--seed combinations of a 2$\times$2 corpus-version design.
-On the rebuilt validation sets the transferred counterfactual error is no
-larger than the mismatched and zero-cache controls and close to the
-randomized-cache control; in seed~0 it is nominally smaller than the
-zero-cache control in an uncorrected exploratory comparison ($p_2=0.010$),
-even though dual correctness collapses to $28.3$--$41.7\%$. An equivalence margin of $\delta=2$ log-probability units
-was specified internally before this reanalysis but was not externally
-registered. Equivalence succeeds in seed~1 for all three controls and in seed~2 for
-the randomized control only, so ``indistinguishable from a zero-information
-control'' is not uniformly supported. We further show that counterfactual
-error has weak discriminative validity: its family intervals overlap between
-the affine mapper and a distillation baseline whose dual correctness differs
-by $28$--$45$ points, and its descriptive rank association with correctness reverses sign
-between the two ($-0.436$ versus $+0.435$). Scoring complete candidate
-sequences preserves the direction of the version contrast in every seed but
-lowers its magnitude by $21.7$ points in one seed ($61.7\to40.0$ points on all
-60 validation pairs). All estimates are exploratory (at most eight template
-families), cover one synthetic model pair in the original analysis, and do not
-attribute the reversal to any single defect. The GPU supplement evaluates a
-previously unevaluated held-out split and one additional model pair, but remains
-exploratory; its intervention screen does not identify a single-defect cause,
-and its external-method reproduction gate was not passed. We release the
-repaired benchmark, the numeric ledger, the audit protocol and supplementary
-GPU provenance.
+We audit a paired counterfactual benchmark for cross-model key--value (KV) cache
+handoff and show that its apparent utility-preserving transfer does not survive a
+rebuilt corpus.
+In a 2$\times$2 calibration-by-validation version design the native-minus-transferred
+dual-correctness gap moves from about zero to $23.3$--$61.7$ points; a main-effect
+decomposition attributes the larger share of the change to the transferred side,
+where the calibration contrast is negative in every cell--seed comparison while
+the validation swap mainly raises the native reference. On the rebuilt data the affine mapper's
+per-pair direction alignment, though far above a within-family permutation null,
+is reproduced by a moment-matched random cache that matches its dual correctness,
+while a distillation baseline is not.
+The audit covers one synthetic model pair and at most eight template families,
+all intervals are exploratory, and the repaired corpus, generator and audit
+scripts are available in the accompanying project repository.
 \end{abstract}
 
 % ===========================================================================
 \section{Introduction}
 \label{sec:intro}
 
-Cache translation lets a receiver answer a query from a document processed by
-a different model, without prefilling that document again (\emph{strict zero
+Cache translation lets a receiver answer a query from a document processed by a
+different model, without prefilling that document again (\emph{strict zero
 re-prefill}). Downstream answer correctness indicates whether the transmitted
 cache is useful; a paired-document design can additionally ask whether the
-receiver's candidate scores change when a fact in the document changes. These
-two quantities can diverge, and diagnosing a divergence presupposes a valid
-document pair and a receiver that can answer under both variants
+receiver's candidate scores change when a fact in the document changes. These two
+quantities can diverge, and diagnosing a divergence presupposes a valid document
+pair and a receiver that can answer under both variants
 (Section~\ref{sec:metrics}).
 
-An earlier analysis of a synthetic paired benchmark suggested that an affine
-KV mapper preserved dual-side correctness while changing counterfactual
-response scores, and suggested a receiver-side value-consumption mechanism. We
-withdrew both claims after auditing the benchmark: the legacy corpus contained
-degenerate pairs, cross-split document overlap and overlapping template
-skeletons, and its uncertainty estimates effectively treated related examples
-as independent (Section~\ref{sec:dataaudit}). The general reproducibility
-concern is discussed by \citet{kapoor2023}; this paper is a concrete audit of
-one benchmark rather than a general lesson about leakage.
+Companion studies from this group revisit the same transfer problem. One
+attributes the residual failure to how the receiver consumes the mapped state
+\citep{zhang2026beyond}; the other audits mechanics, mapping and exploitability
+with per-sample identity controls \citep{zhang2026cache}. Our own earlier
+counterfactual analyses on the paired benchmark \texttt{cf\_pairs} suggested a
+more favourable picture---that an affine KV mapper preserved dual-side correctness
+while changing counterfactual response scores, and that a receiver-side
+value-consumption mechanism explained the pattern. Both claims were withdrawn
+\emph{as statements about this benchmark} after we audited its corpus; this paper
+describes the audit and the controlled evidence that replaces them. The general
+reproducibility concern is discussed by \citet{kapoor2023}; this is a concrete
+audit of one benchmark, not a general lesson about leakage.
 
 \paragraph{What this study establishes.}
-We cross the original and rebuilt calibration and validation corpora for one
-model pair and three data seeds, giving twelve cell--seed combinations
-(Section~\ref{sec:audit2x2}). Replacing either corpus moves the native-minus-
-transferred correctness gap from near zero to $23.3$--$61.7$ percentage
-points. We then ask two questions that the version contrast alone cannot
-answer. First, how does the transferred counterfactual error compare with
-explicit no-information controls once per-seed cluster intervals and an
-internally specified equivalence margin are used (Section~\ref{sec:controltest})?
-Second, does counterfactual error actually track whether transfer is useful
-(Section~\ref{sec:metricvalid})? Both are answered from archived scores
-without new model runs. A third check asks whether the direction survives
-scoring complete candidate sequences rather than only their first token
-(Section~\ref{sec:seqscore}).
+We rebuild the corpus, cross the original and rebuilt calibration and validation
+corpora for one model pair and three data seeds, and ask three questions.
+(i)~\emph{Version contrast.} How large is the correctness gap, and which side---the
+native reference or the transferred answer---produces it
+(Sections~\ref{sec:contrast}--\ref{sec:decomp})? (ii)~\emph{Direction information.}
+Does the transferred reading preserve pair-specific direction beyond a
+within-family permutation null, and beyond a cache that carries no document
+content but matches its per-document moments
+(Section~\ref{sec:direction})? (iii)~\emph{Metric validity.} Does counterfactual
+error rank mappers and pairs by correctness (Sections~\ref{sec:mappercomp}
+and~\ref{sec:metricvalid})? A scoring-readout check closes the loop
+(Section~\ref{sec:seqscore}). All analyses are computed from archived per-pair
+scores; no new model runs are introduced.
+
+\paragraph{Contributions.}
+(1)~A defect taxonomy and audit protocol for paired counterfactual benchmarks:
+degenerate pairs, cross-split leakage, entity and template-skeleton overlap, and a
+clustered bootstrap whose resampling unit must follow the template structure.
+(2)~A repaired paired benchmark with its generator, seeds and numeric ledger, and a
+CPU audit replay.
+(3)~A controlled 2$\times$2 version contrast together with a main-effect
+decomposition that separates the native from the transferred side and finds a
+negative calibration contrast in every cell--seed comparison.
+(4)~A permutation baseline and a moment-matched random control that together
+separate \emph{alignment above chance} from \emph{content transfer}; the affine map
+clears the first and fails the second, while the distillation baseline clears
+both.
+(5)~A metric-validity analysis showing that counterfactual error orders mappers
+coarsely but is confounded by the native-reference scale at the pair level and adds
+little within a mapper.
+
+\paragraph{Scope of claims.}
+This is an audit of one equal-depth model pair (Qwen3-1.7B$\to$0.6B) on synthetic
+Chinese template data, with at most eight template families in the validation
+analysis. We do not attribute the reversal to any single defect, do not claim a
+mechanism on clean data, do not claim cross-model or cross-pair generalization,
+and do not claim that the equivalence tests are well powered. A failed equivalence
+test is reported as inconclusive rather than as evidence of a deficit. The
+estimates are exploratory throughout; no external registration exists, and the
+protocols we cite are internal version-controlled documents, which we call
+pre-specified rather than pre-registered.
+
+% ===========================================================================
+\section{Background and related work}
+\label{sec:related}
+
+\citet{heo2026} describe closed-form KV mapping and report substantial degradation
+on some model pairs. \citet{kvlingo} use distillation to train KV translators, and
+\citet{cachelink} study differences between reconstruction fidelity and receiver
+utility. A cross-version study names \emph{Functional Cache
+Divergence}~\citep{tao2026}; a fidelity--consumability study reports that
+substitute-cache methods can remain at the no-information baseline and that ``more
+faithful'' need not mean ``consumable''~\citep{deng2026}; a safety study finds
+value-reuse bias exceeding key-reuse bias and applies per-layer/per-head affine
+correction~\citep{lin2026}. Strong transfer baselines and failure
+analyses---sparse query-relevant transfer~\citep{liu2026acct}, prefill-free
+cross-family transfer~\citep{alabdulkareem2026}, rank-disagreement selective
+recomputation~\citep{sarkar2026}, and training-free cache
+fusion~\citep{khare2026}---and hybrid/linear attention
+translation~\citep{kvedaras2026,behnam2026} further delimit the method space. A
+causal audit of relayed KV caches uses mismatched, zero and randomized cache
+controls with an equivalence test~\citep{cheng2026}; our control-group design uses
+the same idea. Paired minimally changed inputs follow contrast-set
+evaluation~\citep{contrastsets} and counterfactually augmented
+data~\citep{kaushik2020}; answer accuracy can be preserved while evidence
+faithfulness degrades under cache compression~\citep{acc_evidence}. The audit
+addresses leakage and dependent evaluation units~\citep{kapoor2023}. Our
+contribution is the calibration-by-validation comparison together with its
+permutation, control, metric and scoring diagnostics.
+
+% ===========================================================================
+\section{Data and defect audit}
+\label{sec:dataaudit}
+
+\paragraph{An audit protocol for paired benchmarks.}
+The procedure is not specific to this corpus, and we state it so that it can be
+reused. (i)~Enumerate evaluation units and assert that every pair actually differs
+in the targeted fact. (ii)~Test cross-split overlap of documents, queries and
+template skeletons, not only of entity names. (iii)~Check the resampling unit
+against the data structure: when examples share templates, a pair-level bootstrap
+is anti-conservative. (iv)~Re-run the headline contrast on a rebuilt corpus in a
+crossed design (corpus version $\times$ data seed) instead of patching single
+defects. (v)~Report the discrepancy metric next to explicit no-information
+controls, a permutation baseline and a discriminative-validity check, because such
+a metric need not track utility. Sections~\ref{sec:data}--\ref{sec:datafix} apply
+steps (i)--(iii), Section~\ref{sec:contrast} applies (iv), and
+Sections~\ref{sec:direction}--\ref{sec:metricvalid} apply (v).
+
+\subsection{Construction, slices and denominators}
+\label{sec:data}
+
+Each evaluation unit is $u=(q,d_A,d_B,a,b,m)$: a query and a pair of documents
+differing in one targeted fact, with candidates A/B held fixed within the pair and
+their order randomly swapped. Six slices exclude distinct confounds: F1 direct
+fact substitution; F2 reasoning-chain change; F3 relation/negation reversal;
+F4 distractors and coreference; F5 surface equivalence (a \emph{non-flip negative
+control}); F6 length/position control. The rebuilt corpus has 520 pairs
+(probe 40 / train 120 / val 60 / test 300 / \texttt{real} 0).
+
+\paragraph{Three distinct denominators.}
+The number $398$ is the \emph{corpus-level} count of must-flip pairs after
+excluding F5 and F6; it is not the denominator of any per-run metric. Each
+validation cell contains 60 pairs, of which 46 belong to F1--F4, the only slices
+whose must-flip gold label is used here. The per-pair flip metric is further
+restricted to the Self-valid subset $|D_{\mathrm{self}}|\ge0.1$. For the affine
+cells this yields, after both filters, $34/45$, $35/46$ and $34/46$ evaluable pairs
+for seeds 0/1/2.
+
+\paragraph{First-token proxy and F5/F6.}
+The score $g$ in Section~\ref{sec:metrics} is a \emph{binary proxy}: it uses the
+log-probability of the candidate \emph{first token} at one shared generation
+position. Under this readout F5 pairs have identical candidate texts, so the proxy
+error is exactly zero and dual-side correctness is $1$; F5 therefore has no
+discriminative power and is excluded from the must-flip denominators. F6 changes
+the person name \emph{and} the gold label and is likewise excluded. Full
+candidate-sequence scoring is a robustness check in Section~\ref{sec:seqscore}.
+
+\subsection{Defects, repair and what the repair does not fix}
+\label{sec:datafix}
+
+The original release of the synthetic corpus (v2.0) carried internal-correctness
+defects. Unlike external-validity limitations, these made the reported statistics
+themselves unreliable. Table~\ref{tab:datafix} summarizes the defects and the
+rebuild (\texttt{cf\_pairs\_v2.1}).
+
+\begin{table*}[t]
+\centering
+\caption{Data defects in the original synthetic release and status after the
+rebuild. Counts are over the whole corpus; the template-skeleton row is the
+quantity this audit found still unchanged.}
+\label{tab:datafix}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Property & Before (v2.0) & After (v2.1-corrected) \\
+\midrule
+Degenerate pairs ($c_A{=}c_B$, \texttt{must\_flip}) & 18 (7 in test) & 0 \\
+Cross-split verbatim document overlap & $\geq15$ groups & 0 \\
+Calibration--validation query overlap (60 pairs) & 20--26 & 0 \\
+Calibration--validation entity overlap & 17--18 names & 0 \\
+Calibration--validation template-skeleton overlap & 8 of 8 structures & 8 of 8 structures \\
+Basic template structures / families & 8 / 40 & 24 / 56 \\
+Genuinely unseen templates (probe/test only) & suffix-only & 16 structures / 32 families \\
+flip denominator (excludes F5, F6) & 394 (incl.\ 18 degenerate) & 398 \\
+Bootstrap clusters & 300 pair-level (degenerate) & template-family \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+Degenerate pairs, cross-split verbatim leakage (including train$\leftrightarrow$test
+whole-pair overlap), and pair-level bootstrap clusters (300 unique pairs but only 8
+independent template structures) inflated flip/dual/$E_{\mathrm{CF}}$ statistics
+and narrowed confidence intervals. The rebuild enforces candidate distinctness,
+split-disjoint entity pools, deterministic deduplication and 16 structurally
+distinct unseen templates for probe and test. Acceptance checks pass 11/11 and a
+53-test unit suite passes with no regressions. The primary bootstrap cluster unit
+is \texttt{template\_family}, with a mandatory pair-level sensitivity analysis;
+runs with fewer than 24 families are flagged \texttt{exploratory}.
+Figure~\ref{fig:corpus} counts the validation-side defects before and after the
+rebuild.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_corpus.pdf}
+\caption{Defects in the validation split before and after the rebuild,
+recomputed from the released corpus files. (a) Count of must-flip pairs whose two
+candidates are identical; (b) count of exact document strings shared between the
+calibration and validation splits; (c) count of query strings shared between the
+two splits. Counts are per data seed and cover the validation split only; each
+panel uses its own vertical scale, and all three counts are zero on the rebuilt
+corpus. These per-seed validation counts are not additive with, and are not the
+same quantity as, the corpus-level defect totals in Table~\ref{tab:datafix}.}
+\label{fig:corpus}
+\end{figure*}
+
+\paragraph{Residual overlap the rebuild does not remove.}
+The repair removes verbatim documents, shared queries and shared entities between
+calibration and validation. It does \emph{not} remove structural overlap: after
+the rebuild, calibration and validation still instantiate the same eight sentence
+skeletons, distinguished only by the variant suffix and the entity/date draws
+(Table~\ref{tab:datafix}, fifth row). The 16 structurally new templates are used
+only in probe and test, which this paper does not evaluate. Calibration and
+validation therefore remain \emph{skeleton-dependent}, and every clean-data
+estimate carries that residual dependence; the sequence-scoring check in
+Section~\ref{sec:seqscore} does not change it.
+
+\paragraph{Two different family counts.}
+The 56 in Table~\ref{tab:datafix} is the \emph{corpus-wide} number of distinct
+\texttt{template\_family} values (24 base structures plus suffix variants, spread
+across splits: probe 16 / train 16 / val 8 / test 16). The 8 used as the inference
+cluster count in the validation CIs is the number of families present in the
+single \emph{evaluated} split (validation, 60 pairs). These are different scopes of
+the same taxonomy, not a contradiction.
+
+\paragraph{Real documents and AI-generated data.}
+No real split, manifest entry or run exists (\texttt{real}=0), so real-document
+external validity is unverified. A proposal to generate HellaSwag-seeded
+counterfactual data was evaluated but not activated; no generated dataset or
+result exists.
+
+% ===========================================================================
+\section{Setup, metrics and inference}
+\label{sec:method}
+
+\subsection{Setup, arms and implementation check}
+\label{sec:arms}
+
+A teacher $T$ prefill-computes a cache $C_T(d)$ of document $d$; a mapper
+$g_\theta$ maps it into receiver $S$'s cache format
+$\hat{C}_S(d)=g_\theta(C_T(d))$. The receiver decodes query $q$ from
+$\hat{C}_S(d)$ and never re-processes $d$. The receiver's own cache $C_S(d)$ is an
+\emph{offline Oracle}: it may be used for training targets, evaluation anchors and
+intervention, but never inside the deployable inference path. $S$'s main weights
+are frozen. The two documents of a pair, $d_A$ and $d_B$, are prefilled
+\emph{independently}.
+
+We distinguish the arms in Table~\ref{tab:arms} by the provenance of Key and Value.
+Only \emph{Joint} is deployable under strict zero re-prefill: the student processes
+no document token and does not read $C_S(d)$ at inference. A forward hook asserts
+that no document token enters the student and writes a per-run
+\texttt{zero\_re\_prefill} flag. On the cleaned corpus the implementation check
+passes: Self/Identity first-token logit cosine $1.0$, first-token KL $0$,
+round-trip bit-identical, and a measurement-error ceiling of $2.2\times10^{-16}$
+far below the effect scale; exact-match agreement is $0.975$. The version effects
+below are therefore not a cache round-trip artefact.
+Figure~\ref{fig:design} shows the cache path and the crossed design.
 
 \begin{figure*}[t]
 \centering
@@ -110,275 +367,156 @@ scoring complete candidate sequences rather than only their first token
 \caption{Cache path and corpus-version design. (a) The sender's per-layer keys
 and values are mapped by a per-layer, per-head affine ridge fit and injected
 into the frozen receiver, which sees only the query and candidate prefix; the
-dashed Self arm routes the receiver's own cache into the receiver. (b) Original
-(0) and rebuilt (1) calibration and validation corpora crossed with three data
-seeds, with $L$ in points per seed; the historical A00 cell is shaded.}
-\label{fig:f1}
+dashed Self arm bypasses the mapper and routes the receiver's own cache straight
+back to the decoder. (b) Original (0) and rebuilt (1) calibration and validation
+corpora crossed with three data seeds, showing
+$L=\mathrm{mean}(\text{Self dual})-\mathrm{mean}(\text{Joint dual})$ in percentage
+points per cell and seed; the historical A00 cell is shaded.}
+\label{fig:design}
 \end{figure*}
-
-\paragraph{Contributions.}
-(1)~A defect taxonomy and audit protocol covering degenerate pairs,
-cross-split leakage, entity and template-skeleton overlap, and clustered
-bootstrap degeneracy. (2)~A repaired paired benchmark (\texttt{cf\_pairs\_v2.1})
-with a released numeric ledger and a CPU replay. (3)~Controlled evidence that
-the correctness gap is sensitive to corpus version, together with control,
-equivalence and metric-validity diagnostics: counterfactual error does not
-separate a useful from a useless mapper, whereas dual correctness does.
-(4)~A scoring-readout check showing that direction survives but magnitude does
-not. (5)~Supplementary GPU checks on a previously unevaluated held-out split
-and one additional model pair, reported with their intervention and
-external-validity boundaries (Section~\ref{sec:v3gpu}).
-
-\paragraph{Scope of claims.}
-This is an audit of one equal-depth model pair on synthetic Chinese template
-data, with at most eight families in the original validation analysis. The
-supplementary held-out split has 16 families and is not a sealed independent
-replicate. We do not attribute the reversal to any single defect, do not
-claim a mechanism on clean data, do not claim cross-model or cross-pair
-generalization, and do not claim that the equivalence tests are well powered.
-A failed equivalence test is reported as inconclusive rather than as evidence
-of a deficit. The estimates are exploratory throughout. The supplementary
-GPU study evaluates a previously unevaluated held-out split and one additional
-model pair; these results remain exploratory and are interpreted only within
-their fixed configurations.
-
-% ===========================================================================
-\section{Background and Related Work}
-\label{sec:related}
-
-\paragraph{Related work.}
-\citep{heo2026} describe closed-form KV mapping and report substantial
-degradation on some model pairs. \citep{kvlingo} use distillation to train KV
-translators, and \citep{cachelink} study differences between reconstruction
-fidelity and receiver utility. A cross-version study names \emph{Functional
-Cache Divergence}~\citep{tao2026}; a fidelity--consumability study reports
-that substitute-cache methods can remain at the no-information baseline and
-that ``more faithful'' need not mean ``consumable''~\citep{deng2026};
-a safety study finds value-reuse bias exceeding key-reuse bias and applies
-per-layer/per-head affine correction~\citep{lin2026}. Strong transfer baselines
-and failure analyses---sparse query-relevant transfer~\citep{liu2026acct},
-prefill-free cross-family transfer~\citep{alabdulkareem2026}, rank-disagreement
-selective recomputation~\citep{sarkar2026}, and training-free cache
-fusion~\citep{khare2026}---and hybrid/linear attention
-translation~\citep{kvedaras2026,behnam2026} further delimit the method space. A causal
-audit of relayed KV caches uses mismatched, zero and randomized cache controls
-with an equivalence test~\citep{cheng2026}; our control-group design
-uses the same idea. Paired minimally changed inputs follow contrast-set
-evaluation~\citep{contrastsets} and counterfactually augmented
-data~\citep{kaushik2020}; answer accuracy can be preserved while evidence
-faithfulness degrades under cache compression~\citep{acc_evidence}. The audit
-addresses leakage and dependent evaluation units~\citep{kapoor2023}. Our
-contribution is the calibration-by-validation comparison together with its
-control, metric and scoring diagnostics. The earlier SQuAD anchor~\citep{squad16,squad18} was
-floor-limited and is not used as evidence here (Section~\ref{sec:limitations}).
-
-% ===========================================================================
-\section{Research Questions}
-\label{sec:rq}
-
-The study is organized around four questions, plus a supplementary GPU check.
-
-\begin{description}
-\item[RQ1 (corpus version).] Does replacing the calibration or validation
-      corpus change the native-minus-transferred dual-correctness gap?
-      Evidence: the defect inventory and repair report
-      (Section~\ref{sec:datafix}), the before/after version contrast
-      (Section~\ref{sec:reversal}), and the controlled 2$\times$2 contrast
-      (Section~\ref{sec:audit2x2}).
-\item[RQ2 (no-information controls).] How does the transferred counterfactual
-      error compare with mismatched, zero and randomized caches once
-      per-seed family intervals, paired tests and an internally specified
-      equivalence margin are used? Evidence: Section~\ref{sec:controltest}.
-\item[RQ3 (metric validity).] Does counterfactual error rank mappers by
-      dual-side correctness, and is its scale explained by the Self reference?
-      Evidence: Sections~\ref{sec:metricvalid} and~\ref{sec:kdbase}.
-\item[RQ4 (scoring readout).] Does the direction of the version contrast
-      survive scoring complete candidate sequences, and how does its magnitude
-      change? Evidence: Section~\ref{sec:seqscore}.
-\item[RQ5 (supplementary GPU checks).] Does the fixed-configuration correctness
-      ordering persist on a previously unevaluated held-out split, and does a
-      failure direction appear on one additional model pair? What can the
-      single-defect screen and the budget-matched control identify?
-      Evidence: Section~\ref{sec:v3gpu}.
-\end{description}
-
-% ===========================================================================
-\section{Data and Audit}
-\label{sec:dataaudit}
-
-\subsection{Counterfactual data construction: slices F1--F6 and denominators}
-\label{sec:data}
-
-Each evaluation unit is $u=(q,d_A,d_B,a,b,m)$: a query and a pair of documents
-differing in one targeted fact, with candidates A/B held fixed within the pair
-and their order randomly swapped. Six slices exclude distinct confounds:
-F1 direct fact substitution; F2 reasoning-chain change; F3 relation/negation
-reversal; F4 distractors and coreference; F5 surface equivalence (a
-\emph{non-flip negative control}); F6 length/position control. The rebuilt
-corpus has 520 pairs (probe 40 / train 120 / val 60 / test 300 / \texttt{real 0}).
-
-\paragraph{Three distinct denominators.} The number $398$ is the
-\emph{corpus-level} count of must-flip pairs after excluding F5 and F6; it is
-not the denominator of any per-run metric. Each validation cell contains 60
-pairs, of which 46 belong to F1--F4 (the only slices with a must-flip gold
-label used here). The per-pair flip metric is further restricted to the
-Self-valid subset $|D_{\mathrm{self}}|\ge0.1$. For the reconstructed affine
-cells this yields, after the F1--F4 and Self-threshold filters, $34/45$,
-$35/46$, and $34/46$ evaluable must-flip pairs for seeds 0/1/2 (frozen
-per-pair logs). We report these slice-level denominators alongside the
-all-slice algorithm that produced the frozen summary tables, and treat the
-latter \texttt{exploratory}.
-
-\paragraph{First-token proxy and F5/F6 behaviour.} The score $g$ in
-Section~\ref{sec:metrics} is a \emph{binary proxy}: it uses the log-probability
-of the candidate \emph{first token} at one shared generation position, not a
-full-sequence likelihood. Under this readout, F5 pairs have identical candidate
-texts, so the proxy error is exactly zero and dual-side correctness is $1$ for
-F5; F5 therefore has no discriminative power for this metric and is excluded
-from must-flip denominators. F6 changes the person name \emph{and} the gold
-label (the answer still swaps between A and B); it is a length/position control
-and is likewise excluded from the frozen flip denominator. Full candidate-text
-(candidate-sequence) scoring is evaluated as a robustness check pre-declared
-in an internal version-controlled protocol, not an external registration, in
-Section~\ref{sec:seqscore}.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig2_corpus.pdf}
-\caption{Defects in the validation split before and after the rebuild,
-recomputed from the released corpus files. (a) Must-flip pairs whose candidates
-are identical; (b) exact document strings shared between calibration and
-validation; (c) query strings shared between the two splits. Counts are per
-seed and all metrics are zero on the rebuilt corpus. Each panel uses its own
-vertical scale.}
-\label{fig:f2}
-\end{figure}
-
-\subsection{Data correctness, defects, repair, and residual limitations}
-\label{sec:datafix}
-
-The original release of the synthetic corpus (SHA-256
-\texttt{6058fd6d$\ldots$d1887}, v2.0) carried internal-correctness defects.
-Unlike external-validity limitations, these made the reported statistics
-themselves unreliable. Table~\ref{tab:datafix} summarizes the defects and the
-rebuild (SHA-256 \texttt{f910f1f1$\ldots$a894a}, \texttt{cf\_pairs\_v2.1}).
-
-\begin{table*}[t]
-\centering
-\caption{Data defects in the original synthetic release and status after
-rebuild (transcribed from frozen \texttt{reports/data/data\_fix\_report.md},
-\texttt{reports/data/acceptance\_checks.json}, and \texttt{docs/data/data\_card.md}).}
-\label{tab:datafix}
-\begin{tabular}{lll}
-\toprule
-Property & Before (v2.0) & After (v2.1-corrected) \\
-\midrule
-Degenerate pairs ($c_A{=}c_B$, \texttt{must\_flip}) & 18 (7 in test) & 0 \\
-Cross-split verbatim overlap & $\geq15$ groups & 0 \\
-Entity overlap across splits & 8 names shared & 0 \\
-Basic template structures / families & 8 / 40 & 24 / 56 \\
-Genuinely unseen templates & suffix-only & 32 families / 16 structures \\
-train/test skeleton intersection & 100\% overlap & $\emptyset$ \\
-flip denominator (excludes F5,F6) & 394 (incl.\ 18 degenerate) & 398 \\
-Bootstrap clusters & 300 pair-level (degenerate) & template-family \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-Degenerate pairs, cross-split verbatim leakage (including
-train$\leftrightarrow$test whole-pair overlap), and pair-level bootstrap
-clusters (300 unique pairs but only 8 independent template structures) inflated
-flip/dual/$E_{\mathrm{CF}}$ statistics and narrowed confidence intervals. The
-reported gap did not survive reconstruction of the corpus under the version
-contrast (Section~\ref{sec:audit2x2}), which identifies the whole-version
-switch. Figure~\ref{fig:f2} counts the validation-side defects before and after
-the rebuild. The corpus was rebuilt with forced candidate distinctness,
-split-disjoint entity pools, deterministic deduplication, and 16 structurally
-distinct unseen templates. Acceptance checks pass 11/11 and a 53-test unit
-suite passes with no regressions. Under the internal statistics convention,
-the primary bootstrap cluster unit is \texttt{template\_family},
-with a mandatory pair-level sensitivity analysis; runs with fewer than 24
-families are flagged \texttt{exploratory}. The corpus-level must-flip count is
-$398$ under excludes $=[\mathrm{F5},\mathrm{F6}]$ (Section~\ref{sec:data});
-this is distinct from the per-cell candidate and Self-threshold denominators.
-
-Two different family counts appear in this paper and should not be confused.
-The 56 in Table~\ref{tab:datafix} is the \emph{corpus-wide} number of distinct
-\texttt{template\_family} values (24 base structures plus suffix variants,
-spread across splits: probe 16 / train 16 / val 8 / test 16). The 8 used as the
-inference cluster count in the CIs of Tables~\ref{tab:cleanmvp}--\ref{tab:cleankd}
-is the number of \texttt{template\_family} clusters present in the single
-\emph{evaluated} split (validation, 60 pairs), which is the bootstrap
-clustering unit; because $8<24$, the primary CIs are flagged
-\texttt{exploratory}. These are different scopes of the same taxonomy, not a
-contradiction.
-
-\paragraph{Real documents.} Real-document collection was blocked by
-licence/network, semantic-suitability and registration constraints: no real
-split, manifest entry or run exists (\texttt{real=0}), so real-document
-external validity remains unverified.
-
-\paragraph{AI-generated data.} A proposal to generate HellaSwag-seeded AI
-counterfactual data was evaluated but not activated; no generated dataset or
-result exists.
-
-\paragraph{Residual boundaries.} All data are synthetic templates from a
-finite entity pool; even with 24 base structures they do not represent
-real-world distributions. The \texttt{real=0} condition is described above;
-the main rebuilt-corpus tables use the equal-depth MVP pair
-(1.7B$\to$0.6B); Section~\ref{sec:v3gpu} adds a supplementary 4B$\to$1.7B
-failure-boundary case that does not establish general cross-model validity.
-The 61 length-mismatch pairs fall in F5 (non-flip control)
-and are reported as a separate stratum. Clean-data intervals use eight
-template families and are exploratory; the supplementary held-out split uses
-16 families and remains exploratory.
-
-% ===========================================================================
-\section{Method and Evaluation Protocol}
-\label{sec:method}
-
-\subsection{Setup, notation, and arm boundary}
-\label{sec:proposed}
-
-A teacher $T$ prefill-computes a cache $C_T(d)$ of document $d$; a mapper
-$g_\theta$ maps it into receiver $S$'s cache format
-$\hat{C}_S(d)=g_\theta(C_T(d))$. The receiver decodes query $q$ from
-$\hat{C}_S(d)$ and never re-processes $d$. The receiver's own cache $C_S(d)$ is
-an \emph{offline Oracle}: it may be used for training targets, evaluation
-anchors, and intervention, but never inside the deployable inference path.
-$S$'s main weights are frozen. The two documents of a counterfactual pair,
-$d_A$ and $d_B$, are prefilled \emph{independently}; cache bytes must never be
-tampered with to synthesize the other document.
-
-In the clean-data results the mapping arm is a closed-form ridge affine map
-with \emph{zero gradient-optimization epochs}: it estimates affine coefficients
-from calibration data but has no gradient-trained parameters (roughly $7.4$M
-matrix and intercept coefficients). We distinguish four
-arms by the provenance of Key and Value (Table~\ref{tab:arms}). Only \emph{Joint}
-is deployable under strict zero re-prefill: the student processes no document
-token and does not read $C_S(d)$ at inference. A forward hook asserts that no
-document token enters the student and writes a per-run
-\texttt{zero\_re\_prefill} flag. K-only, V-only, Self, Identity, and Oracle are
-offline diagnostics or anchors and are not deployable methods.
-Figure~\ref{fig:f1} shows the cache path and the crossed corpus-version design.
 
 \begin{table}[t]
 \centering
-\caption{Arm definitions and deployability. Only Joint satisfies strict zero
-re-prefill.}
+\caption{Arm definitions and deployability. Only \emph{Joint} satisfies strict
+zero re-prefill; the remaining arms are offline diagnostics or anchors.}
 \label{tab:arms}
-\begin{tabular}{lll}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l p{0.48\columnwidth} c@{}}
 \toprule
-Arm & Key / Value provenance & Deployable \\
+Arm & Key / Value provenance & Deploy. \\
 \midrule
-Self / Identity & student $K_S$ / $V_S$ & no (anchor) \\
+Self / Identity & student $K_S$ / student $V_S$ & no \\
 K-only & mapped $\hat{K}_S$ / student $V_S$ & no \\
 V-only & student $K_S$ / mapped $\hat{V}_S$ & no \\
-Joint & mapped $\hat{K}_S$ / $\hat{V}_S$ & \textbf{yes} \\
-Oracle & student-native state grafted into mapped cache & no \\
+Joint & mapped $\hat{K}_S$ / mapped $\hat{V}_S$ & yes \\
+Zero-cache & all-zero $K$ / all-zero $V$ & no \\
+Random & moment-matched Gaussian of a mapped cache & no \\
+Mismatched & another pair's mapped cache (wrong document) & no \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Metrics}
+\label{sec:metrics}
+
+For a candidate pair, define $g(C,q)=\log P(A\mid C,q)-\log P(B\mid C,q)$ at a
+single shared generation position, where the probabilities refer to the candidate
+first tokens. Then
+{\small
+\begin{align}
+D_{\mathrm{self}} &= g(C_S(d_A),q)-g(C_S(d_B),q),\\
+D_{\mathrm{trans}} &= g(\hat C_S(d_A),q)-g(\hat C_S(d_B),q),\\
+E_{\mathrm{CF}} &= |D_{\mathrm{trans}}-D_{\mathrm{self}}|,\\
+\text{normalized } E_{\mathrm{CF}} &=
+  \frac{|D_{\mathrm{trans}}-D_{\mathrm{self}}|}{|D_{\mathrm{self}}|+\tau},
+\end{align}}
+with $\tau=1.0$. $E_{\mathrm{CF}}$ is a non-negative absolute difference and is
+zero for Self and Identity by definition; an interval excluding zero describes
+error magnitude but cannot by itself establish a utility--fidelity separation. It
+is always reported with: dual-side correctness \texttt{dual\_correct} (the
+fraction of pairs whose argmax is the correct candidate for both $d_A$ and
+$d_B$), single-document accuracies $d_A$ and $d_B$, direction consistency on the
+Self-valid subset $|D_{\mathrm{self}}|\ge0.1$, the correlation between
+$D_{\mathrm{trans}}$ and $D_{\mathrm{self}}$, and the gap to the no-information
+controls.
+
+\paragraph{Two identities that matter for interpretation.}
+(i)~A zero cache contains no document information, so $D_{\mathrm{trans}}=0$ and
+$E_{\mathrm{CF}}=|D_{\mathrm{self}}|$; the zero-cache arm therefore measures the
+scale of the native reference, not the transferred error. The identity is exact
+when the two documents tokenise to the same length; when they do not, the attention
+readout depends on the cache length even when the cache is zero, leaving a residual
+of at most $0.66$ log-probability units in this corpus (all such pairs fall in F3). (ii)~A
+\emph{moment-matched} random cache is generated from each document's own mapped
+moments, so it is not content-free in the sense the zero cache is; it preserves
+per-document score statistics. We therefore use it as a \emph{statistics-only}
+control and add a within-family permutation baseline, which destroys the
+pair correspondence while keeping both marginal distributions.
+
+\subsection{Inference and multiplicity}
+\label{sec:inference}
+
+The primary interval is a \texttt{template\_family} cluster bootstrap (10{,}000
+resamples, 95\% percentile interval); pair-level intervals are reported only as a
+sensitivity. For direction alignment we use a within-family permutation test
+(1{,}000 draws, one-sided) that shuffles $D_{\mathrm{trans}}$ across pairs inside
+each family. For control comparisons we report the family-mean paired difference
+with a 90\% family $t$ interval, a two-sided paired $t$ test over the eight family
+means ($p_2$), and a two one-sided equivalence test (TOST) with margin
+$\delta=2$ log-probability units. The margin was fixed in an internal
+version-controlled protocol before these numbers were inspected; it is not an
+external registration. On the log-odds scale of $D$, two units are a factor of
+$e^{2}\approx7.4$ in the candidate A/B odds. Equivalence requires both one-sided
+$p<0.05$ and a 90\% interval inside $\pm2$; the nine control--seed tests are
+reported unadjusted, and we state whether any survives a Holm correction across
+the nine.
+
+\subsection{Mappers and their optimisation budgets}
+\label{sec:mappers}
+
+The deployable mapper is a closed-form ridge affine map with \emph{zero
+gradient-optimisation epochs}: per layer, per KV head and per channel it fits a
+$129\times128$ matrix (128 weights plus an intercept) from calibration caches,
+about $7.40$M coefficients in total. The teacher-to-student layer map is the
+identity ($28\to28$) and head $i$ is regressed onto head $i$; both models have
+28 layers, 8 KV heads and head dimension 128.
+
+The distillation baseline \texttt{kd\_only} keeps the same architecture but
+optimises the $128\times128$ weight matrix per layer, head and channel by Adam
+($7{,}340{,}032$ parameters, learning rate $10^{-3}$, 8 epochs over the 120
+calibration pairs, gradient clipping $1.0$). Its objective is the symmetric KL
+divergence between the two-candidate distribution read from the mapped cache and
+the student's native distribution, summed over $d_A$ and $d_B$, plus an $L_2$
+penalty. The parameter counts are therefore almost identical ($7.40$M versus
+$7.34$M, a $0.8\%$ difference); what differs is the optimisation \emph{method and
+budget}: a closed-form solve versus eight epochs of stochastic gradient descent.
+All runs use CUDA, \texttt{bfloat16} and \texttt{sdpa} on the equal-depth
+Qwen3-1.7B$\to$Qwen3-0.6B pair.
+
+% ===========================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Corpus-version contrast}
+\label{sec:contrast}
+
+Table~\ref{tab:audit2x2} gives $L=\mathrm{mean}(\text{Self dual})-\mathrm{mean}
+(\text{Joint dual})$ for the four cells in each seed. In the original/original
+cell the gap is essentially zero ($-5.0$ to $3.3$ points; the intervals cover zero
+or touch it at the lower bound); replacing either corpus moves the point estimate
+to $23.3$--$61.7$ points.
+The direction is stable across seeds, but at the interval level the cross-version
+contrasts still cross zero in several seeds (Section~\ref{sec:decomp}), and every
+estimate uses eight families and is exploratory.
+
+\begin{table*}[t]
+\centering
+\caption{Controlled 2$\times$2 corpus-version contrast: $L$ in percentage points
+(pp) with its primary \texttt{template\_family} bootstrap 95\% CI, for seeds
+0/1/2. Each cell name gives the calibration and then the validation version;
+A00/A10 use the \emph{legacy} validation set and A01/A11 the \emph{reconstructed}
+one. All cells are \texttt{exploratory} (8 clusters $<24$).}
+\label{tab:audit2x2}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+cell (cal / val) & seed 0 & seed 1 & seed 2 \\
+\midrule
+A00 (legacy / legacy) & $+1.7\;[-3.3,7.0]$ & $-5.0\;[-15.3,6.7]$ & $+3.3\;[0.0,10.3]$ \\
+A01 (legacy / fixed)  & $+26.7\;[1.7,48.4]$ & $+28.3\;[9.8,48.3]$ & $+33.3\;[11.7,54.8]$ \\
+A10 (fixed / legacy)  & $+38.3\;[15.8,57.4]$ & $+23.3\;[6.9,38.3]$ & $+25.0\;[3.4,43.6]$ \\
+A11 (fixed / fixed)   & $+40.0\;[16.7,62.7]$ & $+61.7\;[38.3,83.1]$ & $+40.0\;[20.3,58.7]$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+Figure~\ref{fig:factorial} plots every cell with its interval and the two
+correctness levels behind each gap. In the original/original cell the two arms are
+level with each other; in every rebuilt cell the transferred arm sits below the
+native one. When the validation split is rebuilt (A01, A11) both a higher native
+level and a lower transferred level contribute; when only the calibration split is
+rebuilt (A10) the transferred level alone moves.
 
 \begin{figure*}[t]
 \centering
@@ -389,283 +527,168 @@ shaded and the dashed line marks a zero gap. (b) The Self and transferred
 dual-correctness levels behind each gap. Marker shape encodes the seed;
 colour encodes Self/Joint in (b) and A00/non-A00 in (a). Samples are compared
 within a row only.}
-\label{fig:f3}
+\label{fig:factorial}
 \end{figure*}
 
-\subsection{CF-RCT: proposed design only, never validated}
-\label{sec:cf-rct}
+\subsection{Which side moves? A main-effect decomposition}
+\label{sec:decomp}
 
-A counterfactual-regularized cache-translation design (\texttt{CF-RCT}) was
-specified in an internal protocol but was never trained or evaluated; no
-method result is reported in this paper.
-
-\subsection{Metrics: $E_{\mathrm{CF}}$ and joint reporting}
-\label{sec:metrics}
-
-For a candidate pair, define $g(C,q)=\log P(A\mid C,q)-\log P(B\mid C,q)$ at a
-single shared generation position, where $P(A\mid C,q)$ and $P(B\mid C,q)$ are
-the probabilities of the \emph{candidate first tokens} A and B
-(Section~\ref{sec:data}). Then
-\begin{align}
-D_{\mathrm{self}} &= g(C_S(d_A),q)-g(C_S(d_B),q),\\
-D_{\mathrm{trans}} &= g(\hat C_S(d_A),q)-g(\hat C_S(d_B),q),\\
-E_{\mathrm{CF}} &= |D_{\mathrm{trans}}-D_{\mathrm{self}}|,\qquad
-\mathrm{normalized}\ E_{\mathrm{CF}}=\frac{|D_{\mathrm{trans}}-D_{\mathrm{self}}|}
-{|D_{\mathrm{self}}|+\tau},\qquad \tau=1.0 .
-\end{align}
-$E_{\mathrm{CF}}$ is a non-negative absolute difference at the first-token
-level and equals zero for Self and Identity \emph{by definition}; the
-template-family interval excluding zero describes error magnitude but cannot
-by itself establish a practically meaningful utility--fidelity separation.
-$E_{\mathrm{CF}}$ is not a quality measure by itself: when
-$D_{\mathrm{self}}\approx0$, a constant output can achieve small
-$E_{\mathrm{CF}}$. It is therefore always jointly reported with dual-side
-per-document success \texttt{dual\_correct}, direction consistency
-\texttt{flip\_consistency} on the Self-valid subset $|D_{\mathrm{self}}|\ge0.1$,
-coverage \texttt{coverage}, and the gap to no-information controls
-\texttt{info\_attribution} (control-group $E_{\mathrm{CF}}$ minus Joint
-$E_{\mathrm{CF}}$). Because the control groups are separate arms, the per-pair
-\texttt{info\_gap} field is unset and the aggregate \texttt{info\_attribution}
-is reported. A high $E_{\mathrm{CF}}$ with collapsed dual correctness and
-non-dominated controls is classified as broken transfer, \emph{not} as a
-faithful-but-distorted response: the orthogonal \texttt{transfer\_broken}
-annotation captures this.
-
-\subsection{Primary endpoint, statistical discipline, and fair alignment}
-\label{sec:stats}
-
-The planned method endpoint is the paired $E_{\mathrm{CF}}$ difference on the
-held-out test between a new method and the strongest behavioral baseline
-(\texttt{primary\_baseline=kd\_only}), with a template-family-cluster paired
-bootstrap (10{,}000 resamples, 95\% CI) and a pair-level sensitivity CI. A gain
-would require the CI upper bound $<0$ with no joint-metric degradation;
-$\geq3$ seeds and Holm correction are required. This endpoint is unevaluated:
-no new method was trained and no method-vs-baseline paired endpoint was run on
-the held-out split. A non-significant
-difference is not treated as equivalence; equivalence is assessed only by the
-pre-declared two one-sided tests reported in Section~\ref{sec:controltest}. The
-archived machine verdict \texttt{distortion\_exists} and the orthogonal
-\texttt{transfer\_broken} annotation answer different questions
-(Section~\ref{sec:kdbase}). The main benchmark tables reporting $E_{\mathrm{CF}}$
-(Tables~\ref{tab:cleanmvp}--\ref{tab:cleankd}) give the
-\texttt{template\_family} cluster-paired CI as the primary CI
-($n_{\mathrm{clusters}}=8$, \texttt{exploratory=true}) and the pair-level CI as
-an explicitly labelled sensitivity; diagnostic and supplementary tables report
-family intervals with their cluster counts and point means, and the full
-dual-CI ledgers remain in the accompanying files.
-
-The arms are aligned on the counterfactual pairs, dtype/kernel, and forward
-budget across \texttt{affine}, \texttt{kd\_only}, \texttt{score}, and
-mismatched-document controls. Trainable parameter count, training steps and
-tuning budget are unequal: the affine map has zero gradient-optimization epochs
-(closed-form ridge), whereas the \texttt{kd\_only} baseline has $7{,}340{,}032$
-gradient-optimised parameters trained for $8$ epochs. All reported results use
-the equal-depth Qwen3-1.7B$\to$Qwen3-0.6B pair (MVP, $28\to28$ identity layer
-map); the main tables use this equal-depth pair, while the supplementary
-GPU section reports one non-equal-depth Qwen3-4B$\to$Qwen3-1.7B case. Runs use
-CUDA, \texttt{bfloat16} and
-\texttt{sdpa}.
-
-% ===========================================================================
-\section{Results}
-\label{sec:results}
-
-\paragraph{Sources of numbers.} The main results (Sections~\ref{sec:e0}--\ref{sec:seqscore})
-are transcribed from frozen \texttt{config.json}/\texttt{metrics.json},
-\texttt{reports/bootstrap\_summary.json},
-\texttt{reports/audit\_2x2\_l\_ci.json},
-\texttt{reports/audit\_2x2\_formal\_summary.json} and the six authoritative
-\texttt{audit\_seq\_*\_b0} cells. Sections~\ref{sec:controltest}--\ref{sec:seqscore}
-additionally use CPU-only reanalyses of those archived per-pair scores,
-documented in \texttt{docs/audit/reanalysis\_results.md}; they introduce no new
-model runs or data. Section~\ref{sec:v3gpu} instead reports a separately
-governed supplementary GPU study (protocol \texttt{gpu\_followup\_v3.0.yaml});
-its per-seed summaries are independently checked in
-\texttt{papers/readkv\_v2\_arxiv/supplement/v3\_gpu/independent\_analysis.json}.
-Pre-rebuild runs are \textbf{superseded} and appear only in the historical
-before/after comparison (Section~\ref{sec:reversal}).
-
-\subsection{Implementation gate on the rebuilt corpus}
-\label{sec:e0}
-
-The implementation gate was re-verified on the cleaned corpus (run
-\texttt{e0\_clean\_mvp\_seed0}): Self/Identity
-first-token logit cosine $1.0$, first-token KL $0$, round-trip bit-identical,
-\texttt{zero\_re\_prefill} true on all checked sides, and a measurement-error
-ceiling of $2.2\times10^{-16}$ far below the effect scale; EM agreement is
-$0.975$. The gate passes; the reversal below is not an implementation residual
-at the cache round-trip level.
-
-\subsection{Rebuilt-corpus benchmark, MVP pair (equal depth)}
-\label{sec:mvp}
+Because Self does not pass through the mapper, A00 and A10 share the same Self
+values pair by pair, and so do A01 and A11. This lets the change be split cleanly
+into a native-side and a transferred-side component, and the transferred side into
+a validation-set and a calibration-set component. Table~\ref{tab:decomp} reports
+each component per seed.
 
 \begin{table*}[t]
 \centering
-\caption{Rebuilt-corpus MVP pair (1.7B$\to$0.6B), runs
-\texttt{p1\_clean\_mvp\_seed\{0,1,2\}}, validation
-split (60 pairs). Joint $E_{\mathrm{CF}}$ is reported with \emph{two} 95\%
-bootstrap CIs, transcribed from frozen \texttt{reports/bootstrap\_summary.json}:
-the \emph{primary} cluster-paired CI (\texttt{template\_family},
-$n_{\mathrm{clusters}}=8$, \texttt{exploratory=true}, wider) and the
-\emph{pair-level sensitivity} CI (narrower). The
-\texttt{template\_family} CI is the main CI; the pair-level CI is reported
-alongside and never alone. Joint metrics appear with dual correctness, flip
-consistency, coverage, and the transfer-break flag. Self/Identity have
-$E_{\mathrm{CF}}=0$ by construction. These are \emph{failure-boundary}
-observations, not distortion evidence.}
-\label{tab:cleanmvp}
-\small
-\begin{tabular}{ccccccccc}
+\caption{Main-effect decomposition of the version contrast, in percentage points
+with 95\% family bootstrap intervals. Within one validation version the contrasts
+are paired (A10$-$A00, A11$-$A01); across validation versions the two family
+samples are resampled independently (A01$-$A00, A11$-$A10). The last two rows give
+the total change A00$\to$A11 and the share of it contributed by the native and the
+transferred side.}
+\label{tab:decomp}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc@{}}
 \toprule
-seed & Joint $E_{\mathrm{CF}}$ & Primary CI & Sensitivity CI & Self dual & Joint dual & flip & cov.\ & \texttt{transfer\_broken} \\
- & & (template\_family) & (pair-level) & & & & & \\
+effect & seed 0 & seed 1 & seed 2 \\
 \midrule
-0 & $6.900$ & $[3.564,10.100]$ & $[5.496,8.321]$ & $0.817$ & $0.417$ & $0.750$ & $0.867$ & true \\
-1 & $8.159$ & $[4.357,11.584]$ & $[6.648,9.701]$ & $0.900$ & $0.283$ & $0.736$ & $0.883$ & true \\
-2 & $8.540$ & $[5.326,11.610]$ & $[7.046,10.051]$ & $0.783$ & $0.383$ & $0.755$ & $0.883$ & true \\
+\AuditEffectRows
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table*}
 
-Across the three seeds the Joint arm's dual-side correctness collapses from a
-native $0.783$--$0.900$ to $0.283$--$0.417$, while $E_{\mathrm{CF}}$ rises to
-$6.90$--$8.54$. On seed~0, Joint $E_{\mathrm{CF}}$ is $6.900$; the same-run control means in
-the historical benchmark were $8.383$ (mismatched), $8.584$ (zero-cache) and
-$6.76$ (randomized). Section~\ref{sec:controltest} instead uses the
-deterministic next-example mismatch selection of the $2\times2$ audit cell
-(A11, seed 0: mismatched $8.736$, zero-cache $8.584$, randomized $6.76$);
-the two mismatch values reflect different control-selection rules and should
-not be treated as interchangeable. Family-level paired differences, unadjusted
-$p$ values and equivalence tests are reported there. The collapse in dual correctness together with
-the absence of a clean separation from no-information controls characterizes
-this as a failure boundary of the tested affine mapper on this pair, not as a
-utility-preserving distortion.
+\paragraph{Reading the decomposition.}
+Three facts stand out. First, the native side moves in the expected direction and
+by a non-trivial amount ($+13$ to $+30$ points), but all three intervals cover
+zero: the validation swap raises the native reference, yet not reliably. Second,
+the effect of the validation swap \emph{on the transferred arm} is small and
+sign-mixed ($-17$ to $+12$ points); changing the validation tasks alone does not
+break the transfer. Third, the calibration-set effect on the transferred arm is
+negative in all six comparisons ($-22$ to $-37$ points at legacy validation,
+$-7$ to $-33$ at rebuilt validation), and its interval excludes zero in three of
+them; the seed-2 legacy interval touches zero and the two fixed-validation
+intervals for seeds 0 and 2 cross it.
+Overall, $55$--$65\%$ of the change in $L$ comes from the transferred
+side, and the calibration contrast is negative in every seed: a mapper fitted on the
+rebuilt corpus transfers worse than one fitted on the original corpus, on either
+validation set.
 
-\subsection{Before/after corpus-version contrast}
-\label{sec:reversal}
+This narrows the version effect to the calibration contrast but does not identify a
+defect. Section~\ref{sec:evalscreen}
+shows that the evaluation-side candidates we can test within the original corpus
+do not explain it.
+
+\subsection{Evaluation-side defect checks}
+\label{sec:evalscreen}
+
+\paragraph{Degenerate pairs.}
+The original validation split contains 4, 4 and 5 degenerate must-flip pairs for
+seeds 0/1/2. Removing them moves $L$ from $+1.67$ to $+1.79$, from $-5.00$ to
+$-5.36$ and from $+3.33$ to $+3.64$ points: at most $0.36$ points. Degenerate
+pairs are not the source of the version effect, even though they matter for the
+reported metric distribution.
+
+\paragraph{Cross-split overlap.}
+The original calibration and validation splits share 20--26 of 60 queries, 1--5
+verbatim documents and 17--18 entity names; the rebuilt splits share none. The
+interesting feature is that the entity overlap is \emph{universal} in the original
+cell: all 60 validation pairs have both of their candidate entities present in the
+calibration set, whereas none do after the rebuild. There is therefore no
+within-corpus contrast on the variable most likely to drive an affine
+entity-level fit; the comparison is between corpora, not between pairs.
+
+The query overlap can be stratified, and it does not behave as a leakage signal
+should. In the original cell, pairs whose query also occurs in calibration have
+\emph{lower} dual correctness than pairs whose query does not: within-family
+differences of $-0.167$, $-0.021$ and $+0.167$ across seeds, i.e.\ no consistent
+positive association. Because the strata also differ in family composition, we
+report them descriptively and do not treat them as causal.
+
+\paragraph{Calibration-side refit.}
+The decisive intervention---refitting the ridge map after removing every
+calibration pair that overlaps the validation split---would need the teacher and
+student key/value caches of the original calibration documents. Those caches were
+not archived, and the models are not available on the machine used for this
+reanalysis. We do not report a number for this intervention and make no claim that
+would require one.
+
+\subsection{Controls, direction information, and the permutation baseline}
+\label{sec:direction}
+
+Table~\ref{tab:perm} reports, for each arm, dual correctness, single-document
+accuracies, the sign-agreement rate on the Self-valid subset, the correlation
+between $D_{\mathrm{trans}}$ and $D_{\mathrm{self}}$, and the within-family
+permutation $p$-values.
 
 \begin{table*}[t]
 \centering
-\caption{Before/after corpus-version contrast (descriptive; whole-version
-switch, not single-defect causal attribution). Old (v2.0) values are
-superseded; new (v2.1-corrected) values are from
-\texttt{p1\_clean\_mvp\_seed\{0,1,2\}}. Ranges are across three seeds. For the
-$E_{\mathrm{CF}}$ quantity the authoritative primary (template\_family,
-$n_{\mathrm{clusters}}=8$, exploratory) and pair-level sensitivity CIs are
-listed side by side for the clean side; the old side used a degenerate
-pair-level bootstrap and has no valid cluster CI.}
-\label{tab:reversal}
-\small
-\begin{tabular}{lll}
+\caption{Behaviour of each arm on the rebuilt validation sets (60 pairs, 8
+families per seed): dual correctness, single-document accuracies, sign agreement
+on $|D_{\mathrm{self}}|\ge0.1$, Pearson correlation between
+$D_{\mathrm{trans}}$ and $D_{\mathrm{self}}$ with its family bootstrap 95\% CI,
+and one-sided within-family permutation $p$-values for sign agreement and
+correlation (1{,}000 draws). Per-document accuracies are available only for the
+Self, Joint-affine and kd-only arms; the three controls archive dual correctness
+and $D_{\mathrm{trans}}$ only, so their $d_A/d_B$ entries are marked ``--''.}
+\label{tab:perm}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccccc@{}}
 \toprule
-Quantity & Old v2.0 (superseded) & Clean v2.1 (authoritative) \\
+arm & seed & dual & $d_A$ & $d_B$ & sign & corr [95\% CI] & $p_{\mathrm{sign}}$ & $p_{\mathrm{corr}}$ \\
 \midrule
-Joint $E_{\mathrm{CF}}$ (point estimates) & $1.93$--$2.12$ & $6.90$--$8.54$ \\
-Joint $E_{\mathrm{CF}}$ primary / pair CI (seed 0) & n/a (degenerate pair-level bootstrap) & $[3.564,10.100]$/$[5.496,8.321]$ \\
-Joint $E_{\mathrm{CF}}$ primary / pair CI (seed 1) & n/a & $[4.357,11.584]$/$[6.648,9.701]$ \\
-Joint $E_{\mathrm{CF}}$ primary / pair CI (seed 2) & n/a & $[5.326,11.610]$/$[7.046,10.051]$ \\
-Joint dual correctness & $0.617$--$0.667$ & $0.283$--$0.417$ \\
-Self dual correctness & $0.600$--$0.683$ & $0.783$--$0.900$ \\
-flip consistency & $0.898$--$0.958$ & $0.736$--$0.755$ \\
-\texttt{transfer\_broken} & false & true (all seeds) \\
+\AuditPermRows
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table*}
 
-The positive findings previously reported---an apparent utility-preserving gap
-and a localized Value-consumption mechanism---came from the pre-rebuild data.
-In the controlled contrast (version changes applied together), the
-native-minus-transferred correctness gap moved from $-5.0$--$3.3$ points in the
-original/original cell to $23.3$--$61.7$ points in the other cell--seed
-combinations; the whole-version switch is identified, not any single defect
-(Section~\ref{sec:audit2x2}). Table~\ref{tab:reversal} gives the historical
-values alongside the authoritative rebuilt ones. The audit lesson is that a
-benchmark finding can be sensitive to corpus-construction choices that a
-version contrast exposes: version controls and data audits are valuable for
-this benchmark.
+\paragraph{Direction information is real, but not specific to the map.}
+The affine Joint arm preserves pair-specific direction far above chance: the
+correlation is $0.38$--$0.56$ and sign agreement $0.74$--$0.755$, with permutation
+$p\le0.036$ in every seed. Yet a moment-matched random cache---which carries no
+document content, only each document's score moments---reaches correlations of
+$0.49$--$0.55$ and sign agreement of $0.64$--$0.81$, significant in every seed.
+On dual correctness the affine arm is not better than this statistics-only
+control: paired differences are $-0.017\;[-0.250,0.211]$,
+$-0.150\;[-0.281,-0.034]$ and $0.000\;[-0.158,0.164]$ across seeds. The affine map
+therefore clears the permutation bar but not the moment-matched bar. The
+distillation baseline, trained on the same pairs, reaches correlation $0.94$ and
+dual correctness $0.70$--$0.77$, and is the only arm clearly above the
+statistics-only control.
 
-\subsection{Distillation baseline and archived verdict}
-\label{sec:kdbase}
+The single-document accuracies make the same point. Self answers each document
+correctly $0.82$--$1.00$ of the time; the affine arm still answers one side
+correctly $0.58$--$0.70$ of the time, but both sides together only $0.28$--$0.42$.
+The transferred reading is not noise; it is insufficient.
+Figure~\ref{fig:controls}(b) shows the pair-level scatter behind the sign
+agreement, and panel~(a) places the error next to the controls.
 
-\paragraph{Clean-data \texttt{kd\_only} baseline.}
-Table~\ref{tab:cleankd} reports the baseline on the same pairs and model
-configuration with a different optimisation budget (Section~\ref{sec:stats}).
-Joint $E_{\mathrm{CF}}$ point estimates are $6.388$, $6.479$, $7.210$, each with
-the primary \texttt{template\_family} CI $[3.653,8.814]$, $[3.899,8.798]$,
-$[4.417,9.799]$ and the pair-level sensitivity CI $[5.340,7.400]$,
-$[5.431,7.529]$, $[6.074,8.331]$; joint dual $0.700$/$0.733$/$0.767$ (dual drop
-$0.117$/$0.167$/$0.017$); flip $0.942$/$0.906$/$0.925$; all seeds
-\texttt{transfer\_broken=false}. Relative to Self, the aggregate all-slice dual
-drops are $11.7$/$16.7$/$1.7$ points, with exploratory template-family intervals
-$[-0.016,0.254]$, $[0.016,0.379]$, $[-0.048,0.102]$; restricting to F1--F4, the
-seed-1 drop reaches $21.7$ points. These are exploratory observations:
-$\texttt{transfer\_broken=false}$ means the archived diagnostic condition was
-not triggered under this aggregation, and the $E_{\mathrm{CF}}$ of
-$6.39$--$7.21$ remains non-zero. Section~\ref{sec:metricvalid} shows that these
-error intervals overlap the affine mapper's despite the dual-correctness
-difference.
-
-\begin{table*}[t]
-\centering
-\caption{Clean-data \texttt{kd\_only} baseline, runs
-\texttt{p1\_kd\_clean\_mvp\_seed\{0,1,2\}}, validation
-split. As in Table~\ref{tab:cleanmvp}, Joint $E_{\mathrm{CF}}$ carries \emph{two}
-95\% bootstrap CIs from frozen \texttt{reports/bootstrap\_summary.json}: the
-\emph{primary} \texttt{template\_family} CI ($n_{\mathrm{clusters}}=8$,
-\texttt{exploratory=true}, wider) and a pair-level \emph{sensitivity} CI; the
-former is the main CI. Joint dual (with drop from Self), flip
-consistency, coverage, and the transfer-break flag are reported alongside. All
-CIs are \texttt{exploratory}.}
-\label{tab:cleankd}
-\small
-\begin{tabular}{cccccccc}
-\toprule
-seed & Joint $E_{\mathrm{CF}}$ & Primary CI & Sensitivity CI & joint dual (drop) & flip & cov.\ & \texttt{transfer\_broken} \\
- & & (template\_family) & (pair-level) & & & & \\
-\midrule
-0 & $6.388$ & $[3.653,8.814]$ & $[5.340,7.400]$ & $0.700\;(0.117)$ & $0.942$ & $0.867$ & false \\
-1 & $6.479$ & $[3.899,8.798]$ & $[5.431,7.529]$ & $0.733\;(0.167)$ & $0.906$ & $0.883$ & false \\
-2 & $7.210$ & $[4.417,9.799]$ & $[6.074,8.331]$ & $0.767\;(0.017)$ & $0.925$ & $0.883$ & false \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\paragraph{Archived verdict and transfer-break annotation.} The archived
-decision rule maps \{distortion\_present, quality\_pass\} to
-\texttt{distortion\_exists}; on the rebuilt data both inputs hold, so the
-archived verdict is \texttt{distortion\_exists}. Here \texttt{quality\_pass}
-denotes the data-quality gate, not transfer utility; the orthogonal
-\texttt{transfer\_broken=true} annotation marks the affine result as a failure
-boundary. Both fields are reported.
-
-\subsection{Joint against no-information controls}
-\label{sec:controltest}
-
-On rebuilt calibration and validation (A11), Joint's first-token counterfactual
-error is $6.90$, $8.16$ and $8.54$ across seeds, with family intervals in
-Table~\ref{tab:cleanmvp}. The control means with 95\% family bootstrap intervals
-in seed~0 are $8.74\;[5.04,12.16]$ (mismatched), $8.58\;[4.62,12.11]$
-(zero-cache) and $6.76\;[3.90,9.92]$ (randomized); the corresponding seed-1
-means are $9.11/9.07/7.45$ and seed-2 means $9.89/9.68/7.82$. Each Joint value
-is no larger than the mismatched and zero-cache means and close to the
-randomized-cache mean. Table~\ref{tab:control-test}
-reports the family-mean paired difference (Joint minus control) with a 90\%
-family $t$ interval, the two-sided paired $t$ test over eight family means
-($p_2$), and a two one-sided equivalence test with margin $\delta=2$
-log-probability units. The margin was declared in an internal version-controlled
-protocol before these numbers were inspected; it is not an external
-registration. Equivalence requires both one-sided $p<0.05$ and a 90\% interval
-fully inside $\pm2$.
+\paragraph{Error against the controls.}
+The same picture holds for $E_{\mathrm{CF}}$
+(Table~\ref{tab:control-test}). Joint's error is no larger than the mismatched and
+zero-cache means and close to the randomized mean, while its dual correctness
+collapses. The paired differences in $E_{\mathrm{CF}}$ are negative against
+mismatch and zero in every seed, reaching $p_2=0.0099$ against zero-cache in
+seed~0. Equivalence with the $\delta=2$ margin holds for all three controls in
+seed~1 and for the randomized control in seed~2, but not for mismatch or zero in
+seeds~0 and~2 (the seed-0 point estimates lie inside the margin while their
+intervals extend below $-2$). None of the nine tests survives a Holm correction,
+so no equivalence verdict is claimed at the family-wise level. A failed
+equivalence test is inconclusive, not evidence of a deficit.
 
 \begin{table*}[t]
 \centering
-\caption{Joint minus control counterfactual error on the rebuilt validation
-sets. Difference and 90\% family $t$ interval in log-probability units; $p_2$
-is the two-sided paired $t$ test over eight family means; TOST uses the
-internally specified, non-externally-registered $\delta=2$ margin. Yes marks
-equivalence (archived CPU reanalysis).}
+\caption{Joint minus control counterfactual error on the rebuilt validation sets.
+Difference and 90\% family $t$ interval in log-probability units; $p_2$ is the
+two-sided paired $t$ test over eight family means; the two one-sided tests (TOST)
+use the internally specified, non-externally-registered $\delta=2$ margin. ``yes''
+marks equivalence.}
 \label{tab:control-test}
-\begin{tabular}{llccc}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccc@{}}
 \toprule
 seed & control & Joint $-$ control [90\% CI] & $p_2$ & TOST $p$ / eq. \\
 \midrule
@@ -679,647 +702,336 @@ seed & control & Joint $-$ control [90\% CI] & $p_2$ & TOST $p$ / eq. \\
 2 & zero & $-1.09\;[-2.25,+0.07]$ & $0.1187$ & $0.091$ / no \\
 2 & random & $+0.72\;[-0.33,1.78]$ & $0.2365$ & $0.028$ / yes \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table*}
 
-The paired difference is negative for mismatch and zero in every seed and
-reaches $p_2=0.0099$ (rounded $0.010$) against the zero-cache control and
-$p_2=0.0089$ against mismatch in seed~0, and $p_2\approx0.067$ in seed~1. The
-randomized control is not distinguishable from Joint by these unadjusted
-paired tests ($p_2=0.993$, $0.352$, $0.236$). Equivalence succeeds for all three controls in seed~1 and for the
-randomized control in seed~2, but not for mismatch or zero in seeds~0 and 2
-(the seed~0 point estimates lie inside the margin but their intervals extend
-below $-2$). The supported statement is therefore that Joint's counterfactual
-error is no larger than the mismatched and zero-cache controls, close to the
-randomized control and nominally smaller than zero-cache in one seed before any
-multiplicity adjustment, while
-its dual correctness falls to $28.3$--$41.7\%$. These two
-facts are a diagnosable inconsistency in the metric rather than evidence that
-transfer preserves utility; Section~\ref{sec:metricvalid} develops this point.
-Figure~\ref{fig:controls} sets the error against the controls and shows the
-pair-level sign agreement.
-
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig5_controls.pdf}
+\includegraphics[width=\textwidth]{figures/fig5_controls.pdf}
 \caption{Counterfactual error on the rebuilt validation sets. (a) First-token
 $E_{\mathrm{CF}}$ for the affine map next to the mismatched, zero and randomized
-cache controls; the interval is the template-family interval for the joint arm.
-(b) Pair-level margins $D_{\mathrm{Self}}$ against $D_{\mathrm{Joint}}$ on the
-semantic slices with $|D_{\mathrm{Self}}|>0.1$; points near the diagonal agree
+cache controls; the interval is the template-family interval for the Joint arm.
+(b) Per-pair score differences $D_{\mathrm{self}}$ against the transferred
+reading $D_{\mathrm{trans}}$ (the Joint arm) on the semantic slices with
+$|D_{\mathrm{self}}|>0.1$; points near the diagonal agree
 in sign, shaded quadrants mark sign flips, and the inset gives the agreement
 numerator and denominator per seed.}
 \label{fig:controls}
-\end{figure}
+\end{figure*}
+
+\subsection{Mapper comparison and the missing positive control}
+\label{sec:mappercomp}
+
+Table~\ref{tab:mapper} compares the affine map and the distillation baseline on the
+same 60 pairs per seed, with paired differences and the minimum detectable effect
+(MDE) at 80\% power for the 60-pair, 8-family design.
+
+\begin{table*}[t]
+\centering
+\caption{Affine versus distillation baseline on the rebuilt validation sets:
+Joint $E_{\mathrm{CF}}$ with primary family CI, Joint dual correctness, and paired
+differences (affine $-$ kd) with 95\% family bootstrap intervals; MDE is the
+minimum detectable paired difference in $E_{\mathrm{CF}}$ at 80\% power.}
+\label{tab:mapper}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+seed & affine $E_{\mathrm{CF}}$ & kd $E_{\mathrm{CF}}$ & affine dual & kd dual &
+$\Delta E_{\mathrm{CF}}$ & MDE & $\Delta$dual (pp) \\
+\midrule
+0 & $6.90\;[3.56,10.10]$ & $6.39\;[3.65,8.81]$ & $0.417$ & $0.700$ &
+$+0.51\;[-0.49,+1.49]$ & $1.00$ & $-28.3\;[-56.5,+1.8]$ \\
+1 & $8.16\;[4.36,11.58]$ & $6.48\;[3.90,8.80]$ & $0.283$ & $0.733$ &
+$+1.68\;[+0.36,+3.06]$ & $1.05$ & $-45.0\;[-77.6,-11.5]$ \\
+2 & $8.54\;[5.33,11.61]$ & $7.21\;[4.42,9.80]$ & $0.383$ & $0.767$ &
+$+1.33\;[+0.63,+2.32]$ & $1.05$ & $-38.3\;[-58.1,-17.2]$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The distillation baseline has lower counterfactual error in every seed, but the
+paired difference is at or below the detectability floor in seed~0 and only
+$1.3$--$1.6\times$ the MDE in seeds~1--2, whereas its dual-correctness advantage is
+stable. This is the quantitative form of the metric problem developed in
+Section~\ref{sec:metricvalid}: at this sample size the two mappers are not
+separated by $E_{\mathrm{CF}}$, but they are separated by correctness.
+
+\paragraph{What we did not run.}
+The planned ablation would have established whether the affine \emph{family} fails
+or the fitting pipeline does: a positive control that fits the same per-head affine
+map when teacher and student are identical but the KV heads are randomly permuted;
+a full-width $1024\to1024$ ridge map per layer; a $\lambda$ sweep; a
+calibration-size curve; and a shuffled-target control. All of these require
+recomputing teacher and student caches for the calibration documents on a GPU,
+which this audit did not have. Without the positive control we cannot say that the
+linear mapping family is inadequate in this setting; we can only report that the
+pipeline, as archived, produces the numbers above. This is the single largest
+open item of the audit.
 
 \subsection{What counterfactual error measures}
 \label{sec:metricvalid}
 
-The roughly four-fold rise in Joint $E_{\mathrm{CF}}$ after rebuilding is not
-only a rescaling of the Self reference. Mean $|D_{\mathrm{self}}|$ rises from
-$5.90$--$6.64$ on A00 to $8.62$--$9.71$ on A11 (about $1.4\times$), whereas mean
-Joint $E_{\mathrm{CF}}$ rises from $1.93$--$2.12$ to $6.90$--$8.54$ (about
-$3.5$--$4\times$). Normalizing by $|D_{\mathrm{self}}|$ still raises the ratio
-from $\approx0.32$ to $0.80$--$0.90$ (Table~\ref{tab:scale}), so the change of
-scale does not by itself explain the increase.
+\paragraph{Scale.}
+The roughly four-fold rise in Joint $E_{\mathrm{CF}}$ after rebuilding is not only
+a rescaling of the native reference (Table~\ref{tab:scale}). Mean
+$|D_{\mathrm{self}}|$ rises from $5.9$--$6.6$ to $8.6$--$9.7$ (by a factor of
+$1.4$--$1.5$),
+whereas Joint $E_{\mathrm{CF}}$ rises from $1.93$--$2.12$ to $6.90$--$8.54$
+(roughly four-fold). Normalising by $|D_{\mathrm{self}}|$ still raises the ratio from
+$0.32$ to $0.80$--$0.90$; in normalized form the same quantity is $0.29$--$0.33$ to
+$0.61$--$0.74$. The zero-cache identity says the ratio of Joint to zero-cache
+error is exactly this normalized quantity up to the token-length residual, and it
+matches ($0.804$, $0.900$, $0.882$).
 
 \begin{table}[t]
 \centering
-\caption{Scale of the Self reference and of Joint's error. $E_{\mathrm{CF}}$ /
-$|D_{\mathrm{self}}|$ uses per-seed means; quantities are in log-probability
-units (archived CPU reanalysis).}
+\caption{Scale of the native reference and of Joint's error, per seed, in
+log-probability units. The normalized value uses $\tau=1$; the ratio column is
+$E_{\mathrm{CF}}/|D_{\mathrm{self}}|$.}
 \label{tab:scale}
-\begin{tabular}{lccc}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-cell & seed & mean $|D_{\mathrm{self}}|$ & mean Joint $E_{\mathrm{CF}}$ / ratio \\
+cell & seed & mean $|D_{\mathrm{self}}|$ & mean $E_{\mathrm{CF}}$ & normalized & ratio \\
 \midrule
-A00 & 0 & $6.16$ & $1.97$ / $0.32$ \\
-A00 & 1 & $5.90$ & $1.93$ / $0.33$ \\
-A00 & 2 & $6.64$ & $2.12$ / $0.32$ \\
-A11 & 0 & $8.62$ & $6.90$ / $0.80$ \\
-A11 & 1 & $9.08$ & $8.16$ / $0.90$ \\
-A11 & 2 & $9.71$ & $8.54$ / $0.88$ \\
+\AuditScaleRows
 \bottomrule
 \end{tabular}
 \end{table}
 
-More importantly, $E_{\mathrm{CF}}$ does not consistently rank mappers by
-usability in this sample. Across the 180 rebuilt-validation pairs per mapper,
-the descriptive Spearman rank association between dual correctness and
-$E_{\mathrm{CF}}$ is negative for the affine mapper and positive for the
-distillation baseline (Table~\ref{tab:rank}); the sign reversal holds within
-each seed. We do not report a pair-level asymptotic $p$ value: observations
-share template families and binary correctness contains ties, so such a value
-would not support population-level inference. Their family intervals for
-$E_{\mathrm{CF}}$ overlap in every seed while dual correctness differs by
-$28$--$45$ points (Table~\ref{tab:mappergap}). A low counterfactual error can
-accompany collapsed dual correctness, and a high one can accompany preserved
-correctness. We therefore treat $E_{\mathrm{CF}}$ as a diagnostic of score
-discrepancy and use Self and Joint correctness reported together as the
-interpretable endpoint. Figure~\ref{fig:ecf} shows both the sign reversal and
-the scale check.
+\paragraph{Pair-level association.}
+Table~\ref{tab:validity} reports, per mapper and seed, the Spearman association
+between $E_{\mathrm{CF}}$ and dual correctness, the partial association controlling
+$|D_{\mathrm{self}}|$ on ranks, and the AUC of $-E_{\mathrm{CF}}$ for predicting
+dual correctness.
 
-\begin{figure}[t]
+\begin{table}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig7_ecf.pdf}
-\caption{Counterfactual error as a diagnostic. (a) Joint dual correctness
-against first-token $E_{\mathrm{CF}}$ for all 180 rebuilt-validation pairs per
-mapper; the descriptive rank association reverses sign between mappers. (b)
-Mean $E_{\mathrm{CF}}$ divided by mean $|D_{\mathrm{Self}}|$: the rebuilt cell
+\caption{Counterfactual error and correctness on the rebuilt validation sets:
+Spearman association, partial Spearman controlling $|D_{\mathrm{self}}|$, and AUC
+of $-E_{\mathrm{CF}}$ for dual correctness. ``pooled'' stacks the three seeds
+(180 pairs per mapper) with family$\times$seed as the cluster unit. An AUC above
+$0.5$ means that smaller $E_{\mathrm{CF}}$ predicts correct pairs.}
+\label{tab:validity}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+mapper & seed & Spearman & partial & AUC \\
+\midrule
+\AuditValidityRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two features matter. First, controlling the native-reference scale does not remove
+the association for the affine map: its partial correlation stays at
+$-0.40$--$-0.51$, so the negative association is not a $|D_{\mathrm{self}}|$
+artefact. Second, the raw association differs in sign between the two mappers, but
+the native margin accounts for that difference. Raw, the affine map's error is
+negatively associated with correctness (AUC $0.68$--$0.81$ for ``smaller error means
+correct''), whereas the distillation baseline's is positively associated (AUC
+$0.18$--$0.27$). Once $|D_{\mathrm{self}}|$ is controlled on ranks, both partial
+associations are negative: $-0.40$ to $-0.51$ for the affine map and $-0.09$ to
+$-0.20$ for the baseline. The reversal is therefore a confounding effect of the
+native margin on the raw statistic, not a difference in what $E_{\mathrm{CF}}$
+measures. Conditional on scale, $E_{\mathrm{CF}}$ points in the expected direction
+for both, but weakly for the distillation baseline, so it is not a reliable
+pair-level score. Across the nine (mapper, seed) cells, by contrast, mean
+$E_{\mathrm{CF}}$ and mean dual correctness rank monotonically in the expected
+direction (Spearman $-0.73$ over all nine cells, $-0.54$ over the six main cells).
+Counterfactual error is a usable coarse ordering of mappers and an unreliable
+pair-level utility score. Figure~\ref{fig:ecf} shows both faces of this result.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig7_ecf.pdf}
+\caption{Counterfactual error as a diagnostic. (a) Joint dual correctness against
+first-token $E_{\mathrm{CF}}$ for all 180 rebuilt-validation pairs per mapper; the
+raw rank association differs in sign between mappers, but controlling
+$|D_{\mathrm{self}}|$ makes both associations negative (Table~\ref{tab:validity}).
+(b) Mean $E_{\mathrm{CF}}$ divided by mean $|D_{\mathrm{self}}|$: the rebuilt cell
 is not merely a rescaled version of the original one.}
 \label{fig:ecf}
-\end{figure}
-
-\begin{table}[t]
-\centering
-\caption{Descriptive Spearman rank association between dual correctness and
-$E_{\mathrm{CF}}$ on the 60 rebuilt-validation pairs per mapper and seed
-(archived CPU reanalysis). No asymptotic $p$ value is reported because pairs
-share template families and binary correctness contains ties.}
-\label{tab:rank}
-\begin{tabular}{lrrrr}
-\toprule
-mapper & seed 0 & seed 1 & seed 2 & pooled (180 pairs) \\
-\midrule
-affine & $-0.468$ & $-0.482$ & $-0.300$ & $-0.436$ \\
-kd & $+0.360$ & $+0.475$ & $+0.465$ & $+0.435$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[t]
-\centering
-\caption{First-token $E_{\mathrm{CF}}$ family intervals and dual correctness
-for the affine mapper and the distillation baseline on the rebuilt validation
-sets (archived CPU reanalysis).}
-\label{tab:mappergap}
-\begin{tabular}{ccccc}
-\toprule
-seed & affine $E_{\mathrm{CF}}$ & kd $E_{\mathrm{CF}}$ & affine dual & kd dual \\
-\midrule
-0 & $6.90\;[3.56,10.10]$ & $6.39\;[3.65,8.81]$ & $0.417$ & $0.700$ \\
-1 & $8.16\;[4.36,11.58]$ & $6.48\;[3.90,8.80]$ & $0.283$ & $0.733$ \\
-2 & $8.54\;[5.33,11.61]$ & $7.21\;[4.42,9.80]$ & $0.383$ & $0.767$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Controlled 2$\times$2 corpus-version contrast (exploratory)}
-\label{sec:audit2x2}
-
-To probe the version contrast without attributing it to any single defect, we
-ran a 2$\times$2 design crossing the calibration-corpus version (original /
-rebuilt) with the validation-corpus version (original / rebuilt), three seeds,
-12 cells; the mapper is the same affine map. The design was pre-declared in an
-internal version-controlled protocol, not an external registration. The endpoint
-is $L=\mathrm{mean}(\text{Self dual})-\mathrm{mean}(\text{Joint dual})$ in
-percentage points. All intervals below use the \texttt{template\_family}
-cluster bootstrap (8 clusters, so every cell and contrast is
-\texttt{exploratory}), transcribed from
-\texttt{reports/audit\_2x2\_l\_ci.json} and
-\texttt{reports/audit\_2x2\_formal\_summary.json}; pair-level intervals are
-reported only as a sensitivity in the supplement.
-
-\begin{table}[t]
-\centering
-\caption{2$\times$2 controlled corpus-version contrast: $L$ (pp), primary
-\texttt{template\_family} bootstrap CI, seed 0/1/2. All cells
-\texttt{exploratory} (8 clusters $<24$). A00/A10 use the \emph{legacy}
-validation set, A01/A11 the \emph{reconstructed} one (first index = calibration
-version, second = validation version); diagonal cells A00/A11 reproduce the
-historical benchmark runs cell-for-cell (60/60 joint $E_{\mathrm{CF}}$ agreement).}
-\label{tab:audit2x2}
-\begin{tabular}{lccc}
-\toprule
-cell (cal / val) & seed 0 & seed 1 & seed 2 \\
-\midrule
-A00 (legacy / legacy) & $+1.7\;[-3.3,7.0]$ & $-5.0\;[-15.3,6.7]$ & $+3.3\;[0.0,10.3]$ \\
-A01 (legacy / fixed)  & $+26.7\;[1.7,48.4]$ & $+28.3\;[9.8,48.3]$ & $+33.3\;[11.7,54.8]$ \\
-A10 (fixed / legacy)  & $+38.3\;[15.8,57.4]$ & $+23.3\;[6.9,38.3]$ & $+25.0\;[3.4,43.6]$ \\
-A11 (fixed / fixed)   & $+40.0\;[16.7,62.7]$ & $+61.7\;[38.3,83.1]$ & $+40.0\;[20.3,58.7]$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Weighting convention.} Point estimates average over the 60 pairs of
-a cell (sample weighting). For the cross-version validation contrasts the two
-validation sets are different samples, so the bootstrap must combine two
-version-specific family resamples. Previously the archived intervals averaged
-over resampled families equally (family-equal), which does not match the
-point-estimate weighting. We therefore adopt a single \emph{sample-weighted}
-convention throughout (each resampled family's sum divided by its sampled pair
-count), and report the family-equal estimate as an additional sensitivity. The
-cross-zero classification is unchanged by this choice. The table below gives
-both conventions for the two cross-version contrasts (values from the archived
-CPU reanalysis of the frozen scores; pp):
-
-\begin{center}
-\small
-\begin{tabular}{llcc}
-\toprule
-contrast & seed & sample-weighted CI & family-equal CI \\
-\midrule
-A01$-$A00 & 0 & $[-1.53,47.54]$ & $[-2.46,46.21]$ \\
-A01$-$A00 & 1 & $[10.40,55.54]$ & $[10.49,54.69]$ \\
-A01$-$A00 & 2 & $[7.01,51.67]$ & $[6.69,51.56]$ \\
-A11$-$A10 & 0 & $[-28.66,32.23]$ & $[-29.24,31.70]$ \\
-A11$-$A10 & 1 & $[10.44,64.48]$ & $[10.27,64.73]$ \\
-A11$-$A10 & 2 & $[-13.15,44.01]$ & $[-12.72,43.75]$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\noindent The family-equal point difference for A01$-$A00 at seed 0 is $23.2$ pp
-versus $25.0$ pp sample-weighted (archived reanalysis); the choice shifts point
-estimates by a few points but not the qualitative conclusion.
-
-\paragraph{What the contrast supports.} Across the twelve cell--seed
-combinations, the nine combinations containing rebuilt data (A11/A01/A10) have
-positive $L$ point estimates in all seeds, spanning $23.3$--$61.7$ points,
-whereas the original/original diagonal A00 ranges from $-5.0$ to $3.3$ points
-with intervals around zero. The supported reading is sign stability of the
-point estimates: at the interval level the cross-version contrast A01$-$A00
-crosses zero in one of three seeds and A11$-$A10 in two of three, so a stable
-positive direction is not established by the intervals. All estimates are
-exploratory (8 clusters $<24$) and none is a strong-significance claim.
-Figure~\ref{fig:f3} plots every cell with its interval and the two correctness
-levels behind each gap.
-
-\paragraph{Interaction.} The interaction $(A11-A01)-(A10-A00)$, from the
-archived CPU reanalysis with paired resampling within each fixed validation
-set, independent template-family resampling of the two validation versions and
-sample weighting (10{,}000 resamples), is $-23.3\;[-47.6,3.4]$,
-$+5.0\;[-22.9,31.0]$ and $-15.0\;[-44.0,16.1]$ points for seeds 0/1/2: the
-point estimates have mixed sign and all three exploratory intervals cover
-zero. Switching either corpus version changes the point estimates, while the
-interaction direction is not stable; the archived classification is
-\texttt{mixed\_interaction}.
-
-\paragraph{Attribution boundary.} The 2$\times$2 design identifies only the
-effect of switching the \emph{whole} corpus version (calibration and/or
-validation); it cannot attribute the change to de-duplication, degenerate-pair
-removal, or template overlap individually. Section~\ref{sec:v3gpu} reports a
-supplementary single-defect screen and its identifiability limits, but no
-single-defect causal contribution is estimated there either. The structurally
-unseen templates added in the
-rebuild reside mainly in probe/test and cannot be inferred from this validation
-contrast. This boundary governs every causal statement in the paper: we report
-a controlled version-sensitivity observation, not a single-defect cause. Full
-cell-by-cell CIs, the predeclared contrasts, the three prespecified sensitivity
-slices, and the non-paired resampling note for cross-version validation
-comparisons are deferred to supplementary material.
+\end{figure*}
 
 \subsection{Sequence-scoring robustness}
 \label{sec:seqscore}
 
-The first-token proxy of Section~\ref{sec:metrics} scores only the candidate
-first token; candidate full texts can share that token while differing later
-(Section~\ref{sec:data}). Under a scoring plan pre-declared in an internal
-version-controlled protocol we scored the \emph{full candidate sequence}
-(teacher-forcing log-likelihood sum, \texttt{full}) and a length-normalized
-variant (\texttt{length\_normalized}) alongside \texttt{first}, using the same
-paired documents and Self-valid threshold. Values for the primary analysis are
-transcribed from the six authoritative \texttt{\_b0} formal cells
-\texttt{audit\_seq\_\{A11,A00\}\_s\{0,1,2\}\_b0}; older run ids are
-\textbf{superseded}. The extended all-pair analysis below uses archived
-per-pair scores as documented in \texttt{docs/audit/reanalysis\_results.md}.
+The first-token proxy scores only the first candidate token; full texts can share
+that token while differing later. Under a scoring plan fixed in an internal
+protocol we scored the full candidate sequence (teacher-forcing log-likelihood sum,
+\texttt{full}) and a length-normalized variant alongside \texttt{first}, using the
+same pairs and Self-valid threshold. Values are transcribed from the six
+authoritative formal cells \texttt{audit\_seq\_\{A11,A00\}\_s\{0,1,2\}\_b0}.
+$E_{\mathrm{CF}}$ is computed within each reading only: \texttt{full} is a
+log-probability sum, \texttt{first} a single term and \texttt{length\_normalized} a
+quotient, so their absolute scales are never contrasted.
 
-\paragraph{Analysis sets and inference.} The \emph{primary analysis} is F1--F4
-with differing candidate texts and swapped gold labels (A11 $46/46/46$ pairs,
-A00 $42/42/41$ across seeds; 6 \texttt{template\_family} clusters). A secondary
-sensitivity uses all 60 pairs (8 families). The primary interval is the
-sample-weighted \texttt{template\_family} cluster bootstrap (each resampled
-family's sum divided by its sampled pair count; 10{,}000 resamples, 95\%
-percentile CI); pair-level and family-equal estimates are reported as
-sensitivities. Both sets have $<24$ families and are \texttt{exploratory};
-$L=\mathrm{Self\ dual}-\mathrm{Joint\ dual}$ is reported as a proportion
-($0.4783=47.83$ points). $E_{\mathrm{CF}}$ is computed \emph{within} each
-reading only: \texttt{full} is a log-probability sum, \texttt{first} a single
-term, \texttt{length\_normalized} a length quotient, so their absolute scales
-are not comparable and are never contrasted.
+\paragraph{Primary analysis.}
+The primary set is F1--F4 with differing candidate texts and swapped gold labels
+(A11 46/46/46 pairs, A00 42/42/41; 6 families), with a secondary sensitivity over
+all 60 pairs (8 families). Table~\ref{tab:seq} reports $L$ by reading and the
+A11$-$A00 contrast.
 
 \begin{table}[t]
 \centering
-\caption{Sequence-scoring primary analysis (F1--F4, 6 families): $L$ by reading,
-transcribed from the \texttt{\_b0} authoritative cells. A11 full $L$ is positive
-in all three seeds.}
-\label{tab:seqL}
-\begin{tabular}{lccc}
+\caption{Sequence-scoring primary analysis (F1--F4, 6 families): $L$ by reading
+(upper block) and the version contrast A11$-$A00 of $L$ (lower block). Point
+estimates; all exploratory.}
+\label{tab:seq}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccc@{}}
 \toprule
-cell / seed & $L$ first & $L$ full & $L$ length-normalized \\
+cell / seed & quantity & first & full & length-norm. \\
 \midrule
-A11 s0 & $+0.4348$ & $+0.4783$ & $+0.5000$ \\
-A11 s1 & $+0.6522$ & $+0.4348$ & $+0.5000$ \\
-A11 s2 & $+0.4348$ & $+0.5217$ & $+0.6304$ \\
-A00 s0 & $+0.0000$ & $+0.0000$ & $+0.0000$ \\
-A00 s1 & $-0.0952$ & $-0.0714$ & $-0.0714$ \\
-A00 s2 & $+0.0488$ & $+0.0488$ & $+0.0488$ \\
+A11 s0 & $L$ & $+0.4348$ & $+0.4783$ & $+0.5000$ \\
+A11 s1 & $L$ & $+0.6522$ & $+0.4348$ & $+0.5000$ \\
+A11 s2 & $L$ & $+0.4348$ & $+0.5217$ & $+0.6304$ \\
+A00 s0 & $L$ & $+0.0000$ & $+0.0000$ & $+0.0000$ \\
+A00 s1 & $L$ & $-0.0952$ & $-0.0714$ & $-0.0714$ \\
+A00 s2 & $L$ & $+0.0488$ & $+0.0488$ & $+0.0488$ \\
+\midrule
+s0 & A11$-$A00 & $+0.4348$ & $+0.4783$ & $+0.5000$ \\
+s1 & A11$-$A00 & $+0.7474$ & $+0.5062$ & $+0.5714$ \\
+s2 & A11$-$A00 & $+0.3860$ & $+0.4730$ & $+0.5817$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{table}[t]
+The direction of the version contrast survives full-sequence scoring in every seed
+and every reading. Its magnitude does not: in seed~1 the A11$-$A00 contrast falls
+from $+0.747$ under first-token scoring to $+0.506$ under full-sequence scoring, a
+$21.7$-point reduction, while the point estimate remains positive. Extending the
+same computation to all 60 validation pairs (8 families) gives A11 first-token $L$
+of $40.0$, $61.7$ and $40.0$ points against full-sequence $43.3$, $40.0$ and
+$46.7$; the seed-1 reduction is the same $21.7$ points. We do not compare
+$E_{\mathrm{CF}}$ across readings, and this check concerns only the scoring
+readout, not the defect attribution. Figure~\ref{fig:scoring} shows both readouts
+and the resulting version contrast.
+
+\begin{figure*}[t]
 \centering
-\caption{Sequence-scoring primary analysis (F1--F4, 6 families):
-$\mathrm{cell\_diff}=A11-A00$ of $L$ by reading; primary
-sample-weighted \texttt{template\_family} 95\% CI (10{,}000 resamples).
-All nine intervals exclude zero; this is an exploratory point-estimate
-observation, not a strong-significance result.}
-\label{tab:seqcell}
-\begin{tabular}{llc}
-\toprule
-seed & reading & cell\_diff [primary CI] \\
-\midrule
-0 & first & $+0.4348\;[+0.1106,+0.7259]$ \\
-0 & full & $+0.4783\;[+0.2649,+0.6972]$ \\
-0 & length-normalized & $+0.5000\;[+0.2792,+0.7184]$ \\
-1 & first & $+0.7474\;[+0.5132,+0.9792]$ \\
-1 & full & $+0.5062\;[+0.2867,+0.7323]$ \\
-1 & length-normalized & $+0.5714\;[+0.3201,+0.8205]$ \\
-2 & first & $+0.3860\;[+0.1439,+0.6170]$ \\
-2 & full & $+0.4730\;[+0.2026,+0.7234]$ \\
-2 & length-normalized & $+0.5817\;[+0.2831,+0.8413]$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table*}[t]
-\centering
-\caption{Reading contrasts for the primary analysis (F1--F4, 6 families).
-$\mathrm{reading\_diff}=L_{\mathrm{full}}-L_{\mathrm{first}}$ within A11;
-$\mathrm{reading\_of\_diff}=\mathrm{cell\_diff}_{\mathrm{full}}-\mathrm{cell\_diff}_{\mathrm{first}}$.
-Primary sample-weighted \texttt{template\_family} CI with pair-level and
-family-equal sensitivities (10{,}000 resamples; all exploratory).}
-\label{tab:seqdiff}
-\begin{tabular}{llcc}
-\toprule
-seed & quantity & primary CI & pair / family-equal CI \\
-\midrule
-0 & reading\_diff (A11) & $+0.0435\;[-0.2553,+0.3182]$ & $[+0.0435\;(-0.1522,0.2391)]$ / $[+0.0595\;(-0.2500,0.3333)]$ \\
-1 & reading\_diff (A11) & $-0.2174\;[-0.3404,-0.1304]$ & $[-0.2174\;(-0.3696,-0.0652)]$ / $[-0.2143\;(-0.3363,-0.1310)]$ \\
-2 & reading\_diff (A11) & $+0.0870\;[-0.1087,+0.3043]$ & $[+0.0870\;(-0.0652,0.2391)]$ / $[+0.0923\;(-0.1101,0.3155)]$ \\
-0 & reading\_of\_diff & $+0.0435\;[-0.2612,+0.3211]$ & $[+0.0435\;(-0.1543,0.2412)]$ / $[+0.0595\;(-0.2639,0.3423)]$ \\
-1 & reading\_of\_diff & $-0.2412\;[-0.3978,-0.1054]$ & $[-0.2412\;(-0.4130,-0.0828)]$ / $[-0.2321\;(-0.3810,-0.1042)]$ \\
-2 & reading\_of\_diff & $+0.0870\;[-0.1064,+0.3043]$ & $[+0.0870\;(-0.0652,0.2391)]$ / $[+0.0923\;(-0.1101,0.3155)]$ \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\paragraph{Extension to all 60 validation pairs (eight families).}
-The six-family primary set was extended to every validation pair, including the
-F5/F6 control slices; this gives 60 pairs and eight template families. F1--F4
-themselves contain only six families, so the cluster count cannot be raised
-without the control slices. Table~\ref{tab:extendedseq} gives A11 $L$ under the
-three readouts and Table~\ref{tab:extendedcontrast} the A11$-$A00 version
-contrast, transcribed from the archived per-pair scores. In seed~1 the A11 gap
-falls from $61.7$ points under first-token scoring to $40.0$ under
-full-sequence scoring, a $21.7$-point reduction matching the primary analysis;
-the length-normalized value is $45.0$. All version contrasts remain positive in
-every seed and readout. With eight families the intervals remain exploratory,
-and this sequence-scoring check was run on validation pairs only.
-Figure~\ref{fig:seq} shows both readouts and the resulting version contrast.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig4_scoring.pdf}
-\caption{Candidate-score sensitivity on the semantic subset. (a) $L$ under the
-three readouts for the two diagonal cells. (b) The version contrast
-$L_{\mathrm{A11}}-L_{\mathrm{A00}}$ with template-family intervals; shading
-marks positive contrasts. Only diagonal cells were scored with full sequences.}
-\label{fig:seq}
-\end{figure}
-
-\begin{table}[t]
-\centering
-\caption{Extended sequence scoring on all 60 validation pairs (8 template
-families): A11 $L$ in points with family bootstrap 95\% intervals, from the
-archived reanalysis.}
-\label{tab:extendedseq}
-\begin{tabular}{lccc}
-\toprule
-seed & first & full & length-normalized \\
-\midrule
-0 & $40.0\;[16.7,62.7]$ & $43.3\;[24.2,62.1]$ & $45.0\;[25.8,63.3]$ \\
-1 & $61.7\;[38.3,83.0]$ & $40.0\;[21.3,58.3]$ & $45.0\;[23.8,66.1]$ \\
-2 & $40.0\;[20.3,58.7]$ & $46.7\;[24.1,68.3]$ & $55.0\;[29.5,78.3]$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[t]
-\centering
-\caption{Extended sequence scoring: version contrast $L_{\mathrm{A11}}-
-L_{\mathrm{A00}}$ on all 60 pairs, in points (archived reanalysis).}
-\label{tab:extendedcontrast}
-\begin{tabular}{lccc}
-\toprule
-seed & first & full & length-normalized \\
-\midrule
-0 & $38.3$ & $43.3$ & $45.0$ \\
-1 & $66.7$ & $45.0$ & $50.0$ \\
-2 & $36.7$ & $43.3$ & $51.7$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Pre-declared branch classification.} Under conditions pre-declared
-in the internal protocol before the scoring rerun, the archived classification
-is \texttt{consistent\_across\_scoring}: A11 full $L$ is positive in all three
-seeds, the A11$-$A00 point estimates keep the same sign under \texttt{first},
-\texttt{full} and \texttt{length\_normalized}, and length normalization does not
-change the reading. The seed-1 full-minus-first difference is negative
-($-21.7$ points with an exploratory interval below zero) while $L_{\mathrm{full}}$
-remains positive; the supported statement is that point estimates share a
-direction under both candidate scorings. Six/eight families are $<24$, so all
-intervals are exploratory.
-
-\paragraph{Boundaries.} This analysis concerns only robustness to the scoring
-readout; it does not quantify individual defect contributions. The primary
-method endpoint remains unevaluated; the supplementary held-out split is a
-fixed-configuration external check, not that endpoint. $E_{\mathrm{CF}}$ values
-are not compared across scoring readings.
-
-% ===========================================================================
-\subsection{GPU supplementary experiments}
-\label{sec:v3gpu}
-
-We additionally evaluated the fixed configurations on a previously unevaluated
-held-out split and on one additional model pair. These experiments were
-registered under a separate protocol and are included here as supplementary
-evidence; they do not redefine the original endpoint or restore the withdrawn
-mechanism and method claims. All intervals remain exploratory because the
-held-out split has 16 template families and the validation-based runs have
-eight.
-
-\paragraph{Held-out split.}
-The held-out split contains 300 pairs and 16 template families. Native
-dual-correctness is $0.9467$ for all six mapper--seed cells. Affine Joint
-dual-correctness is $0.2800$, $0.3667$, and $0.3200$ for seeds 0--2, whereas
-the kd-only comparison is $0.7633$, $0.5933$, and $0.6667$. The affine-minus-kd
-dual difference, computed on the same pairs with sample-weighted
-\texttt{template\_family} resampling, is $-0.483\;[-0.632,-0.318]$,
-$-0.227\;[-0.337,-0.116]$, and $-0.347\;[-0.488,-0.199]$ across seeds; the
-family-equal sensitivity differs by less than $0.002$. Thus the correctness
-ordering observed on validation persists on this previously unevaluated split.
-The corresponding affine-minus-kd differences in $E_{\mathrm{CF}}$ are
-$+1.48\;[-0.98,3.94]$, $+0.76\;[-1.83,3.30]$, and $+1.01\;[-1.55,3.52]$; all
-three family intervals include zero. The held-out result therefore strengthens
-the correctness boundary, not an interpretation of $E_{\mathrm{CF}}$ as a
-utility measure. The three seeds are mapper/calibration seeds on one fixed
-split, not independent test replicates.
-
-\begin{table*}[t]
-\centering
-\caption{GPU supplementary fixed-configuration checks. $E_{\mathrm{CF}}$ is
-reported with its primary \texttt{template\_family} 95\% bootstrap interval
-(16 clusters for the held-out split, 8 for the validation-based cells; all
-\texttt{exploratory}). Seed-specific values are not pooled. Intervals are
-transcribed from the signed v3 statistical report; point means were
-independently reproduced from the saved scores.}
-\label{tab:gpu-supplement}
-\small
-\begin{tabular}{llrrrr}
-\toprule
-study & condition & seed & Self dual & Joint dual & Joint $E_{\mathrm{CF}}$ [95\% CI] \\
-\midrule
-held-out & affine & 0 & $0.947$ & $0.280$ & $8.501\;[6.469,10.315]$ \\
-held-out & affine & 1 & $0.947$ & $0.367$ & $8.045\;[6.014,9.843]$ \\
-held-out & affine & 2 & $0.947$ & $0.320$ & $8.394\;[6.372,10.174]$ \\
-held-out & kd-only & 0 & $0.947$ & $0.763$ & $7.017\;[5.337,8.514]$ \\
-held-out & kd-only & 1 & $0.947$ & $0.593$ & $7.283\;[5.515,8.808]$ \\
-held-out & kd-only & 2 & $0.947$ & $0.667$ & $7.381\;[5.623,8.922]$ \\
-extra pair & affine, 4B$\to$1.7B & 0 & $0.817$ & $0.150$ & $6.985\;[3.914,9.929]$ \\
-extra pair & affine, 4B$\to$1.7B & 1 & $0.867$ & $0.183$ & $7.632\;[4.512,10.579]$ \\
-extra pair & affine, 4B$\to$1.7B & 2 & $0.833$ & $0.167$ & $7.661\;[4.407,10.700]$ \\
-internal control & BM-MLP-KD & 0 & $0.817$ & $0.217$ & $8.217\;[4.403,11.563]$ \\
-internal control & BM-MLP-KD & 1 & $0.900$ & $0.367$ & $8.593\;[4.662,11.932]$ \\
-internal control & BM-MLP-KD & 2 & $0.800$ & $0.217$ & $9.499\;[5.345,13.167]$ \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\paragraph{Additional model pair.}
-On Qwen3-4B$\to$1.7B with proportional layer mapping, affine Joint
-dual-correctness is $0.1500$, $0.1833$, and $0.1667$ across three seeds,
-compared with Self values $0.8167$, $0.8667$, and $0.8333$. The corresponding
-$E_{\mathrm{CF}}$ means are $6.985$, $7.632$, and $7.662$, with exploratory
-family intervals. The direction of the correctness failure therefore appears
-on one additional model pair. Its Joint $E_{\mathrm{CF}}$ is not consistently
-below mismatch or zero-cache controls, so this is a limited failure-boundary
-replication, not evidence of correct information use or cross-model
-generalization.
-
-\paragraph{Budget-matched internal control.}
-We also trained a budget-matched internal linear KL mapper with
-$7{,}340{,}032$ parameters and the same training-pair count and nominal
-optimization schedule as the kd-only reference. It is not a faithful
-reproduction of a published method: the external-method reproduction gate was
-not passed. Its Joint dual-correctness is $0.2167$, $0.3667$, and $0.2167$,
-while its $E_{\mathrm{CF}}$ is $8.217$, $8.593$, and $9.499$. It therefore
-provides an additional example in which a larger counterfactual error
-co-occurs with worse answer correctness. This comparison is descriptive and
-does not establish a method ranking.
-
-\paragraph{Interpretation of the intervention screen.}
-The supplementary single-defect screen does not identify a defect-specific
-cause. In its calibration panel, the entity- and template-disjoint variants
-leave the legacy training files unchanged, and the deduplication variant
-removes only one training row in one seed; unchanged scores in these cells
-therefore cannot show that the corresponding defects are irrelevant to mapper
-fitting. The fully repaired condition changes several corpus properties at
-once. In the validation panel, the entity-disjoint reruns sharply reduce
-evaluable coverage to $0.2333$ because the task composition and/or label
-validity changes. We consequently interpret this screen as evidence about
-version and composition sensitivity, not as a causal decomposition of the
-reversal.
+\includegraphics[width=\textwidth]{figures/fig4_scoring.pdf}
+\caption{Candidate-score sensitivity on the primary analysis set (F1--F4, six
+template families). (a) $L$ under the three scoring readouts for the two diagonal
+cells. (b) The version contrast $L_{\mathrm{A11}}-L_{\mathrm{A00}}$ with
+template-family intervals; shading marks positive contrasts. Full-sequence scoring
+was run for the two diagonal cells only; the all-pair extension is reported in the
+text.}
+\label{fig:scoring}
+\end{figure*}
 
 % ===========================================================================
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{What the study establishes.} The audit shows what can change when a
-cache-transfer benchmark is rebuilt. Calibration affects the map itself;
-validation changes the tasks and the native reference against which it is
-judged. A positive $L$ change can result from a weaker transferred answer, a
-stronger native answer, or both. Across the 2$\times$2 design, replacing either
-corpus moves $L$ from near zero to $23.3$--$61.7$ points; point estimates keep
-their sign across seeds, while cross-version intervals cross zero in several
-seeds and all are exploratory (eight families). A second score definition
-distinguishes a pattern tied to a single-token approximation from one whose
-direction holds under two ways of ranking the same candidates: the
-rebuilt-corpus correctness loss retains its direction with an appreciable
-change in magnitude (seed~1: $61.7\to40.0$ points on all 60 pairs).
+\paragraph{What the audit shows.}
+A benchmark finding can be an artefact of corpus construction, and the way to find
+out is to rebuild the corpus and cross the two versions rather than to patch single
+defects. Here the reversal is large and its sign is stable across seeds, while the
+interval-level evidence remains exploratory. The decomposition sharpens the
+reading: the transferred-side change is the larger share of the gap, and the
+calibration contrast is negative in every cell--seed comparison (half of the
+intervals exclude zero), while the validation swap moves the native reference more
+than the transferred arm. This is consistent with a mapper
+that exploits entity- and template-level regularities shared between calibration
+and validation in the original corpus, and that loses that advantage when the
+rebuild makes entity pools disjoint---but the audit cannot establish that
+mechanism, because the decisive refit was not possible and the evaluation-side
+stratification is uninformative by construction.
 
-\paragraph{Controls and metric validity.} Joint's counterfactual error is no
-larger than the mismatched and zero-cache controls and close to the randomized
-control, yet its dual correctness collapses; the internally specified
-equivalence analysis succeeds in only one of three seeds. Counterfactual error
-therefore cannot stand in for transfer utility. Its scale is not explained by
-the Self denominator alone (ratio $\approx0.32\to0.80$--$0.90$), its
-descriptive rank association with correctness reverses sign between mappers
-($-0.436$ versus $+0.435$), and its intervals do not separate mappers whose
-correctness differs by tens of points. Reporting native and transferred
-correctness together, with explicit controls, is more informative than a
-single discrepancy statistic.
+\paragraph{Controls and metric validity.}
+A discrepancy metric can look reassuring while a control that preserves only
+per-document moments reproduces most of its apparent structure. Our permutation
+baseline shows that the affine map's pair-level alignment is not chance; our
+moment-matched control shows that it is not content transfer either. The trained
+distillation mapper is the only arm that separates from that control, which is why
+we report native and transferred correctness together, with explicit controls, as
+the interpretable endpoint. Counterfactual error is still useful as a coarse
+diagnostic: its mapper-level ordering is monotone across nine cells. It is not
+usable as a pair-level utility score, because once the native-reference scale is
+controlled its within-mapper association with correctness is weak.
 
-\paragraph{Unresolved evaluations.} The GPU supplement strengthens the
-held-out correctness boundary and supplies one additional model pair, but all
-such results remain exploratory. Its single-defect screen does not identify a
-specific cause: several nominal variants leave the calibration file unchanged,
-the fully repaired condition changes multiple properties, and one validation
-variant sharply changes task composition. The held-out split is not a sealed
-independent replicate, and the additional model pair does not establish
-cross-model generalization. The external-method reproduction gate was not
-passed, so the budget-matched mapper is an internal descriptive control. No
-clean-data mechanism inference is made.
+\paragraph{Implications for benchmark audits.}
+Three practices follow directly. Report the native and transferred sides
+separately, and decompose any version effect into its calibration and validation
+components. Report at least one control that preserves per-document statistics, so
+that ``above chance'' is not mistaken for ``transfers content''. Check that the
+resampling unit follows the template structure, and state the residual overlap that
+the repair does not remove.
 
 % ===========================================================================
 \section{Limitations}
 \label{sec:limitations}
 
 \begin{enumerate}
-\item \textbf{Synthetic domain and limited model coverage.} The main
-      rebuilt-corpus results use one equal-depth pair (1.7B$\to$0.6B) on
-      synthetic Chinese templates. The supplementary GPU study adds one
-      4B$\to$1.7B failure-boundary case, but does not establish broad
-      cross-model generalization.
-\item \textbf{Real documents unevaluated.} No real split, manifest entry or run
-      exists (\texttt{real=0}); real-document external validity is unverified.
-\item \textbf{Exploratory statistics.} Intervals use eight
-      \texttt{template\_family} clusters in the original validation analyses
-      (six in the semantic scoring subset) and 16 in the supplementary
-      held-out split; all are below 24. No confirmatory endpoint exists.
-      Failed equivalence tests are inconclusive, not evidence of a deficit.
-\item \textbf{Asymmetric training budget.} The affine map has zero
-      gradient-optimization epochs (closed-form ridge, roughly $7.4$M estimated
-      coefficients), whereas the \texttt{kd\_only} baseline has $7{,}340{,}032$
-      gradient-optimised parameters and $8$ training epochs. Calibration pairs,
-      dtype/kernel and forward budget are matched, but trainable parameter
-      count, training steps and tuning budget are not; the comparison cannot
-      isolate a method effect.
-\item \textbf{Single-signal failure label.} \texttt{transfer\_broken} is set by
-      the Joint-arm dual drop alone; the seed-0 control comparisons are mixed.
-      The label is a boundary observation.
-\item \textbf{$E_{\mathrm{CF}}$ is not quality.} A large $E_{\mathrm{CF}}$ can
-      coexist with collapsed answer correctness; it is always reported jointly
-      with dual success, direction consistency, coverage and control-group
-      gaps, and is never compared across scoring readings.
-\item \textbf{Limited anchor.} The SQuAD~v2.0 dev anchor is floor-limited for
-      the native reader, covers 240 questions from two articles with a single
-      reference and seed, and is not used as evidence here.
-\item \textbf{Causal and external boundaries.} The GPU supplement does not
-      identify a single-defect cause: some calibration variants leave the
-      training file unchanged, the fully repaired condition is a bundle change,
-      and one validation intervention changes task composition. The held-out
-      split is not a sealed independent replicate, the additional model pair
-      is only one extra case, and the external-method reproduction gate was not
-      passed. No causal attribution or broad cross-model generalization follows.
+\item \textbf{Synthetic domain, one model pair.} The results use one equal-depth
+      pair (1.7B$\to$0.6B) on synthetic Chinese templates with at most eight
+      families in the validation analysis. No cross-model or cross-pair
+      generalization is claimed.
+\item \textbf{Residual skeleton dependence.} Calibration and validation still
+      share all eight sentence skeletons after the rebuild; the 16 structurally
+      new templates are used only in probe and test. The held-out test split (300
+      pairs) is not evaluated here, and no result is a sealed independent
+      replicate.
+\item \textbf{No single-defect attribution.} The calibration-side refit was not
+      run; the query-overlap stratification shows no consistent association; the
+      entity overlap is universal in the original corpus. The decomposition
+      places the part of the effect that repeats across seeds in the calibration
+      contrast but does not identify which property of the calibration corpus
+      produces it.
+\item \textbf{Asymmetric optimisation.} The affine map is a closed-form ridge
+      solve with $7.40$M coefficients; the distillation baseline optimises $7.34$M
+      parameters for eight Adam epochs. Parameter counts are nearly equal, but the
+      optimisation method and budget are not, so the comparison cannot isolate a
+      method effect. The positive control that would test the affine family itself
+      (teacher = student with permuted heads) was not run.
+\item \textbf{Exploratory statistics.} Intervals use eight template-family
+      clusters (six in the semantic scoring subset); all are below 24. No
+      confirmatory endpoint exists, and the equivalence tests are not well powered.
+\item \textbf{External anchors.} A one-seed SQuAD~v2.0 evaluation disclosed in
+      earlier versions is floor-limited for the native reader (EM $0.0$) and is
+      therefore not used as evidence here. A preliminary GPU check on a held-out
+      split and one additional model pair is reported in Appendix~\ref{app:gpu} as
+      non-evidence.
 \end{enumerate}
 
 % ===========================================================================
-\section{Conclusion}
-\label{sec:conclusion}
-
-We set out to measure counterfactual functional fidelity in cross-model KV
-handoff. An earlier positive finding was reported on a corpus that an audit
-found to contain degenerate must-flip pairs, cross-split document overlap,
-overlapping template skeletons and a degenerate bootstrap. Rebuilding the
-corpus reverses the finding: the native-minus-transferred dual-correctness gap
-moves from $-5.0$--$3.3$ points in the original/original cell to
-$23.3$--$61.7$ points across the other nine cell--seed combinations, while the
-transferred model's dual correctness collapses to $28.3$--$41.7\%$.
-
-The control and diagnostic results qualify this reversal. Joint's
-counterfactual error is no larger than the mismatched and zero-cache controls,
-close to the randomized control, yet the internally specified equivalence analysis
-succeeds in only one of three seeds. Counterfactual error is not a useful proxy
-for transfer utility: its scale is not explained by the Self denominator, its
-descriptive rank association with correctness reverses sign between mappers,
-and its intervals do not separate mappers whose correctness differs by tens of
-points. Full-candidate scoring preserves the direction of the version contrast
-in every seed but lowers its magnitude by $21.7$ points in one seed.
-We therefore report native and transferred correctness together, with explicit
-no-information controls, as the interpretable endpoint.
-
-This is an audit of synthetic data with exploratory intervals (at most 16
-template families in the supplementary held-out split), and it does not
-identify a single-defect cause. The held-out split is not a sealed independent
-replicate; the additional model pair is one limited failure-boundary case; and
-the external-method reproduction gate was not passed. No clean-data mechanism,
-broad cross-model generalization, causal attribution or method improvement is
-claimed. We release the repaired benchmark, the numeric ledger, the CPU audit
-protocol, and the supplementary GPU provenance.
-
-% ===========================================================================
-% ===========================================================================
-\section*{Data Availability}
+\section*{Data availability}
 \label{sec:dataavail}
 
-The clean synthetic corpus \texttt{cf\_pairs\_v2.1} (SHA-256
-\texttt{f910f1f1$\ldots$a894a}; 520 pairs: probe 40 / train 120 / val 60 /
-test 300; \texttt{real=0}) and the superseded v2.0 corpus (SHA-256
-\texttt{6058fd6d$\ldots$d1887}) are project artifacts; the held-out test split
-was previously unevaluated in the original analysis and is evaluated only in the
-separate GPU supplement as a held-out split, not as a sealed independent
-replicate. The SQuAD v2.0 dev file \texttt{dev-v2.0.json} (SHA-256
-\texttt{80a5225e$\ldots$82d8}, CC BY-SA 4.0) is used for evaluation only and no
-derived corpus is released. Frozen numeric sources are
-\texttt{reports/bootstrap\_summary.json},
-\texttt{reports/audit\_2x2\_l\_ci.json},
-\texttt{reports/audit\_2x2\_formal\_summary.json},
-\texttt{reports/anchor\_eval\_summary.json}, the six authoritative
-\texttt{audit\_seq\_*\_b0} cells, \texttt{docs/audit\_seq\_statistical\_interpretation.md},
-and the per-run \texttt{config.json}/\texttt{metrics.json} under
-\texttt{reports/runs/}. No real corpus exists (\texttt{real=0}) and no AI-generated data were created.
-Values are transcribed from those frozen files; the control, metric-validity
-and extended-scoring analyses are CPU-only reanalyses of archived per-pair
-scores documented in \texttt{docs/audit/reanalysis\_results.md}. The GPU
-supplement is separately governed by \texttt{configs/prereg/gpu\_followup\_v3.0.yaml}
-and its run-level provenance; it does not change the original endpoint or
-withdrawn contribution status. The arXiv package includes the frozen protocol, an independently checked
-summary and the authoritative E2/E5/E6 run artifacts under
-\texttt{papers/readkv\_v2\_arxiv/supplement/v3\_gpu/}; the complete 39-cell
-study remains in the separately identified source branch.
+The repaired synthetic corpus \texttt{cf\_pairs\_v2.1} (520 pairs: probe 40 /
+train 120 / val 60 / test 300; no real documents) is available in the accompanying
+project repository with its generator, seeds and manifest, together with the audit
+scripts that recompute every table from the archived per-pair ledgers, the CPU
+replay, and the frozen run records. The original v2.0 calibration and validation
+files are included for audit. The SQuAD v2.0
+development file used in earlier versions is CC BY-SA 4.0 and is not redistributed.
+
+% ===========================================================================
+\appendix
+\section{Preliminary GPU checks (non-evidence)}
+\label{app:gpu}
+
+A separate, preliminary GPU study evaluated a previously unevaluated held-out split
+(300 pairs, 16 families) and one additional model pair (4B$\to$1.7B). We report it
+only as a descriptive check and use it for no claim in
+Sections~\ref{sec:discussion}--\ref{sec:limitations}. On the held-out split the
+correctness ordering persists (affine dual $0.280$/$0.367$/$0.320$, kd-only
+$0.763$/$0.593$/$0.667$), with affine-minus-kd dual differences of
+$-0.483\;[-0.632,-0.318]$, $-0.227\;[-0.337,-0.116]$ and
+$-0.347\;[-0.488,-0.199]$. The corresponding $E_{\mathrm{CF}}$ differences are
+$+1.48\;[-0.98,3.94]$, $+0.76\;[-1.83,3.30]$ and $+1.01\;[-1.55,3.52]$, all with
+family intervals covering zero. On the additional pair, affine dual correctness is
+$0.150$/$0.183$/$0.167$ against Self $0.817$/$0.867$/$0.833$. An internal
+budget-matched linear KL mapper has dual $0.217$/$0.367$/$0.217$ and
+$E_{\mathrm{CF}}$ $8.22$/$8.59$/$9.50$. These values are the source of the
+nine-cell ordering cited in Section~\ref{sec:metricvalid}; they are preliminary and
+not part of the main evidence.
 
 \bibliography{references}
 

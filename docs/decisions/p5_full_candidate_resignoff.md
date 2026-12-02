@@ -1,3 +1,5 @@
+> **STATUS: ACTIVE (latest sign-off)** as of 2026-11-24, supplemented by PI directive `2026-11-27` (`docs/decisions/pi_directive_2026-11-27.md`: v3.0 results marked preliminary, arXiv package made canonical, SQuAD anchor added). Compilation by the real PI remains the outstanding mechanical condition. See `docs/decisions/DECISION_LOG.md`.
+
 # P5 完整候选评分后重新签 off（V2.0 · TMLR · 终局条件性放行）
 
 > 裁决人：PI / 课题组长。日期：2026-11-24。

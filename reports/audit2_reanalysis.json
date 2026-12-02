@@ -1,0 +1,2035 @@
+{
+  "protocol": "docs/audit/audit2.md",
+  "source": "archived per-pair ledgers (reports/runs/audit_2x2_*, audit_seq_*_b0, p1_kd_clean_mvp_*, papers/readkv_v2_tmlr_anonymous/evaluation.json) and the released corpora (data/audit_2x2/**); no new model runs",
+  "seed": 20261127,
+  "self_threshold": 0.1,
+  "tau": 1.0,
+  "phase0": {
+    "0.1_zero_cache_identity": {
+      "claim": "zero-cache control feeds all-zero K/V for both documents; therefore D_trans==0 and E_CF==|D_self| exactly whenever the two documents tokenize to the same length",
+      "code": "experiments/audit_2x2_gpu.py arms: build_control(m_a,'zero'), build_control(m_b,'zero'); src/readkv/evaluate/controls.py zero branch zeros both K and V",
+      "why_not_bit_exact": "the injected zero cache keeps each document's own sequence length. Because attention normalises over cache+query positions, a one-token difference in document length rescales the attention output slightly, so D_trans is a small non-zero constant rather than exactly 0. All non-zero pairs are F3 negation/direction pairs whose edited fact tokenizes to a different length.",
+      "max_abs_diff_over_all_cells": {
+        "cell_seed": "A11_s2",
+        "max_abs_diff": 0.6562,
+        "n_pairs": 60
+      },
+      "per_cell_seed": {
+        "A00_s0": {
+          "n_pairs": 60,
+          "n_nonzero_D_trans": 0,
+          "nonzero_slices": [],
+          "max_abs(E_CF_zero - |D_self|)": 0.0,
+          "max_abs(D_trans_zero)": 0.0,
+          "mean_abs_deviation": 0.0
+        },
+        "A00_s1": {
+          "n_pairs": 60,
+          "n_nonzero_D_trans": 0,
+          "nonzero_slices": [],
+          "max_abs(E_CF_zero - |D_self|)": 0.0,
+          "max_abs(D_trans_zero)": 0.0,
+          "mean_abs_deviation": 0.0
+        },
+        "A00_s2": {
+          "n_pairs": 60,
+          "n_nonzero_D_trans": 0,
+          "nonzero_slices": [],
+          "max_abs(E_CF_zero - |D_self|)": 0.0,
+          "max_abs(D_trans_zero)": 0.0,
+          "mean_abs_deviation": 0.0
+        },
+        "A01_s0": {
+          "n_pairs": 60,
+          "n_nonzero_D_trans": 8,
+          "nonzero_slices": [
+            "F3"
+          ],
+          "max_abs(E_CF_zero - |D_self|)": 0.6562,
+          "max_abs(D_trans_zero)": 0.6563,
+          "mean_abs_deviation": 0.0509
+        },
+        "A01_s1": {
+          "n_pairs": 60,
+          "n_nonzero_D_trans": 11,
+          "nonzero_slices": [
+            "F3"
+          ],
+          "max_abs(E_CF_zero - |D_self|)": 0.5312,
+          "max_abs(D_trans_zero)": 0.5312,
+          "mean_abs_deviation": 0.0343
+        },
+        "A01_s2": {
+          "n_pairs": 60,
+          "n_nonzero_D_trans": 9,
+          "nonzero_slices": [
+            "F3"
+          ],
+          "max_abs(E_CF_zero - |D_self|)": 0.6562,
+          "max_abs(D_trans_zero)": 0.6563,
+          "mean_abs_deviation": 0.0569
+        },
+        "A10_s0": {
+          "n_pairs": 60,
+          "n_nonzero_D_trans": 0,
+          "nonzero_slices": [],
+          "max_abs(E_CF_zero - |D_self|)": 0.0,
+          "max_abs(D_trans_zero)": 0.0,
+          "mean_abs_deviation": 0.0
+        },
+        "A10_s1": {
+          "n_pairs": 60,
+          "n_nonzero_D_trans": 0,
+          "nonzero_slices": [],
+          "max_abs(E_CF_zero - |D_self|)": 0.0,
+          "max_abs(D_trans_zero)": 0.0,
+          "mean_abs_deviation": 0.0
+        },
+        "A10_s2": {
+          "n_pairs": 60,
+          "n_nonzero_D_trans": 0,
+          "nonzero_slices": [],
+          "max_abs(E_CF_zero - |D_self|)": 0.0,
+          "max_abs(D_trans_zero)": 0.0,
+          "mean_abs_deviation": 0.0
+        },
+        "A11_s0": {
+          "n_pairs": 60,
+          "n_nonzero_D_trans": 8,
+          "nonzero_slices": [
+            "F3"
+          ],
+          "max_abs(E_CF_zero - |D_self|)": 0.6562,
+          "max_abs(D_trans_zero)": 0.6563,
+          "mean_abs_deviation": 0.0509
+        },
+        "A11_s1": {
+          "n_pairs": 60,
+          "n_nonzero_D_trans": 11,
+          "nonzero_slices": [
+            "F3"
+          ],
+          "max_abs(E_CF_zero - |D_self|)": 0.5312,
+          "max_abs(D_trans_zero)": 0.5312,
+          "mean_abs_deviation": 0.0343
+        },
+        "A11_s2": {
+          "n_pairs": 60,
+          "n_nonzero_D_trans": 9,
+          "nonzero_slices": [
+            "F3"
+          ],
+          "max_abs(E_CF_zero - |D_self|)": 0.6562,
+          "max_abs(D_trans_zero)": 0.6563,
+          "mean_abs_deviation": 0.0569
+        }
+      },
+      "verdict": "confirmed up to the token-length offset; exact on length-matched pairs, |offset| <= 0.66 log-prob units otherwise"
+    },
+    "0.2_random_control": {
+      "code": "src/readkv/evaluate/controls.py: moment_matched_random(mean/std per (layer,head) of the mapped cache, axis=1) + rng.standard_normal",
+      "seeding": "A-side cache seeded 0, B-side cache seeded 1; a fresh Generator per arm call, so the random draw is identical across pairs (same layer/head shapes)",
+      "not_a_permutation": "keys/values are replaced by moment-matched Gaussian noise; no index shuffle",
+      "verdict": "fully specified in code; not an anomaly in kind"
+    },
+    "0.3_log_field_inventory": {
+      "per_run_family_fields": {
+        "audit_2x2_* (all 12 cells)": [
+          "D_self",
+          "D_trans",
+          "E_CF",
+          "arm",
+          "cluster",
+          "dual_correct",
+          "evaluable",
+          "flip_consistency",
+          "pair_id",
+          "sample_hash",
+          "sample_id",
+          "slice_id",
+          "split",
+          "version_tag"
+        ],
+        "audit_seq_*_b0 (sequence scoring)": [
+          "D",
+          "E_CF",
+          "arm",
+          "calibration_version",
+          "candidate_len_A",
+          "candidate_len_B",
+          "candidate_token_ids_sha256",
+          "cell",
+          "cluster",
+          "dual_correct",
+          "evaluable",
+          "failure",
+          "flip_consistency",
+          "g",
+          "gold",
+          "pair_id",
+          "prediction",
+          "sample_hash",
+          "sample_id",
+          "scores",
+          "seed",
+          "slice_id",
+          "split",
+          "template_family",
+          "token_boundary",
+          "validation_version",
+          "version_tag"
+        ],
+        "p1_kd_clean_mvp_seed0": [
+          "D_self",
+          "D_trans",
+          "E_CF",
+          "arm",
+          "cache_hash",
+          "candidate_A",
+          "candidate_B",
+          "cluster",
+          "correct_A",
+          "correct_B",
+          "dual_correct",
+          "evaluable",
+          "flip_consistency",
+          "g_self_A",
+          "g_self_B",
+          "g_trans_A",
+          "g_trans_B",
+          "length_matched",
+          "must_flip",
+          "normalized_E_CF",
+          "pair_id",
+          "self_dual_correct",
+          "sign_self",
+          "sign_trans",
+          "slice_id",
+          "split",
+          "template_family"
+        ]
+      },
+      "has_D_self": true,
+      "has_D_trans": false,
+      "has_template_family": false,
+      "has_per_candidate_correctness": true,
+      "has_per_document_scores": true,
+      "per_doc_gap": "the compact audit_2x2_* logs store D_self/D_trans and dual_correct only; per-document g and candidate correctness exist only in the full (audit_seq_*_b0, p1_*) logs, i.e. not for the three control arms"
+    }
+  },
+  "s11_controls_behaviour": {
+    "0": {
+      "joint": {
+        "dual": 0.4167,
+        "sign_agreement": 0.75,
+        "n_sign_evaluable": 52,
+        "pearson_Dself_Dtrans": {
+          "point": 0.5635,
+          "ci95_family": [
+            0.4196,
+            0.7182
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "spearman_Dself_Dtrans": {
+          "point": 0.5348,
+          "ci95_family": [
+            0.3295,
+            0.7422
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "permutation": {
+          "observed_sign_agreement": 0.75,
+          "observed_sign_n": 52,
+          "sign_null_mean": 0.5181,
+          "sign_null_q95": 0.6346,
+          "sign_perm_p": 0.001,
+          "observed_pearson": 0.5635,
+          "corr_null_mean": 0.0555,
+          "corr_null_q95": 0.2972,
+          "corr_perm_p": 0.001,
+          "n_perm": 1000
+        }
+      },
+      "mismatch": {
+        "dual": 0.2667,
+        "sign_agreement": 0.5769,
+        "n_sign_evaluable": 52,
+        "pearson_Dself_Dtrans": {
+          "point": 0.0792,
+          "ci95_family": [
+            -0.1344,
+            0.2748
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "spearman_Dself_Dtrans": {
+          "point": 0.1147,
+          "ci95_family": [
+            -0.0434,
+            0.3401
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "permutation": {
+          "observed_sign_agreement": 0.5769,
+          "observed_sign_n": 52,
+          "sign_null_mean": 0.495,
+          "sign_null_q95": 0.6154,
+          "sign_perm_p": 0.1489,
+          "observed_pearson": 0.0792,
+          "corr_null_mean": 0.0244,
+          "corr_null_q95": 0.2204,
+          "corr_perm_p": 0.3107,
+          "n_perm": 1000
+        }
+      },
+      "zero": {
+        "dual": 0.1167,
+        "sign_agreement": 0.0962,
+        "n_sign_evaluable": 52,
+        "pearson_Dself_Dtrans": {
+          "point": 0.1173,
+          "ci95_family": [
+            0.0108,
+            0.2613
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "spearman_Dself_Dtrans": {
+          "point": 0.1148,
+          "ci95_family": [
+            0.0179,
+            0.2765
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "permutation": {
+          "observed_sign_agreement": 0.0962,
+          "observed_sign_n": 52,
+          "sign_null_mean": 0.0726,
+          "sign_null_q95": 0.1154,
+          "sign_perm_p": 0.2897,
+          "observed_pearson": 0.1173,
+          "corr_null_mean": 0.0122,
+          "corr_null_q95": 0.0987,
+          "corr_perm_p": 0.027,
+          "n_perm": 1000
+        }
+      },
+      "random": {
+        "dual": 0.4333,
+        "sign_agreement": 0.6538,
+        "n_sign_evaluable": 52,
+        "pearson_Dself_Dtrans": {
+          "point": 0.5501,
+          "ci95_family": [
+            0.1575,
+            0.7819
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "spearman_Dself_Dtrans": {
+          "point": 0.5351,
+          "ci95_family": [
+            0.1553,
+            0.7874
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "permutation": {
+          "observed_sign_agreement": 0.6538,
+          "observed_sign_n": 52,
+          "sign_null_mean": 0.5006,
+          "sign_null_q95": 0.6154,
+          "sign_perm_p": 0.031,
+          "observed_pearson": 0.5501,
+          "corr_null_mean": 0.0091,
+          "corr_null_q95": 0.268,
+          "corr_perm_p": 0.001,
+          "n_perm": 1000
+        }
+      },
+      "joint_minus_control_dual": {
+        "mismatch": [
+          0.15,
+          0.0317,
+          0.2857
+        ],
+        "zero": [
+          0.3,
+          0.1833,
+          0.4138
+        ],
+        "random": [
+          -0.0167,
+          -0.25,
+          0.2105
+        ]
+      },
+      "self": {
+        "dual": 0.8167,
+        "sign_agreement": 1.0,
+        "pearson_Dself_Dtrans": {
+          "point": 1.0,
+          "ci95_family": [
+            1.0,
+            1.0
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "permutation": {
+          "sign_perm_p": null,
+          "corr_perm_p": null
+        }
+      },
+      "self_per_doc": {
+        "d_A": 0.9333,
+        "d_B": 0.8667,
+        "n_pairs": 60
+      },
+      "joint_per_doc": {
+        "d_A": 0.7,
+        "d_B": 0.6833,
+        "n_pairs": 60
+      },
+      "kd_per_doc": {
+        "d_A": 0.7167,
+        "d_B": 0.7167,
+        "n_pairs": 60
+      },
+      "kd": {
+        "dual": 0.7,
+        "sign_agreement": 0.9423,
+        "n_sign_evaluable": 52,
+        "pearson_Dself_Dtrans": {
+          "point": 0.9372,
+          "ci95_family": [
+            0.8969,
+            0.9579
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "permutation": {
+          "observed_sign_agreement": 0.9423,
+          "observed_sign_n": 52,
+          "sign_null_mean": 0.5209,
+          "sign_null_q95": 0.6538,
+          "sign_perm_p": 0.001,
+          "observed_pearson": 0.9372,
+          "corr_null_mean": 0.0701,
+          "corr_null_q95": 0.3381,
+          "corr_perm_p": 0.001,
+          "n_perm": 1000
+        }
+      }
+    },
+    "1": {
+      "joint": {
+        "dual": 0.2833,
+        "sign_agreement": 0.7358,
+        "n_sign_evaluable": 53,
+        "pearson_Dself_Dtrans": {
+          "point": 0.3829,
+          "ci95_family": [
+            0.027,
+            0.6218
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "spearman_Dself_Dtrans": {
+          "point": 0.4069,
+          "ci95_family": [
+            0.0857,
+            0.6345
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "permutation": {
+          "observed_sign_agreement": 0.7358,
+          "observed_sign_n": 53,
+          "sign_null_mean": 0.5252,
+          "sign_null_q95": 0.6604,
+          "sign_perm_p": 0.004,
+          "observed_pearson": 0.3829,
+          "corr_null_mean": 0.0773,
+          "corr_null_q95": 0.3246,
+          "corr_perm_p": 0.014,
+          "n_perm": 1000
+        }
+      },
+      "mismatch": {
+        "dual": 0.25,
+        "sign_agreement": 0.5283,
+        "n_sign_evaluable": 53,
+        "pearson_Dself_Dtrans": {
+          "point": -0.024,
+          "ci95_family": [
+            -0.2671,
+            0.2104
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "spearman_Dself_Dtrans": {
+          "point": 0.0013,
+          "ci95_family": [
+            -0.251,
+            0.2163
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "permutation": {
+          "observed_sign_agreement": 0.5283,
+          "observed_sign_n": 53,
+          "sign_null_mean": 0.527,
+          "sign_null_q95": 0.6038,
+          "sign_perm_p": 0.6244,
+          "observed_pearson": -0.024,
+          "corr_null_mean": 0.0404,
+          "corr_null_q95": 0.2367,
+          "corr_perm_p": 0.7053,
+          "n_perm": 1000
+        }
+      },
+      "zero": {
+        "dual": 0.1333,
+        "sign_agreement": 0.1132,
+        "n_sign_evaluable": 53,
+        "pearson_Dself_Dtrans": {
+          "point": 0.0837,
+          "ci95_family": [
+            0.0005,
+            0.1686
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "spearman_Dself_Dtrans": {
+          "point": 0.052,
+          "ci95_family": [
+            -0.0803,
+            0.1418
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "permutation": {
+          "observed_sign_agreement": 0.1132,
+          "observed_sign_n": 53,
+          "sign_null_mean": 0.1376,
+          "sign_null_q95": 0.1698,
+          "sign_perm_p": 0.9191,
+          "observed_pearson": 0.0837,
+          "corr_null_mean": 0.0873,
+          "corr_null_q95": 0.1335,
+          "corr_perm_p": 0.5694,
+          "n_perm": 1000
+        }
+      },
+      "random": {
+        "dual": 0.4333,
+        "sign_agreement": 0.6415,
+        "n_sign_evaluable": 53,
+        "pearson_Dself_Dtrans": {
+          "point": 0.4925,
+          "ci95_family": [
+            0.1919,
+            0.6761
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "spearman_Dself_Dtrans": {
+          "point": 0.4411,
+          "ci95_family": [
+            0.1596,
+            0.6372
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "permutation": {
+          "observed_sign_agreement": 0.6415,
+          "observed_sign_n": 53,
+          "sign_null_mean": 0.5063,
+          "sign_null_q95": 0.6038,
+          "sign_perm_p": 0.036,
+          "observed_pearson": 0.4925,
+          "corr_null_mean": 0.0715,
+          "corr_null_q95": 0.3003,
+          "corr_perm_p": 0.001,
+          "n_perm": 1000
+        }
+      },
+      "joint_minus_control_dual": {
+        "mismatch": [
+          0.0333,
+          -0.0345,
+          0.1167
+        ],
+        "zero": [
+          0.15,
+          0.0678,
+          0.2623
+        ],
+        "random": [
+          -0.15,
+          -0.2813,
+          -0.0339
+        ]
+      },
+      "self": {
+        "dual": 0.9,
+        "sign_agreement": 1.0,
+        "pearson_Dself_Dtrans": {
+          "point": 1.0,
+          "ci95_family": [
+            1.0,
+            1.0
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "permutation": {
+          "sign_perm_p": null,
+          "corr_perm_p": null
+        }
+      },
+      "self_per_doc": {
+        "d_A": 1.0,
+        "d_B": 0.9,
+        "n_pairs": 60
+      },
+      "joint_per_doc": {
+        "d_A": 0.5833,
+        "d_B": 0.6167,
+        "n_pairs": 60
+      },
+      "kd_per_doc": {
+        "d_A": 0.7167,
+        "d_B": 0.75,
+        "n_pairs": 60
+      },
+      "kd": {
+        "dual": 0.7333,
+        "sign_agreement": 0.9057,
+        "n_sign_evaluable": 53,
+        "pearson_Dself_Dtrans": {
+          "point": 0.9438,
+          "ci95_family": [
+            0.9017,
+            0.9665
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "permutation": {
+          "observed_sign_agreement": 0.9057,
+          "observed_sign_n": 53,
+          "sign_null_mean": 0.5541,
+          "sign_null_q95": 0.6604,
+          "sign_perm_p": 0.001,
+          "observed_pearson": 0.9438,
+          "corr_null_mean": 0.0519,
+          "corr_null_q95": 0.3193,
+          "corr_perm_p": 0.001,
+          "n_perm": 1000
+        }
+      }
+    },
+    "2": {
+      "joint": {
+        "dual": 0.3833,
+        "sign_agreement": 0.7547,
+        "n_sign_evaluable": 53,
+        "pearson_Dself_Dtrans": {
+          "point": 0.4489,
+          "ci95_family": [
+            0.135,
+            0.6397
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "spearman_Dself_Dtrans": {
+          "point": 0.4825,
+          "ci95_family": [
+            0.1905,
+            0.6206
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "permutation": {
+          "observed_sign_agreement": 0.7547,
+          "observed_sign_n": 53,
+          "sign_null_mean": 0.59,
+          "sign_null_q95": 0.6792,
+          "sign_perm_p": 0.006,
+          "observed_pearson": 0.4489,
+          "corr_null_mean": 0.2345,
+          "corr_null_q95": 0.4349,
+          "corr_perm_p": 0.036,
+          "n_perm": 1000
+        }
+      },
+      "mismatch": {
+        "dual": 0.2333,
+        "sign_agreement": 0.4528,
+        "n_sign_evaluable": 53,
+        "pearson_Dself_Dtrans": {
+          "point": -0.0572,
+          "ci95_family": [
+            -0.225,
+            0.1003
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "spearman_Dself_Dtrans": {
+          "point": -0.1338,
+          "ci95_family": [
+            -0.2595,
+            0.0375
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "permutation": {
+          "observed_sign_agreement": 0.4528,
+          "observed_sign_n": 53,
+          "sign_null_mean": 0.4554,
+          "sign_null_q95": 0.566,
+          "sign_perm_p": 0.6444,
+          "observed_pearson": -0.0572,
+          "corr_null_mean": -0.1206,
+          "corr_null_q95": 0.0327,
+          "corr_perm_p": 0.2697,
+          "n_perm": 1000
+        }
+      },
+      "zero": {
+        "dual": 0.1167,
+        "sign_agreement": 0.1132,
+        "n_sign_evaluable": 53,
+        "pearson_Dself_Dtrans": {
+          "point": 0.0397,
+          "ci95_family": [
+            -0.1114,
+            0.2134
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "spearman_Dself_Dtrans": {
+          "point": 0.0225,
+          "ci95_family": [
+            -0.1894,
+            0.269
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "permutation": {
+          "observed_sign_agreement": 0.1132,
+          "observed_sign_n": 53,
+          "sign_null_mean": 0.1047,
+          "sign_null_q95": 0.1509,
+          "sign_perm_p": 0.5045,
+          "observed_pearson": 0.0397,
+          "corr_null_mean": 0.0101,
+          "corr_null_q95": 0.0757,
+          "corr_perm_p": 0.2527,
+          "n_perm": 1000
+        }
+      },
+      "random": {
+        "dual": 0.3833,
+        "sign_agreement": 0.8113,
+        "n_sign_evaluable": 53,
+        "pearson_Dself_Dtrans": {
+          "point": 0.5318,
+          "ci95_family": [
+            0.3257,
+            0.7036
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "spearman_Dself_Dtrans": {
+          "point": 0.6259,
+          "ci95_family": [
+            0.4062,
+            0.7972
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "permutation": {
+          "observed_sign_agreement": 0.8113,
+          "observed_sign_n": 53,
+          "sign_null_mean": 0.5495,
+          "sign_null_q95": 0.6604,
+          "sign_perm_p": 0.001,
+          "observed_pearson": 0.5318,
+          "corr_null_mean": 0.1574,
+          "corr_null_q95": 0.3599,
+          "corr_perm_p": 0.003,
+          "n_perm": 1000
+        }
+      },
+      "joint_minus_control_dual": {
+        "mismatch": [
+          0.15,
+          -0.0333,
+          0.35
+        ],
+        "zero": [
+          0.2667,
+          0.1148,
+          0.4407
+        ],
+        "random": [
+          0.0,
+          -0.1579,
+          0.1639
+        ]
+      },
+      "self": {
+        "dual": 0.7833,
+        "sign_agreement": 1.0,
+        "pearson_Dself_Dtrans": {
+          "point": 1.0,
+          "ci95_family": [
+            1.0,
+            1.0
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "permutation": {
+          "sign_perm_p": null,
+          "corr_perm_p": null
+        }
+      },
+      "self_per_doc": {
+        "d_A": 0.95,
+        "d_B": 0.8167,
+        "n_pairs": 60
+      },
+      "joint_per_doc": {
+        "d_A": 0.7,
+        "d_B": 0.6333,
+        "n_pairs": 60
+      },
+      "kd_per_doc": {
+        "d_A": 0.7833,
+        "d_B": 0.7333,
+        "n_pairs": 60
+      },
+      "kd": {
+        "dual": 0.7667,
+        "sign_agreement": 0.9245,
+        "n_sign_evaluable": 53,
+        "pearson_Dself_Dtrans": {
+          "point": 0.9435,
+          "ci95_family": [
+            0.9014,
+            0.9651
+          ],
+          "n_families": 8,
+          "n_pairs": 60
+        },
+        "permutation": {
+          "observed_sign_agreement": 0.9245,
+          "observed_sign_n": 53,
+          "sign_null_mean": 0.6298,
+          "sign_null_q95": 0.7358,
+          "sign_perm_p": 0.001,
+          "observed_pearson": 0.9435,
+          "corr_null_mean": 0.2982,
+          "corr_null_q95": 0.5071,
+          "corr_perm_p": 0.001,
+          "n_perm": 1000
+        }
+      }
+    }
+  },
+  "s12_main_effects": {
+    "cells": {
+      "A00": {
+        "0": {
+          "self_dual": 0.6833,
+          "joint_dual": 0.6667,
+          "L_pp": 1.6667,
+          "n_pairs": 60,
+          "n_families": 8
+        },
+        "1": {
+          "self_dual": 0.6,
+          "joint_dual": 0.65,
+          "L_pp": -5.0,
+          "n_pairs": 60,
+          "n_families": 8
+        },
+        "2": {
+          "self_dual": 0.65,
+          "joint_dual": 0.6167,
+          "L_pp": 3.3333,
+          "n_pairs": 60,
+          "n_families": 8
+        }
+      },
+      "A01": {
+        "0": {
+          "self_dual": 0.8167,
+          "joint_dual": 0.55,
+          "L_pp": 26.6667,
+          "n_pairs": 60,
+          "n_families": 8
+        },
+        "1": {
+          "self_dual": 0.9,
+          "joint_dual": 0.6167,
+          "L_pp": 28.3333,
+          "n_pairs": 60,
+          "n_families": 8
+        },
+        "2": {
+          "self_dual": 0.7833,
+          "joint_dual": 0.45,
+          "L_pp": 33.3333,
+          "n_pairs": 60,
+          "n_families": 8
+        }
+      },
+      "A10": {
+        "0": {
+          "self_dual": 0.6833,
+          "joint_dual": 0.3,
+          "L_pp": 38.3333,
+          "n_pairs": 60,
+          "n_families": 8
+        },
+        "1": {
+          "self_dual": 0.6,
+          "joint_dual": 0.3667,
+          "L_pp": 23.3333,
+          "n_pairs": 60,
+          "n_families": 8
+        },
+        "2": {
+          "self_dual": 0.65,
+          "joint_dual": 0.4,
+          "L_pp": 25.0,
+          "n_pairs": 60,
+          "n_families": 8
+        }
+      },
+      "A11": {
+        "0": {
+          "self_dual": 0.8167,
+          "joint_dual": 0.4167,
+          "L_pp": 40.0,
+          "n_pairs": 60,
+          "n_families": 8
+        },
+        "1": {
+          "self_dual": 0.9,
+          "joint_dual": 0.2833,
+          "L_pp": 61.6667,
+          "n_pairs": 60,
+          "n_families": 8
+        },
+        "2": {
+          "self_dual": 0.7833,
+          "joint_dual": 0.3833,
+          "L_pp": 40.0,
+          "n_pairs": 60,
+          "n_families": 8
+        }
+      }
+    },
+    "effects": {
+      "self_identity_across_calibration": {
+        "0": {
+          "A00_vs_A10": true,
+          "A01_vs_A11": true
+        },
+        "1": {
+          "A00_vs_A10": true,
+          "A01_vs_A11": true
+        },
+        "2": {
+          "A00_vs_A10": true,
+          "A01_vs_A11": true
+        }
+      },
+      "0": {
+        "self_val_effect_legacy_cal": [
+          0.1333,
+          -0.2055,
+          0.4833
+        ],
+        "self_val_effect_fixed_cal": [
+          0.1333,
+          -0.2055,
+          0.4833
+        ],
+        "joint_val_effect_legacy_cal": [
+          -0.1167,
+          -0.4471,
+          0.2493
+        ],
+        "joint_val_effect_fixed_cal": [
+          0.1167,
+          -0.154,
+          0.379
+        ],
+        "joint_cal_effect_legacy_val": [
+          -0.3667,
+          -0.5484,
+          -0.1552
+        ],
+        "joint_cal_effect_fixed_val": [
+          -0.1333,
+          -0.3,
+          0.0164
+        ],
+        "total_dL_pp": 38.3333,
+        "self_side_delta_pp": 13.3333,
+        "joint_side_delta_pp": 25.0,
+        "self_rise_share": 0.3478,
+        "joint_fall_share": 0.6522,
+        "self_side_delta_ci": [
+          0.1333,
+          -0.2055,
+          0.4833
+        ],
+        "joint_side_delta_ci": [
+          0.25,
+          -0.0951,
+          0.5446
+        ],
+        "dL_ci": [
+          0.3833,
+          0.1388,
+          0.6122
+        ]
+      },
+      "1": {
+        "self_val_effect_legacy_cal": [
+          0.3,
+          -0.0222,
+          0.6213
+        ],
+        "self_val_effect_fixed_cal": [
+          0.3,
+          -0.0222,
+          0.6213
+        ],
+        "joint_val_effect_legacy_cal": [
+          -0.0333,
+          -0.3387,
+          0.2811
+        ],
+        "joint_val_effect_fixed_cal": [
+          -0.0833,
+          -0.3749,
+          0.2203
+        ],
+        "joint_cal_effect_legacy_val": [
+          -0.2833,
+          -0.4237,
+          -0.1379
+        ],
+        "joint_cal_effect_fixed_val": [
+          -0.3333,
+          -0.5517,
+          -0.1
+        ],
+        "total_dL_pp": 66.6667,
+        "self_side_delta_pp": 30.0,
+        "joint_side_delta_pp": 36.6667,
+        "self_rise_share": 0.45,
+        "joint_fall_share": 0.55,
+        "self_side_delta_ci": [
+          0.3,
+          -0.0222,
+          0.6213
+        ],
+        "joint_side_delta_ci": [
+          0.3667,
+          0.0278,
+          0.6538
+        ],
+        "dL_ci": [
+          0.6667,
+          0.4076,
+          0.9016
+        ]
+      },
+      "2": {
+        "self_val_effect_legacy_cal": [
+          0.1333,
+          -0.25,
+          0.5096
+        ],
+        "self_val_effect_fixed_cal": [
+          0.1333,
+          -0.25,
+          0.5096
+        ],
+        "joint_val_effect_legacy_cal": [
+          -0.1667,
+          -0.5118,
+          0.1927
+        ],
+        "joint_val_effect_fixed_cal": [
+          -0.0167,
+          -0.303,
+          0.2614
+        ],
+        "joint_cal_effect_legacy_val": [
+          -0.2167,
+          -0.4127,
+          0.0
+        ],
+        "joint_cal_effect_fixed_val": [
+          -0.0667,
+          -0.2881,
+          0.1452
+        ],
+        "total_dL_pp": 36.6667,
+        "self_side_delta_pp": 13.3333,
+        "joint_side_delta_pp": 23.3333,
+        "self_rise_share": 0.3636,
+        "joint_fall_share": 0.6364,
+        "self_side_delta_ci": [
+          0.1333,
+          -0.25,
+          0.5096
+        ],
+        "joint_side_delta_ci": [
+          0.2333,
+          -0.1446,
+          0.5903
+        ],
+        "dL_ci": [
+          0.3667,
+          0.1607,
+          0.5645
+        ]
+      }
+    }
+  },
+  "s13_evaluation_side": {
+    "leakage_strata": {
+      "0": {
+        "A00": {
+          "query_only": {
+            "n": 49,
+            "families": 7,
+            "joint_dual": 0.5918,
+            "self_dual": 0.6327,
+            "joint_ecf": 1.9184,
+            "L_pp": 4.0816
+          },
+          "doc_only": {
+            "n": 0,
+            "families": 0,
+            "joint_dual": null,
+            "self_dual": null,
+            "joint_ecf": null,
+            "L_pp": null
+          },
+          "both": {
+            "n": 2,
+            "families": 2,
+            "joint_dual": 1.0,
+            "self_dual": 1.0,
+            "joint_ecf": 1.0781,
+            "L_pp": 0.0
+          },
+          "neither": {
+            "n": 9,
+            "families": 2,
+            "joint_dual": 1.0,
+            "self_dual": 0.8889,
+            "joint_ecf": 2.4375,
+            "L_pp": -11.1111
+          }
+        },
+        "A00_entity_seen_strata": {
+          "both_seen": {
+            "n": 60,
+            "joint_dual": 0.6667,
+            "self_dual": 0.6833
+          },
+          "one_seen": {
+            "n": 0,
+            "joint_dual": null,
+            "self_dual": null
+          },
+          "none_seen": {
+            "n": 0,
+            "joint_dual": null,
+            "self_dual": null
+          }
+        },
+        "A00_within_family_query_overlap": [
+          {
+            "family": "T-F2-alias-C",
+            "n_overlap": 6,
+            "n_clean": 2,
+            "joint_dual_overlap": 0.6667,
+            "joint_dual_clean": 1.0,
+            "diff": -0.3333
+          },
+          {
+            "family": "T-F4-distractor-C",
+            "n_overlap": 1,
+            "n_clean": 7,
+            "joint_dual_overlap": 1.0,
+            "joint_dual_clean": 1.0,
+            "diff": 0.0
+          }
+        ],
+        "A00_within_family_mean_diff": -0.1666,
+        "entity_overlap_cal_val": [
+          "上海",
+          "允许",
+          "北京",
+          "南京",
+          "吴九",
+          "周八",
+          "孙七",
+          "广州",
+          "张三",
+          "成都",
+          "李四",
+          "杭州",
+          "武汉",
+          "王五",
+          "禁止",
+          "赵六",
+          "郑十"
+        ],
+        "doc_exact_overlap": 2,
+        "query_exact_overlap": 23,
+        "A11_counts": {
+          "query_only": 0,
+          "doc_only": 0,
+          "both": 0,
+          "neither": 60
+        },
+        "A11_joint_dual": 0.4167
+      },
+      "1": {
+        "A00": {
+          "query_only": {
+            "n": 44,
+            "families": 8,
+            "joint_dual": 0.7045,
+            "self_dual": 0.6591,
+            "joint_ecf": 2.0103,
+            "L_pp": -4.5455
+          },
+          "doc_only": {
+            "n": 0,
+            "families": 0,
+            "joint_dual": null,
+            "self_dual": null,
+            "joint_ecf": null,
+            "L_pp": null
+          },
+          "both": {
+            "n": 3,
+            "families": 3,
+            "joint_dual": 0.3333,
+            "self_dual": 0.3333,
+            "joint_ecf": 3.2708,
+            "L_pp": 0.0
+          },
+          "neither": {
+            "n": 13,
+            "families": 4,
+            "joint_dual": 0.5385,
+            "self_dual": 0.4615,
+            "joint_ecf": 1.3678,
+            "L_pp": -7.6923
+          }
+        },
+        "A00_entity_seen_strata": {
+          "both_seen": {
+            "n": 60,
+            "joint_dual": 0.65,
+            "self_dual": 0.6
+          },
+          "one_seen": {
+            "n": 0,
+            "joint_dual": null,
+            "self_dual": null
+          },
+          "none_seen": {
+            "n": 0,
+            "joint_dual": null,
+            "self_dual": null
+          }
+        },
+        "A00_within_family_query_overlap": [
+          {
+            "family": "T-F1-city-C",
+            "n_overlap": 5,
+            "n_clean": 2,
+            "joint_dual_overlap": 0.6,
+            "joint_dual_clean": 1.0,
+            "diff": -0.4
+          },
+          {
+            "family": "T-F2-alias-C",
+            "n_overlap": 4,
+            "n_clean": 4,
+            "joint_dual_overlap": 0.75,
+            "joint_dual_clean": 0.5,
+            "diff": 0.25
+          },
+          {
+            "family": "T-F3-negation-C",
+            "n_overlap": 5,
+            "n_clean": 2,
+            "joint_dual_overlap": 0.0,
+            "joint_dual_clean": 0.0,
+            "diff": 0.0
+          },
+          {
+            "family": "T-F4-distractor-C",
+            "n_overlap": 3,
+            "n_clean": 5,
+            "joint_dual_overlap": 0.6667,
+            "joint_dual_clean": 0.6,
+            "diff": 0.0667
+          }
+        ],
+        "A00_within_family_mean_diff": -0.0208,
+        "entity_overlap_cal_val": [
+          "上海",
+          "允许",
+          "北京",
+          "南京",
+          "吴九",
+          "周八",
+          "孙七",
+          "张三",
+          "成都",
+          "李四",
+          "杭州",
+          "武汉",
+          "深圳",
+          "王五",
+          "禁止",
+          "赵六",
+          "郑十"
+        ],
+        "doc_exact_overlap": 5,
+        "query_exact_overlap": 20,
+        "A11_counts": {
+          "query_only": 0,
+          "doc_only": 0,
+          "both": 0,
+          "neither": 60
+        },
+        "A11_joint_dual": 0.2833
+      },
+      "2": {
+        "A00": {
+          "query_only": {
+            "n": 53,
+            "families": 8,
+            "joint_dual": 0.5849,
+            "self_dual": 0.6226,
+            "joint_ecf": 2.0619,
+            "L_pp": 3.7736
+          },
+          "doc_only": {
+            "n": 0,
+            "families": 0,
+            "joint_dual": null,
+            "self_dual": null,
+            "joint_ecf": null,
+            "L_pp": null
+          },
+          "both": {
+            "n": 1,
+            "families": 1,
+            "joint_dual": 1.0,
+            "self_dual": 1.0,
+            "joint_ecf": 4.125,
+            "L_pp": 0.0
+          },
+          "neither": {
+            "n": 6,
+            "families": 1,
+            "joint_dual": 0.8333,
+            "self_dual": 0.8333,
+            "joint_ecf": 2.3333,
+            "L_pp": 0.0
+          }
+        },
+        "A00_entity_seen_strata": {
+          "both_seen": {
+            "n": 60,
+            "joint_dual": 0.6167,
+            "self_dual": 0.65
+          },
+          "one_seen": {
+            "n": 0,
+            "joint_dual": null,
+            "self_dual": null
+          },
+          "none_seen": {
+            "n": 0,
+            "joint_dual": null,
+            "self_dual": null
+          }
+        },
+        "A00_within_family_query_overlap": [
+          {
+            "family": "T-F4-distractor-C",
+            "n_overlap": 2,
+            "n_clean": 6,
+            "joint_dual_overlap": 1.0,
+            "joint_dual_clean": 0.8333,
+            "diff": 0.1667
+          }
+        ],
+        "A00_within_family_mean_diff": 0.1667,
+        "entity_overlap_cal_val": [
+          "上海",
+          "允许",
+          "北京",
+          "南京",
+          "吴九",
+          "周八",
+          "孙七",
+          "广州",
+          "张三",
+          "成都",
+          "李四",
+          "杭州",
+          "武汉",
+          "深圳",
+          "王五",
+          "禁止",
+          "赵六",
+          "郑十"
+        ],
+        "doc_exact_overlap": 1,
+        "query_exact_overlap": 26,
+        "A11_counts": {
+          "query_only": 0,
+          "doc_only": 0,
+          "both": 0,
+          "neither": 60
+        },
+        "A11_joint_dual": 0.3833
+      }
+    },
+    "degenerate_pairs": {
+      "0": {
+        "n_degenerate": 4,
+        "ids": [
+          "val-F3-0002",
+          "val-F2-0009",
+          "val-F3-0010",
+          "val-F2-0017"
+        ],
+        "A00_self_dual_all": 0.6833,
+        "A00_joint_dual_all": 0.6667,
+        "A00_self_dual_drop_degenerate": 0.7321,
+        "A00_joint_dual_drop_degenerate": 0.7143,
+        "A00_L_pp_all": 1.6667,
+        "A00_L_pp_drop_degenerate": 1.7857
+      },
+      "1": {
+        "n_degenerate": 4,
+        "ids": [
+          "val-F4-0003",
+          "val-F4-0027",
+          "val-F2-0033",
+          "val-F4-0043"
+        ],
+        "A00_self_dual_all": 0.6,
+        "A00_joint_dual_all": 0.65,
+        "A00_self_dual_drop_degenerate": 0.6429,
+        "A00_joint_dual_drop_degenerate": 0.6964,
+        "A00_L_pp_all": -5.0,
+        "A00_L_pp_drop_degenerate": -5.3571
+      },
+      "2": {
+        "n_degenerate": 5,
+        "ids": [
+          "val-F2-0017",
+          "val-F3-0026",
+          "val-F4-0027",
+          "val-F2-0049",
+          "val-F3-0058"
+        ],
+        "A00_self_dual_all": 0.65,
+        "A00_joint_dual_all": 0.6167,
+        "A00_self_dual_drop_degenerate": 0.7091,
+        "A00_joint_dual_drop_degenerate": 0.6727,
+        "A00_L_pp_all": 3.3333,
+        "A00_L_pp_drop_degenerate": 3.6364
+      }
+    },
+    "calibration_refit": {
+      "feasible": false,
+      "reason": "a calibration-side de-leakage refit needs the teacher/student KV caches of the legacy calibration documents; the repository archives no KV-cache tensors for the 2x2 cells (only two unrelated smoke-test mapper .pt files), and the models are not available on this machine (torch 2.14.0+cpu). The refit is therefore NOT run and no number is reported for it."
+    }
+  },
+  "s14_ecf_validity": {
+    "scale": {
+      "A00_0": {
+        "mean_abs_dself": 6.1589,
+        "mean_ecf": 1.9682,
+        "mean_normalized_ecf": 0.3338,
+        "ratio_ecf_over_abs_dself": 0.3196
+      },
+      "A00_1": {
+        "mean_abs_dself": 5.8966,
+        "mean_ecf": 1.9341,
+        "mean_normalized_ecf": 0.2901,
+        "ratio_ecf_over_abs_dself": 0.328
+      },
+      "A00_2": {
+        "mean_abs_dself": 6.6432,
+        "mean_ecf": 2.1234,
+        "mean_normalized_ecf": 0.3217,
+        "ratio_ecf_over_abs_dself": 0.3196
+      },
+      "A11_0": {
+        "mean_abs_dself": 8.6237,
+        "mean_ecf": 6.8996,
+        "mean_normalized_ecf": 0.6057,
+        "ratio_ecf_over_abs_dself": 0.8001
+      },
+      "A11_1": {
+        "mean_abs_dself": 9.0784,
+        "mean_ecf": 8.159,
+        "mean_normalized_ecf": 0.6649,
+        "ratio_ecf_over_abs_dself": 0.8987
+      },
+      "A11_2": {
+        "mean_abs_dself": 9.7122,
+        "mean_ecf": 8.5402,
+        "mean_normalized_ecf": 0.7435,
+        "ratio_ecf_over_abs_dself": 0.8793
+      },
+      "A11_joint_over_zero": {
+        "0": 0.8038,
+        "1": 0.9,
+        "2": 0.8819
+      }
+    },
+    "validity": {
+      "affine": {
+        "0": {
+          "n": 60,
+          "spearman_ecf_dual": -0.4679,
+          "partial_spearman_ecf_dual_given_abs_dself": -0.3951,
+          "auc_neg_ecf_for_dual": 0.7737,
+          "auc_ci95_family": [
+            0.5263,
+            0.9482
+          ]
+        },
+        "1": {
+          "n": 60,
+          "spearman_ecf_dual": -0.482,
+          "partial_spearman_ecf_dual_given_abs_dself": -0.4765,
+          "auc_neg_ecf_for_dual": 0.8085,
+          "auc_ci95_family": [
+            0.5952,
+            0.957
+          ]
+        },
+        "2": {
+          "n": 60,
+          "spearman_ecf_dual": -0.3001,
+          "partial_spearman_ecf_dual_given_abs_dself": -0.4489,
+          "auc_neg_ecf_for_dual": 0.678,
+          "auc_ci95_family": [
+            0.3759,
+            0.9128
+          ]
+        },
+        "pooled": {
+          "n": 180,
+          "spearman_ecf_dual": -0.4363,
+          "partial_spearman_ecf_dual_given_abs_dself": -0.5105,
+          "auc_neg_ecf_for_dual": 0.762,
+          "auc_ci95_family": [
+            0.6203,
+            0.8778
+          ]
+        }
+      },
+      "kd": {
+        "0": {
+          "n": 60,
+          "spearman_ecf_dual": 0.3605,
+          "partial_spearman_ecf_dual_given_abs_dself": -0.1986,
+          "auc_neg_ecf_for_dual": 0.2731,
+          "auc_ci95_family": [
+            0.0,
+            0.8021
+          ]
+        },
+        "1": {
+          "n": 60,
+          "spearman_ecf_dual": 0.4748,
+          "partial_spearman_ecf_dual_given_abs_dself": -0.0941,
+          "auc_neg_ecf_for_dual": 0.1903,
+          "auc_ci95_family": [
+            0.006,
+            0.5586
+          ]
+        },
+        "2": {
+          "n": 60,
+          "spearman_ecf_dual": 0.4645,
+          "partial_spearman_ecf_dual_given_abs_dself": -0.0895,
+          "auc_neg_ecf_for_dual": 0.1832,
+          "auc_ci95_family": [
+            0.0185,
+            0.4935
+          ]
+        },
+        "pooled": {
+          "n": 180,
+          "spearman_ecf_dual": 0.4349,
+          "partial_spearman_ecf_dual_given_abs_dself": -0.1503,
+          "auc_neg_ecf_for_dual": 0.2163,
+          "auc_ci95_family": [
+            0.0671,
+            0.4012
+          ]
+        }
+      }
+    },
+    "paired_mapper": {
+      "0": {
+        "delta_ecf_affine_minus_kd": [
+          0.5115,
+          -0.4948,
+          1.4881
+        ],
+        "delta_dual_affine_minus_kd": [
+          -0.2833,
+          -0.5645,
+          0.0175
+        ],
+        "n_pairs": 60,
+        "naive_se_delta_ecf": 0.3562,
+        "mde80_delta_ecf": 0.998,
+        "note": "paired on identical pair ids; family bootstrap resamples the 8 shared families"
+      },
+      "1": {
+        "delta_ecf_affine_minus_kd": [
+          1.6801,
+          0.3574,
+          3.062
+        ],
+        "delta_dual_affine_minus_kd": [
+          -0.45,
+          -0.7759,
+          -0.1148
+        ],
+        "n_pairs": 60,
+        "naive_se_delta_ecf": 0.376,
+        "mde80_delta_ecf": 1.0537,
+        "note": "paired on identical pair ids; family bootstrap resamples the 8 shared families"
+      },
+      "2": {
+        "delta_ecf_affine_minus_kd": [
+          1.3298,
+          0.6326,
+          2.3246
+        ],
+        "delta_dual_affine_minus_kd": [
+          -0.3833,
+          -0.5806,
+          -0.1724
+        ],
+        "n_pairs": 60,
+        "naive_se_delta_ecf": 0.3751,
+        "mde80_delta_ecf": 1.051,
+        "note": "paired on identical pair ids; family bootstrap resamples the 8 shared families"
+      }
+    },
+    "mapper_level_rank": {
+      "cells": [
+        {
+          "mapper": "affine",
+          "seed": 0,
+          "ecf": 6.9,
+          "dual": 0.417
+        },
+        {
+          "mapper": "kd_only",
+          "seed": 0,
+          "ecf": 6.388,
+          "dual": 0.7
+        },
+        {
+          "mapper": "affine",
+          "seed": 1,
+          "ecf": 8.159,
+          "dual": 0.283
+        },
+        {
+          "mapper": "kd_only",
+          "seed": 1,
+          "ecf": 6.479,
+          "dual": 0.733
+        },
+        {
+          "mapper": "affine",
+          "seed": 2,
+          "ecf": 8.54,
+          "dual": 0.383
+        },
+        {
+          "mapper": "kd_only",
+          "seed": 2,
+          "ecf": 7.21,
+          "dual": 0.767
+        },
+        {
+          "mapper": "BM-MLP-KD",
+          "seed": 0,
+          "ecf": 8.217,
+          "dual": 0.217
+        },
+        {
+          "mapper": "BM-MLP-KD",
+          "seed": 1,
+          "ecf": 8.593,
+          "dual": 0.367
+        },
+        {
+          "mapper": "BM-MLP-KD",
+          "seed": 2,
+          "ecf": 9.499,
+          "dual": 0.217
+        }
+      ],
+      "spearman_ecf_vs_dual_across_9_cells": -0.728,
+      "spearman_ecf_vs_dual_across_6_main_cells": -0.5429,
+      "note": "BM-MLP-KD values are the preliminary GPU-supplement cells (Table 12); affine/kd are the main rebuilt-validation cells"
+    }
+  },
+  "s15_skeleton_intersection": {
+    "per_version_seed": {
+      "legacy_s0": {
+        "cal_structures": [
+          "T-F1-city",
+          "T-F1-person",
+          "T-F2-alias",
+          "T-F3-direction",
+          "T-F3-negation",
+          "T-F4-distractor",
+          "T-F5-paraphrase",
+          "T-F6-position"
+        ],
+        "val_structures": [
+          "T-F1-city",
+          "T-F1-person",
+          "T-F2-alias",
+          "T-F3-direction",
+          "T-F3-negation",
+          "T-F4-distractor",
+          "T-F5-paraphrase",
+          "T-F6-position"
+        ],
+        "shared_structures": [
+          "T-F1-city",
+          "T-F1-person",
+          "T-F2-alias",
+          "T-F3-direction",
+          "T-F3-negation",
+          "T-F4-distractor",
+          "T-F5-paraphrase",
+          "T-F6-position"
+        ],
+        "n_cal_structures": 8,
+        "n_val_structures": 8,
+        "n_shared": 8,
+        "exact_doc_overlap": 2,
+        "exact_query_overlap": 23,
+        "entity_overlap": [
+          "上海",
+          "允许",
+          "北京",
+          "南京",
+          "吴九",
+          "周八",
+          "孙七",
+          "广州",
+          "张三",
+          "成都",
+          "李四",
+          "杭州",
+          "武汉",
+          "王五",
+          "禁止",
+          "赵六",
+          "郑十"
+        ]
+      },
+      "legacy_s1": {
+        "cal_structures": [
+          "T-F1-city",
+          "T-F1-person",
+          "T-F2-alias",
+          "T-F3-direction",
+          "T-F3-negation",
+          "T-F4-distractor",
+          "T-F5-paraphrase",
+          "T-F6-position"
+        ],
+        "val_structures": [
+          "T-F1-city",
+          "T-F1-person",
+          "T-F2-alias",
+          "T-F3-direction",
+          "T-F3-negation",
+          "T-F4-distractor",
+          "T-F5-paraphrase",
+          "T-F6-position"
+        ],
+        "shared_structures": [
+          "T-F1-city",
+          "T-F1-person",
+          "T-F2-alias",
+          "T-F3-direction",
+          "T-F3-negation",
+          "T-F4-distractor",
+          "T-F5-paraphrase",
+          "T-F6-position"
+        ],
+        "n_cal_structures": 8,
+        "n_val_structures": 8,
+        "n_shared": 8,
+        "exact_doc_overlap": 5,
+        "exact_query_overlap": 20,
+        "entity_overlap": [
+          "上海",
+          "允许",
+          "北京",
+          "南京",
+          "吴九",
+          "周八",
+          "孙七",
+          "张三",
+          "成都",
+          "李四",
+          "杭州",
+          "武汉",
+          "深圳",
+          "王五",
+          "禁止",
+          "赵六",
+          "郑十"
+        ]
+      },
+      "legacy_s2": {
+        "cal_structures": [
+          "T-F1-city",
+          "T-F1-person",
+          "T-F2-alias",
+          "T-F3-direction",
+          "T-F3-negation",
+          "T-F4-distractor",
+          "T-F5-paraphrase",
+          "T-F6-position"
+        ],
+        "val_structures": [
+          "T-F1-city",
+          "T-F1-person",
+          "T-F2-alias",
+          "T-F3-direction",
+          "T-F3-negation",
+          "T-F4-distractor",
+          "T-F5-paraphrase",
+          "T-F6-position"
+        ],
+        "shared_structures": [
+          "T-F1-city",
+          "T-F1-person",
+          "T-F2-alias",
+          "T-F3-direction",
+          "T-F3-negation",
+          "T-F4-distractor",
+          "T-F5-paraphrase",
+          "T-F6-position"
+        ],
+        "n_cal_structures": 8,
+        "n_val_structures": 8,
+        "n_shared": 8,
+        "exact_doc_overlap": 1,
+        "exact_query_overlap": 26,
+        "entity_overlap": [
+          "上海",
+          "允许",
+          "北京",
+          "南京",
+          "吴九",
+          "周八",
+          "孙七",
+          "广州",
+          "张三",
+          "成都",
+          "李四",
+          "杭州",
+          "武汉",
+          "深圳",
+          "王五",
+          "禁止",
+          "赵六",
+          "郑十"
+        ]
+      },
+      "fixed_s0": {
+        "cal_structures": [
+          "S-F1-city",
+          "S-F1-person",
+          "S-F2-alias",
+          "S-F3-direction",
+          "S-F3-negation",
+          "S-F4-distractor",
+          "S-F5-paraphrase",
+          "S-F6-position"
+        ],
+        "val_structures": [
+          "S-F1-city",
+          "S-F1-person",
+          "S-F2-alias",
+          "S-F3-direction",
+          "S-F3-negation",
+          "S-F4-distractor",
+          "S-F5-paraphrase",
+          "S-F6-position"
+        ],
+        "shared_structures": [
+          "S-F1-city",
+          "S-F1-person",
+          "S-F2-alias",
+          "S-F3-direction",
+          "S-F3-negation",
+          "S-F4-distractor",
+          "S-F5-paraphrase",
+          "S-F6-position"
+        ],
+        "n_cal_structures": 8,
+        "n_val_structures": 8,
+        "n_shared": 8,
+        "exact_doc_overlap": 0,
+        "exact_query_overlap": 0,
+        "entity_overlap": []
+      },
+      "fixed_s1": {
+        "cal_structures": [
+          "S-F1-city",
+          "S-F1-person",
+          "S-F2-alias",
+          "S-F3-direction",
+          "S-F3-negation",
+          "S-F4-distractor",
+          "S-F5-paraphrase",
+          "S-F6-position"
+        ],
+        "val_structures": [
+          "S-F1-city",
+          "S-F1-person",
+          "S-F2-alias",
+          "S-F3-direction",
+          "S-F3-negation",
+          "S-F4-distractor",
+          "S-F5-paraphrase",
+          "S-F6-position"
+        ],
+        "shared_structures": [
+          "S-F1-city",
+          "S-F1-person",
+          "S-F2-alias",
+          "S-F3-direction",
+          "S-F3-negation",
+          "S-F4-distractor",
+          "S-F5-paraphrase",
+          "S-F6-position"
+        ],
+        "n_cal_structures": 8,
+        "n_val_structures": 8,
+        "n_shared": 8,
+        "exact_doc_overlap": 0,
+        "exact_query_overlap": 0,
+        "entity_overlap": []
+      },
+      "fixed_s2": {
+        "cal_structures": [
+          "S-F1-city",
+          "S-F1-person",
+          "S-F2-alias",
+          "S-F3-direction",
+          "S-F3-negation",
+          "S-F4-distractor",
+          "S-F5-paraphrase",
+          "S-F6-position"
+        ],
+        "val_structures": [
+          "S-F1-city",
+          "S-F1-person",
+          "S-F2-alias",
+          "S-F3-direction",
+          "S-F3-negation",
+          "S-F4-distractor",
+          "S-F5-paraphrase",
+          "S-F6-position"
+        ],
+        "shared_structures": [
+          "S-F1-city",
+          "S-F1-person",
+          "S-F2-alias",
+          "S-F3-direction",
+          "S-F3-negation",
+          "S-F4-distractor",
+          "S-F5-paraphrase",
+          "S-F6-position"
+        ],
+        "n_cal_structures": 8,
+        "n_val_structures": 8,
+        "n_shared": 8,
+        "exact_doc_overlap": 0,
+        "exact_query_overlap": 0,
+        "entity_overlap": []
+      }
+    }
+  }
+}

@@ -1,6 +1,8 @@
 ---
 description: 数据工程师：课题数据下载/清洗/构造/切分与manifest管理，保证来源合规、可复现、无泄漏，不改冻结判据
 mode: subagent
+model: opencode-go/deepseek-v4.1-flash
+steps: 30
 permissions:
   - action: read
     resource: "*"

@@ -1,6 +1,8 @@
 ---
 description: 科学家：算法与机制设计（CF-RCT）、损失函数与机制诊断、文献 novelty 核查，产出算法规格书与实验设计表 E0–E7
 mode: subagent
+model: opencode-go/kimi-k3.1-pro
+steps: 30
 permissions:
   - action: read
     resource: "*"

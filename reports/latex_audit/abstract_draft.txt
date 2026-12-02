@@ -1,0 +1,25 @@
+We audit a paired counterfactual benchmark for cross-model key--value (KV) cache
+handoff (Qwen3-1.7B$\to$0.6B) and find 18 degenerate must-flip pairs, at least 15
+groups of verbatim cross-split document overlap, and shared template skeletons.
+Rebuilding the corpus reverses the benchmark's apparent success at the
+point-estimate level: its native-minus-transferred dual-correctness gap moves
+from $-5.0$ to $3.3$ percentage points in the original/original condition to
+$23.3$--$61.7$ points in the other nine cell--seed combinations of a
+2$\times$2 version design. On the rebuilt sets the transferred counterfactual
+error is no larger, in point estimate, than the mismatched and zero-cache
+controls---in seed~0 nominally smaller than zero-cache ($p_2=0.010$)---and close
+to the randomized control, yet dual correctness collapses to
+$28.3$--$41.7\%$. With an internally specified, unregistered equivalence margin
+of $\delta=2$ log-probability units, equivalence holds for all three controls in
+one of three seeds and for the randomized control in a second; none of the nine
+unadjusted tests survives a Holm correction. Counterfactual error has weak
+discriminative validity: family intervals overlap between the affine mapper and
+a distillation baseline whose dual correctness differs by $28$--$45$ points, and
+its descriptive rank association with correctness reverses sign across mappers
+($-0.436$ versus $+0.435$). Full-sequence scoring preserves the direction of the
+version contrast but cuts its magnitude by $21.7$ points ($66.7\to45.0$) in one
+seed. All estimates are exploratory ($\le 8$ template families in the main
+analysis) and cover one synthetic model pair; no single defect is credited.
+The package provides the repaired corpus, ledger and audit protocol, with
+no separate public data release; a preliminary GPU supplement is reported
+separately as non-evidence.

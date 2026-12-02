@@ -1,6 +1,8 @@
 ---
 description: Code Reviewer：实现一致性与契约审查，检查 zero-re-prefill/数据泄漏/指标口径/产物契约，不直接改业务代码
 mode: subagent
+model: opencode-go/minimax-m3
+steps: 30
 permissions:
   - action: read
     resource: "*"

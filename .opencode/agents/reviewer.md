@@ -1,6 +1,8 @@
 ---
 description: 审稿人：P0–P5 对抗性审阅、统计合规与一致性审计，运行 bootstrap_ci_report 与 consistency_check，输出风险清单与放行建议
 mode: subagent
+model: opencode-go/deepseek-v4-pro
+steps: 30
 permissions:
   - action: read
     resource: "*"
@@ -19,6 +21,21 @@ permissions:
     effect: allow
   - action: shell
     resource: "*"
+    effect: deny
+  - action: shell
+    resource: "python -m scripts.bootstrap_ci_report*"
+    effect: allow
+  - action: shell
+    resource: "python -m scripts.consistency_check*"
+    effect: allow
+  - action: shell
+    resource: "git status*"
+    effect: allow
+  - action: shell
+    resource: "git diff*"
+    effect: allow
+  - action: shell
+    resource: "git log*"
     effect: allow
 ---
 

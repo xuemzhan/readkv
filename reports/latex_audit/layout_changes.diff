@@ -1,0 +1,725 @@
+--- before
++++ after
+@@ -17,0 +18,6 @@
++% --- page geometry: full US-letter text block (arXiv builds on letter stock) --
++% Without this the stock two-column article class leaves a 1.8in top margin and
++% a text block of only 541pt, which every page shows as dead space at the top
++% and bottom and which starved the float queues.
++\usepackage[letterpaper,margin=1in]{geometry}
++
+@@ -19,0 +26 @@
++\usepackage{lmodern}                  % scalable Type1 text fonts (no bitmap CM)
+@@ -22,0 +30,4 @@
++\usepackage{url}                      % \path{} gives breakable file paths
++% caption: small, bold "Table 1:" labels, colon separator, consistent everywhere
++\usepackage[font=small,labelfont=bf,labelsep=colon]{caption}
++\usepackage{microtype}
+@@ -28 +39,59 @@
+-\title{A Benchmark Rebuild Reverses a Cross-Model KV Transfer Finding:
++% --- float placement ---------------------------------------------------------
++% Keep every figure/table on the page of its first reference instead of
++% deferring it to the end of the paper.
++\renewcommand{\topfraction}{0.92}
++\renewcommand{\bottomfraction}{0.85}
++\renewcommand{\textfraction}{0.06}
++\renewcommand{\floatpagefraction}{0.75}
++\renewcommand{\dbltopfraction}{0.92}
++\renewcommand{\dblfloatpagefraction}{0.75}
++\setcounter{topnumber}{3}
++\setcounter{bottomnumber}{2}
++\setcounter{totalnumber}{4}
++\setcounter{dbltopnumber}{3}
++
++% --- headings: ragged right, so a two-line heading in a narrow column is not
++% stretched word by word (e.g. "Background and Related Work") ----------------
++\makeatletter
++\renewcommand\section{\@startsection{section}{1}{\z@}%
++  {-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}%
++  {\normalfont\Large\bfseries\raggedright}}
++\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
++  {-3.25ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}%
++  {\normalfont\large\bfseries\raggedright}}
++\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
++  {-3.25ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}%
++  {\normalfont\normalsize\bfseries\raggedright}}
++% run-in paragraph heads: the words of the head are boxed (so justification
++% cannot pull them apart into a visible gap), while a head too long for a
++% 230pt column is still allowed to break normally
++\renewcommand\paragraph[1]{%
++  \par\addvspace{3.25ex \@plus 1ex \@minus .2ex}%
++  \noindent
++  \begingroup\normalfont\normalsize\bfseries
++  \setbox\z@\hbox{#1}%
++  \ifdim\wd\z@<\dimexpr\columnwidth-4em\relax
++    \leavevmode\box\z@
++  \else
++    #1%
++  \fi
++  \endgroup
++  \hspace{1em}\nobreak\ignorespaces}
++\makeatother
++
++% --- justification and page-break penalties ---------------------------------
++\setlength{\emergencystretch}{2em}
++\clubpenalty=1000
++\widowpenalty=1000
++\brokenpenalty=1000
++% never hyphenate the words inside float and section cross-references ("Ta-ble 9")
++\hyphenation{Table Tables Figure Figures Section Sections Appendix}
++
++\hypersetup{
++  pdftitle={A Benchmark Rebuild Reverses a Cross-Model KV Transfer Finding: Controlled Version Contrasts, Control Tests, and Metric Diagnostics},
++  pdfauthor={Zhang Xuein},
++  pdfsubject={Benchmark audit of cross-model KV cache transfer},
++  pdfkeywords={cross-model KV cache transfer, benchmark audit, counterfactual evaluation, corpus-version contrast, metric validity, reproducibility}
++}
++
++\title{A Benchmark Rebuild Reverses a Cross-Model KV Transfer Finding:\\
+@@ -31 +100,2 @@
+-\author{Zhang Xuein~\texttt{zxm0813@gmail.com}}
++\author{Zhang Xuein\\[3pt]
++        {\small\texttt{\href{mailto:zxm0813@gmail.com}{zxm0813@gmail.com}}}}
+@@ -66 +136 @@
+-one additional model pair: its G1 gate was not recorded as released, no separate
++one additional model pair: its protocol gate G1 was not recorded as released, no separate
+@@ -112,12 +181,0 @@
+-\begin{figure*}[t]
+-\centering
+-\includegraphics[width=\textwidth]{figures/fig1_design.pdf}
+-\caption{Cache path and corpus-version design. (a) The sender's per-layer keys
+-and values are mapped by a per-layer, per-head affine ridge fit and injected
+-into the frozen receiver, which sees only the query and candidate prefix; the
+-dashed Self arm routes the receiver's own cache into the receiver. (b) Original
+-(0) and rebuilt (1) calibration and validation corpora crossed with three data
+-seeds, with $L$ in points per seed; the historical A00 cell is shaded.}
+-\label{fig:f1}
+-\end{figure*}
+-
+@@ -152 +210 @@
+-\section{Background and Related Work}
++\section{Background and related work}
+@@ -155,4 +213,4 @@
+-\paragraph{Related work.}
+-\citep{heo2026} describe closed-form KV mapping and report substantial
+-degradation on some model pairs. \citep{kvlingo} use distillation to train KV
+-translators, and \citep{cachelink} study differences between reconstruction
++\paragraph{Prior work.}
++\citet{heo2026} describe closed-form KV mapping and report substantial
++degradation on some model pairs. \citet{kvlingo} use distillation to train KV
++translators, and \citet{cachelink} study differences between reconstruction
+@@ -189,2 +247,3 @@
+-\item[RQ1 (corpus version).] Does replacing the calibration or validation
+-      corpus change the native-minus-transferred dual-correctness gap?
++\item[RQ1] \textbf{Corpus version.} Does replacing the calibration or
++      validation corpus change the native-minus-transferred dual-correctness
++      gap?
+@@ -195,3 +254,3 @@
+-\item[RQ2 (no-information controls).] How does the transferred counterfactual
+-      error compare with mismatched, zero and randomized caches once
+-      per-seed family intervals, paired tests and an internally specified
++\item[RQ2] \textbf{No-information controls.} How does the transferred
++      counterfactual error compare with mismatched, zero and randomized caches
++      once per-seed family intervals, paired tests and an internally specified
+@@ -199 +258 @@
+-\item[RQ3 (metric validity).] Does counterfactual error rank mappers by
++\item[RQ3] \textbf{Metric validity.} Does counterfactual error rank mappers by
+@@ -202 +261 @@
+-\item[RQ4 (scoring readout).] Does the direction of the version contrast
++\item[RQ4] \textbf{Scoring readout.} Does the direction of the version contrast
+@@ -205,6 +264,6 @@
+-\item[RQ5 (preliminary supplementary GPU checks).] Does the fixed-configuration
+-      correctness ordering persist on a previously unevaluated held-out split,
+-      and does a failure direction appear on one additional model pair? What can
+-      the single-defect screen and the budget-matched control identify? These
+-      checks are preliminary and outside the main evidence.
+-      Evidence: Section~\ref{sec:v3gpu}.
++\item[RQ5] \textbf{Supplementary GPU checks (preliminary).} Does the
++      fixed-configuration correctness ordering persist on a previously
++      unevaluated held-out split, and does a failure direction appear on one
++      additional model pair? What can the single-defect screen and the
++      budget-matched control identify? These checks are preliminary and outside
++      the main evidence. Evidence: Section~\ref{sec:v3gpu}.
+@@ -214 +273 @@
+-\section{Data and Audit}
++\section{Data and audit}
+@@ -253,12 +311,0 @@
+-\begin{figure}[t]
+-\centering
+-\includegraphics[width=\columnwidth]{figures/fig2_corpus.pdf}
+-\caption{Defects in the validation split before and after the rebuild,
+-recomputed from the released corpus files. (a) Must-flip pairs whose candidates
+-are identical; (b) exact document strings shared between calibration and
+-validation; (c) query strings shared between the two splits. Counts are per
+-seed and all metrics are zero on the rebuilt corpus. Each panel uses its own
+-vertical scale.}
+-\label{fig:f2}
+-\end{figure}
+-
+@@ -280 +327,2 @@
+-\begin{tabular}{lll}
++\small
++\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll@{}}
+@@ -293 +341 @@
+-\end{tabular}
++\end{tabular*}
+@@ -302 +350 @@
+-switch. Figure~\ref{fig:f2} counts the validation-side defects before and after
++switch. Figure~\ref{fig:corpus} counts the validation-side defects before and after
+@@ -310 +358 @@
+-$398$ under excludes $=[\mathrm{F5},\mathrm{F6}]$ (Section~\ref{sec:data});
++$398$ under the exclusion set $[\mathrm{F5},\mathrm{F6}]$ (Section~\ref{sec:data});
+@@ -311,0 +360,12 @@
++
++\begin{figure*}[t]
++\centering
++\includegraphics[width=\textwidth]{figures/fig2_corpus.pdf}
++\caption{Defects in the validation split before and after the rebuild,
++recomputed from the released corpus files. (a) Count of must-flip pairs whose two
++candidates are identical; (b) count of exact document strings shared between the
++calibration and validation splits; (c) count of query strings shared between the
++two splits. Counts are per data seed, each panel uses its own vertical scale, and
++all three counts are zero on the rebuilt corpus.}
++\label{fig:corpus}
++\end{figure*}
+@@ -346 +406 @@
+-\section{Method and Evaluation Protocol}
++\section{Method and evaluation protocol}
+@@ -372 +432,15 @@
+-Figure~\ref{fig:f1} shows the cache path and the crossed corpus-version design.
++Figure~\ref{fig:design} shows the cache path and the crossed corpus-version design.
++
++\begin{figure*}[t]
++\centering
++\includegraphics[width=\textwidth]{figures/fig1_design.pdf}
++\caption{Cache path and corpus-version design. (a) The sender's per-layer keys
++and values are mapped by a per-layer, per-head affine ridge fit and injected
++into the frozen receiver, which sees only the query and candidate prefix; the
++dashed Self arm bypasses the mapper and routes the receiver's own cache straight
++back to the decoder. (b) Original (0) and rebuilt (1) calibration and validation
++corpora crossed with three data seeds, showing
++$L=\mathrm{mean}(\text{Self dual})-\mathrm{mean}(\text{Joint dual})$ in percentage
++points per cell and seed; the historical A00 cell is shaded.}
++\label{fig:design}
++\end{figure*}
+@@ -376,2 +450,3 @@
+-\caption{Arm definitions and deployability. Only Joint satisfies strict zero
+-re-prefill.}
++\caption{Arm definitions and deployability. Only \emph{Joint} satisfies strict
++zero re-prefill; the remaining arms are offline diagnostics or anchors and are
++not deployable methods.}
+@@ -379,5 +454,7 @@
+-\begin{tabular}{lll}
+-\toprule
+-Arm & Key / Value provenance & Deployable \\
+-\midrule
+-Self / Identity & student $K_S$ / $V_S$ & no (anchor) \\
++\small
++\setlength{\tabcolsep}{4pt}
++\begin{tabular}{@{}l p{0.46\columnwidth} c@{}}
++\toprule
++Arm & Key / Value provenance & Deploy. \\
++\midrule
++Self / Identity & student $K_S$ / $V_S$ & no \\
+@@ -386 +463 @@
+-Joint & mapped $\hat{K}_S$ / $\hat{V}_S$ & \textbf{yes} \\
++Joint & mapped $\hat{K}_S$ / $\hat{V}_S$ & yes \\
+@@ -391,12 +467,0 @@
+-
+-\begin{figure*}[t]
+-\centering
+-\includegraphics[width=\textwidth]{figures/fig3_factorial.pdf}
+-\caption{Corpus-version result. (a) $L$ in points with its exploratory
+-template-family interval, one row per cell and seed; historical A00 rows are
+-shaded and the dashed line marks a zero gap. (b) The Self and transferred
+-dual-correctness levels behind each gap. Marker shape encodes the seed;
+-colour encodes Self/Joint in (b) and A00/non-A00 in (a). Samples are compared
+-within a row only.}
+-\label{fig:f3}
+-\end{figure*}
+@@ -411 +476 @@
+-\subsection{Metrics: $E_{\mathrm{CF}}$ and joint reporting}
++\subsection[Metrics: ECF and joint reporting]{Metrics: $E_{\mathrm{CF}}$ and joint reporting}
+@@ -417,0 +483,3 @@
++% \small keeps every tag on its own row in a 230pt column without squeezing
++% the spacing around the relations
++{\small
+@@ -421,4 +489,5 @@
+-E_{\mathrm{CF}} &= |D_{\mathrm{trans}}-D_{\mathrm{self}}|,\qquad
+-\mathrm{normalized}\ E_{\mathrm{CF}}=\frac{|D_{\mathrm{trans}}-D_{\mathrm{self}}|}
+-{|D_{\mathrm{self}}|+\tau},\qquad \tau=1.0 .
+-\end{align}
++E_{\mathrm{CF}} &= |D_{\mathrm{trans}}-D_{\mathrm{self}}|,\\
++\text{normalized } E_{\mathrm{CF}} &=
++  \frac{|D_{\mathrm{trans}}-D_{\mathrm{self}}|}{|D_{\mathrm{self}}|+\tau},
++\end{align}}
++where $\tau=1.0$ is a fixed offset.
+@@ -470 +539 @@
+-(closed-form ridge), whereas the \texttt{kd\_only} baseline has $7{,}340{,}032$
++(closed-form ridge), whereas the \texttt{kd\_only} (knowledge-distillation) baseline has $7{,}340{,}032$
+@@ -484,4 +553,4 @@
+-\texttt{reports/bootstrap\_summary.json},
+-\texttt{reports/audit\_2x2\_l\_ci.json},
+-\texttt{reports/audit\_2x2\_formal\_summary.json} and the six authoritative
+-\texttt{audit\_seq\_*\_b0} cells. Sections~\ref{sec:controltest}--\ref{sec:seqscore}
++\texttt{reports/\allowbreak bootstrap\_summary.json},
++\path{reports/audit_2x2_l_ci.json},
++\path{reports/audit_2x2_formal_summary.json} and the six authoritative
++\path{audit_seq_*_b0} cells. Sections~\ref{sec:controltest}--\ref{sec:seqscore}
+@@ -489 +558 @@
+-documented in \texttt{docs/audit/reanalysis\_results.md}; they introduce no new
++documented in \path{docs/audit/reanalysis_results.md}; they introduce no new
+@@ -494 +563 @@
+-\texttt{papers/readkv\_v2\_arxiv/}\allowbreak\texttt{supplement/v3\_gpu/}\allowbreak\texttt{independent\_analysis.json}.
++\path{papers/readkv_v2_arxiv/supplement/v3_gpu/independent_analysis.json}.
+@@ -505,2 +574,2 @@
+-ceiling of $2.2\times10^{-16}$ far below the effect scale; EM agreement is
+-$0.975$. The gate passes; the reversal below is not an implementation residual
++ceiling of $2.2\times10^{-16}$ far below the effect scale; exact-match (EM) agreement is
++$0.975$. The gate passes; the reversal in Section~\ref{sec:reversal} is not an implementation residual
+@@ -515,3 +584,3 @@
+-\texttt{p1\_clean\_mvp\_seed\{0,1,2\}}, validation
+-split (60 pairs). Joint $E_{\mathrm{CF}}$ is reported with \emph{two} 95\%
+-bootstrap CIs, transcribed from frozen \texttt{reports/bootstrap\_summary.json}:
++\texttt{p1\_clean\_mvp\_seed\{0,1,2\}}, validation split (60 pairs). Each Joint
++$E_{\mathrm{CF}}$ carries \emph{two} 95\%
++bootstrap CIs, transcribed from frozen \texttt{reports/\allowbreak bootstrap\_summary.json}:
+@@ -520,4 +589,4 @@
+-\emph{pair-level sensitivity} CI (narrower). The
+-\texttt{template\_family} CI is the main CI; the pair-level CI is reported
+-alongside and never alone. Joint metrics appear with dual correctness, flip
+-consistency, coverage, and the transfer-break flag. Self/Identity have
++\emph{pair-level sensitivity} CI (narrower), which is reported only alongside the
++primary CI. Dual correctness, flip consistency, coverage and
++\texttt{transfer\_broken} are reported jointly with $E_{\mathrm{CF}}$
++(Section~\ref{sec:metrics}). Self/Identity have
+@@ -528,4 +597,5 @@
+-\begin{tabular}{ccccccccc}
+-\toprule
+-seed & Joint $E_{\mathrm{CF}}$ & Primary CI & Sensitivity CI & Self dual & Joint dual & flip & cov.\ & \texttt{transfer\_broken} \\
+- & & (template\_family) & (pair-level) & & & & & \\
++\setlength{\tabcolsep}{4pt}
++\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccccc@{}}
++\toprule
++seed & Joint $E_{\mathrm{CF}}$ & Primary CI & Sensitivity CI & Self dual & Joint dual & flip & cov.\ & \texttt{transfer\_\allowbreak broken} \\
++ & & (family) & (pair-level) & & & & & \\
+@@ -537 +607 @@
+-\end{tabular}
++\end{tabular*}
+@@ -540 +610,2 @@
+-Across the three seeds the Joint arm's dual-side correctness collapses from a
++Table~\ref{tab:cleanmvp} reports the rebuilt-corpus results. Across the three
++seeds the Joint arm's dual-side correctness collapses from a
+@@ -569 +640,2 @@
+-\begin{tabular}{lll}
++\setlength{\tabcolsep}{5pt}
++\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll@{}}
+@@ -574 +646 @@
+-Joint $E_{\mathrm{CF}}$ primary / pair CI (seed 0) & n/a (degenerate pair-level bootstrap) & $[3.564,10.100]$/$[5.496,8.321]$ \\
++Joint $E_{\mathrm{CF}}$ primary / pair CI (seed 0) & n/a & $[3.564,10.100]$/$[5.496,8.321]$ \\
+@@ -582 +654 @@
+-\end{tabular}
++\end{tabular*}
+@@ -586 +658 @@
+-and a localized Value-consumption mechanism---came from the pre-rebuild data.
++and a localized value-consumption mechanism---came from the pre-rebuild data.
+@@ -621,8 +693,7 @@
+-\texttt{p1\_kd\_clean\_mvp\_seed\{0,1,2\}}, validation
+-split. As in Table~\ref{tab:cleanmvp}, Joint $E_{\mathrm{CF}}$ carries \emph{two}
+-95\% bootstrap CIs from frozen \texttt{reports/bootstrap\_summary.json}: the
+-\emph{primary} \texttt{template\_family} CI ($n_{\mathrm{clusters}}=8$,
+-\texttt{exploratory=true}, wider) and a pair-level \emph{sensitivity} CI; the
+-former is the main CI. Joint dual (with drop from Self), flip
+-consistency, coverage, and the transfer-break flag are reported alongside. All
+-CIs are \texttt{exploratory}.}
++\texttt{p1\_kd\_clean\_mvp\_seed\{0,1,2\}}, validation split (60 pairs). The CI
++layout is as in Table~\ref{tab:cleanmvp}: the primary \texttt{template\_family} CI
++($n_{\mathrm{clusters}}=8$, \texttt{exploratory=true}, wider) and the pair-level
++\emph{sensitivity} CI, both 95\% bootstrap intervals from frozen
++\texttt{reports/\allowbreak bootstrap\_summary.json}. Joint dual correctness is reported with its
++drop from Self, together with flip consistency, coverage and the transfer-break
++flag. All CIs are \texttt{exploratory}.}
+@@ -631,4 +702,5 @@
+-\begin{tabular}{cccccccc}
+-\toprule
+-seed & Joint $E_{\mathrm{CF}}$ & Primary CI & Sensitivity CI & joint dual (drop) & flip & cov.\ & \texttt{transfer\_broken} \\
+- & & (template\_family) & (pair-level) & & & & \\
++\setlength{\tabcolsep}{4pt}
++\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cccccccc@{}}
++\toprule
++seed & Joint $E_{\mathrm{CF}}$ & Primary CI & Sensitivity CI & joint dual (drop) & flip & cov.\ & \texttt{transfer\_\allowbreak broken} \\
++ & & (family) & (pair-level) & & & & \\
+@@ -640 +712 @@
+-\end{tabular}
++\end{tabular*}
+@@ -674 +746 @@
+-is the two-sided paired $t$ test over eight family means; TOST uses the
++is the two-sided paired $t$ test over eight family means; the two one-sided tests (TOST) use the
+@@ -678 +750,3 @@
+-\begin{tabular}{llccc}
++\small
++\setlength{\tabcolsep}{5pt}
++\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccc@{}}
+@@ -692 +766 @@
+-\end{tabular}
++\end{tabular*}
+@@ -712,3 +786,3 @@
+-\begin{figure}[t]
+-\centering
+-\includegraphics[width=\columnwidth]{figures/fig5_controls.pdf}
++\begin{figure*}[t]
++\centering
++\includegraphics[width=\textwidth]{figures/fig5_controls.pdf}
+@@ -717,3 +791,4 @@
+-cache controls; the interval is the template-family interval for the joint arm.
+-(b) Pair-level margins $D_{\mathrm{Self}}$ against $D_{\mathrm{Joint}}$ on the
+-semantic slices with $|D_{\mathrm{Self}}|>0.1$; points near the diagonal agree
++cache controls; the interval is the template-family interval for the Joint arm.
++(b) Per-pair score differences $D_{\mathrm{self}}$ against the transferred
++reading $D_{\mathrm{trans}}$ (the Joint arm) on the semantic slices with
++$|D_{\mathrm{self}}|>0.1$; points near the diagonal agree
+@@ -723 +798 @@
+-\end{figure}
++\end{figure*}
+@@ -742,10 +817,12 @@
+-\begin{tabular}{lccc}
+-\toprule
+-cell & seed & mean $|D_{\mathrm{self}}|$ & mean Joint $E_{\mathrm{CF}}$ / ratio \\
+-\midrule
+-A00 & 0 & $6.16$ & $1.97$ / $0.32$ \\
+-A00 & 1 & $5.90$ & $1.93$ / $0.33$ \\
+-A00 & 2 & $6.64$ & $2.12$ / $0.32$ \\
+-A11 & 0 & $8.62$ & $6.90$ / $0.80$ \\
+-A11 & 1 & $9.08$ & $8.16$ / $0.90$ \\
+-A11 & 2 & $9.71$ & $8.54$ / $0.88$ \\
++\small
++\setlength{\tabcolsep}{3pt}
++\begin{tabular}{@{}lcccc@{}}
++\toprule
++cell & seed & mean $|D_{\mathrm{self}}|$ & mean Joint $E_{\mathrm{CF}}$ & ratio \\
++\midrule
++A00 & 0 & $6.16$ & $1.97$ & $0.32$ \\
++A00 & 1 & $5.90$ & $1.93$ & $0.33$ \\
++A00 & 2 & $6.64$ & $2.12$ & $0.32$ \\
++A11 & 0 & $8.62$ & $6.90$ & $0.80$ \\
++A11 & 1 & $9.08$ & $8.16$ & $0.90$ \\
++A11 & 2 & $9.71$ & $8.54$ & $0.88$ \\
+@@ -772,3 +849,3 @@
+-\begin{figure}[t]
+-\centering
+-\includegraphics[width=\columnwidth]{figures/fig7_ecf.pdf}
++\begin{figure*}[t]
++\centering
++\includegraphics[width=\textwidth]{figures/fig7_ecf.pdf}
+@@ -778 +855 @@
+-Mean $E_{\mathrm{CF}}$ divided by mean $|D_{\mathrm{Self}}|$: the rebuilt cell
++Mean $E_{\mathrm{CF}}$ divided by mean $|D_{\mathrm{self}}|$: the rebuilt cell
+@@ -781 +858 @@
+-\end{figure}
++\end{figure*}
+@@ -786,2 +863,3 @@
+-$E_{\mathrm{CF}}$ on the 60 rebuilt-validation pairs per mapper and seed
+-(archived CPU reanalysis). No asymptotic $p$ value is reported because pairs
++$E_{\mathrm{CF}}$ on the 60 rebuilt-validation pairs per mapper and seed; the
++last column pools all 180 pairs (archived CPU reanalysis). No asymptotic $p$
++value is reported because pairs
+@@ -790,3 +868,5 @@
+-\begin{tabular}{lrrrr}
+-\toprule
+-mapper & seed 0 & seed 1 & seed 2 & pooled (180 pairs) \\
++\small
++\setlength{\tabcolsep}{4pt}
++\begin{tabular}{@{}lcccc@{}}
++\toprule
++mapper & seed 0 & seed 1 & seed 2 & pooled (180) \\
+@@ -800 +880 @@
+-\begin{table}[t]
++\begin{table*}[t]
+@@ -806 +886,2 @@
+-\begin{tabular}{ccccc}
++\small
++\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccc@{}}
+@@ -814,4 +895,4 @@
+-\end{tabular}
+-\end{table}
+-
+-\subsection{Controlled 2$\times$2 corpus-version contrast (exploratory)}
++\end{tabular*}
++\end{table*}
++
++\subsection[Controlled 2x2 corpus-version contrast (exploratory)]{Controlled 2$\times$2 corpus-version contrast (exploratory)}
+@@ -826 +907 @@
+-percentage points. All intervals below use the \texttt{template\_family}
++percentage points. All intervals in this subsection use the \texttt{template\_family}
+@@ -829,12 +910,16 @@
+-\texttt{reports/audit\_2x2\_l\_ci.json} and
+-\texttt{reports/audit\_2x2\_formal\_summary.json}; pair-level intervals are
+-reported only as a sensitivity in the supplement.
+-
+-\begin{table}[t]
+-\centering
+-\caption{2$\times$2 controlled corpus-version contrast: $L$ (pp), primary
+-\texttt{template\_family} bootstrap CI, seed 0/1/2. All cells
+-\texttt{exploratory} (8 clusters $<24$). A00/A10 use the \emph{legacy}
+-validation set, A01/A11 the \emph{reconstructed} one (first index = calibration
+-version, second = validation version); diagonal cells A00/A11 reproduce the
+-historical benchmark runs cell-for-cell (60/60 joint $E_{\mathrm{CF}}$ agreement).}
++\path{reports/audit_2x2_l_ci.json} and
++\path{reports/audit_2x2_formal_summary.json}; pair-level intervals are
++reported only as a sensitivity in the accompanying package.
++Table~\ref{tab:audit2x2} gives $L$ for the four cells in each seed together with
++its primary interval.
++
++\begin{table*}[t]
++\centering
++\caption{Controlled 2$\times$2 corpus-version contrast: $L$ in percentage points
++(pp) with its primary \texttt{template\_family} bootstrap 95\% CI, for seeds
++0/1/2. Each cell name gives the calibration and then the validation version;
++A00/A10 use the \emph{legacy} validation set and A01/A11 the
++\emph{reconstructed} one. All cells are
++\texttt{exploratory} (8 clusters $<24$). The diagonal cells A00/A11 reproduce the
++historical benchmark runs cell for cell (joint $E_{\mathrm{CF}}$ agrees on 60/60
++pairs).}
+@@ -842 +927,2 @@
+-\begin{tabular}{lccc}
++\small
++\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc@{}}
+@@ -851,2 +937,2 @@
+-\end{tabular}
+-\end{table}
++\end{tabular*}
++\end{table*}
+@@ -862,9 +948,16 @@
+-cross-zero classification is unchanged by this choice. The table below gives
+-both conventions for the two cross-version contrasts (values from the archived
+-CPU reanalysis of the frozen scores; pp):
+-
+-\begin{center}
+-\small
+-\begin{tabular}{llcc}
+-\toprule
+-contrast & seed & sample-weighted CI & family-equal CI \\
++cross-zero classification is unchanged by this choice.
++Table~\ref{tab:weighting} gives both conventions for the two cross-version
++contrasts (values from the archived CPU reanalysis of the frozen scores; pp):
++
++\begin{table}[t]
++\centering
++\caption{Weighting convention for the two cross-version contrasts, in percentage
++points: sample-weighted (adopted) versus family-equal (sensitivity) 95\%
++template-family bootstrap intervals. The cross-zero classification is identical
++under both conventions (archived CPU reanalysis).}
++\label{tab:weighting}
++\small
++\setlength{\tabcolsep}{3pt}
++\begin{tabular}{@{}llcc@{}}
++\toprule
++contrast & seed & sample-wtd.\ CI & family-equal CI \\
+@@ -880 +973 @@
+-\end{center}
++\end{table}
+@@ -895 +988 @@
+-Figure~\ref{fig:f3} plots every cell with its interval and the two correctness
++Figure~\ref{fig:factorial} plots every cell with its interval and the two correctness
+@@ -896,0 +990,12 @@
++
++\begin{figure*}[t]
++\centering
++\includegraphics[width=\textwidth]{figures/fig3_factorial.pdf}
++\caption{Corpus-version result. (a) $L$ in points with its exploratory
++template-family interval, one row per cell and seed; historical A00 rows are
++shaded and the dashed line marks a zero gap. (b) The Self and transferred
++dual-correctness levels behind each gap. Marker shape encodes the seed;
++colour encodes Self/Joint in (b) and A00/non-A00 in (a). Samples are compared
++within a row only.}
++\label{fig:factorial}
++\end{figure*}
+@@ -920 +1025 @@
+-comparisons are deferred to supplementary material.
++comparisons are provided in the accompanying package.
+@@ -933,3 +1038,7 @@
+-\texttt{audit\_seq\_\{A11,A00\}\_s\{0,1,2\}\_b0}; older run ids are
+-\textbf{superseded}. The extended all-pair analysis below uses archived
+-per-pair scores as documented in \texttt{docs/audit/reanalysis\_results.md}.
++\path{audit_seq_{A11,A00}_s{0,1,2}_b0}; older run ids are
++\textbf{superseded}. The extended all-pair analysis at the end of this subsection uses archived
++per-pair scores as documented in \path{docs/audit/reanalysis_results.md}.
++Table~\ref{tab:seqL} reports $L$ by reading for the two diagonal cells,
++Table~\ref{tab:seqcell} the A11$-$A00 cell difference under each reading, and
++Table~\ref{tab:seqdiff} the two reading contrasts with their pair-level and
++family-equal sensitivities.
+@@ -957,3 +1066,5 @@
+-\begin{tabular}{lccc}
+-\toprule
+-cell / seed & $L$ first & $L$ full & $L$ length-normalized \\
++\small
++\setlength{\tabcolsep}{4pt}
++\begin{tabular}{@{}lccc@{}}
++\toprule
++cell / seed & $L$ first & $L$ full & $L$ len.-norm. \\
+@@ -979,13 +1090,15 @@
+-\begin{tabular}{llc}
+-\toprule
+-seed & reading & cell\_diff [primary CI] \\
+-\midrule
+-0 & first & $+0.4348\;[+0.1106,+0.7259]$ \\
+-0 & full & $+0.4783\;[+0.2649,+0.6972]$ \\
+-0 & length-normalized & $+0.5000\;[+0.2792,+0.7184]$ \\
+-1 & first & $+0.7474\;[+0.5132,+0.9792]$ \\
+-1 & full & $+0.5062\;[+0.2867,+0.7323]$ \\
+-1 & length-normalized & $+0.5714\;[+0.3201,+0.8205]$ \\
+-2 & first & $+0.3860\;[+0.1439,+0.6170]$ \\
+-2 & full & $+0.4730\;[+0.2026,+0.7234]$ \\
+-2 & length-normalized & $+0.5817\;[+0.2831,+0.8413]$ \\
++\small
++\setlength{\tabcolsep}{4pt}
++\begin{tabular}{@{}llc@{}}
++\toprule
++seed & reading & cell\_diff [primary 95\% CI] \\
++\midrule
++0 & first & $+0.4348\;[0.1106,0.7259]$ \\
++0 & full & $+0.4783\;[0.2649,0.6972]$ \\
++0 & len.-norm. & $+0.5000\;[0.2792,0.7184]$ \\
++1 & first & $+0.7474\;[0.5132,0.9792]$ \\
++1 & full & $+0.5062\;[0.2867,0.7323]$ \\
++1 & len.-norm. & $+0.5714\;[0.3201,0.8205]$ \\
++2 & first & $+0.3860\;[0.1439,0.6170]$ \\
++2 & full & $+0.4730\;[0.2026,0.7234]$ \\
++2 & len.-norm. & $+0.5817\;[0.2831,0.8413]$ \\
+@@ -1002 +1115,2 @@
+-family-equal sensitivities (10{,}000 resamples; all exploratory).}
++family-equal sensitivities (10{,}000 resamples; all exploratory). The
++pair-level interval shares the primary point estimate.}
+@@ -1004,12 +1118,14 @@
+-\begin{tabular}{llcc}
+-\toprule
+-seed & quantity & primary CI & pair / family-equal CI \\
+-\midrule
+-0 & reading\_diff (A11) & $+0.0435\;[-0.2553,+0.3182]$ & $[+0.0435\;(-0.1522,0.2391)]$ / $[+0.0595\;(-0.2500,0.3333)]$ \\
+-1 & reading\_diff (A11) & $-0.2174\;[-0.3404,-0.1304]$ & $[-0.2174\;(-0.3696,-0.0652)]$ / $[-0.2143\;(-0.3363,-0.1310)]$ \\
+-2 & reading\_diff (A11) & $+0.0870\;[-0.1087,+0.3043]$ & $[+0.0870\;(-0.0652,0.2391)]$ / $[+0.0923\;(-0.1101,0.3155)]$ \\
+-0 & reading\_of\_diff & $+0.0435\;[-0.2612,+0.3211]$ & $[+0.0435\;(-0.1543,0.2412)]$ / $[+0.0595\;(-0.2639,0.3423)]$ \\
+-1 & reading\_of\_diff & $-0.2412\;[-0.3978,-0.1054]$ & $[-0.2412\;(-0.4130,-0.0828)]$ / $[-0.2321\;(-0.3810,-0.1042)]$ \\
+-2 & reading\_of\_diff & $+0.0870\;[-0.1064,+0.3043]$ & $[+0.0870\;(-0.0652,0.2391)]$ / $[+0.0923\;(-0.1101,0.3155)]$ \\
+-\bottomrule
+-\end{tabular}
++\small
++\setlength{\tabcolsep}{3pt}
++\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccc@{}}
++\toprule
++seed & quantity & primary (point, CI) & pair-level CI & family-equal (point, CI) \\
++\midrule
++0 & reading\_diff (A11) & $+0.0435\;[-0.2553,0.3182]$ & $(-0.1522,0.2391)$ & $+0.0595\;(-0.2500,0.3333)$ \\
++1 & reading\_diff (A11) & $-0.2174\;[-0.3404,-0.1304]$ & $(-0.3696,-0.0652)$ & $-0.2143\;(-0.3363,-0.1310)$ \\
++2 & reading\_diff (A11) & $+0.0870\;[-0.1087,0.3043]$ & $(-0.0652,0.2391)$ & $+0.0923\;(-0.1101,0.3155)$ \\
++0 & reading\_of\_diff & $+0.0435\;[-0.2612,0.3211]$ & $(-0.1543,0.2412)$ & $+0.0595\;(-0.2639,0.3423)$ \\
++1 & reading\_of\_diff & $-0.2412\;[-0.3978,-0.1054]$ & $(-0.4130,-0.0828)$ & $-0.2321\;(-0.3810,-0.1042)$ \\
++2 & reading\_of\_diff & $+0.0870\;[-0.1064,0.3043]$ & $(-0.0652,0.2391)$ & $+0.0923\;(-0.1101,0.3155)$ \\
++\bottomrule
++\end{tabular*}
+@@ -1030,7 +1146,8 @@
+-Figure~\ref{fig:seq} shows both readouts and the resulting version contrast.
+-
+-\begin{figure}[t]
+-\centering
+-\includegraphics[width=\columnwidth]{figures/fig4_scoring.pdf}
+-\caption{Candidate-score sensitivity on the semantic subset. (a) $L$ under the
+-three readouts for the two diagonal cells. (b) The version contrast
++Figure~\ref{fig:scoring} shows both readouts and the resulting version contrast.
++
++\begin{figure*}[t]
++\centering
++\includegraphics[width=\textwidth]{figures/fig4_scoring.pdf}
++\caption{Candidate-score sensitivity on the primary analysis set (F1--F4, six
++template families). (a) $L$ under the three scoring readouts for the two diagonal
++cells. (b) The version contrast
+@@ -1038,3 +1155,4 @@
+-marks positive contrasts. Only diagonal cells were scored with full sequences.}
+-\label{fig:seq}
+-\end{figure}
++marks positive contrasts. Full-sequence scoring was run for the two diagonal
++cells only; the all-pair extension is Table~\ref{tab:extendedseq}.}
++\label{fig:scoring}
++\end{figure*}
+@@ -1048,3 +1166,5 @@
+-\begin{tabular}{lccc}
+-\toprule
+-seed & first & full & length-normalized \\
++\footnotesize
++\setlength{\tabcolsep}{4pt}
++\begin{tabular}{@{}lccc@{}}
++\toprule
++seed & first & full & len.-norm. \\
+@@ -1064,3 +1184,5 @@
+-\begin{tabular}{lccc}
+-\toprule
+-seed & first & full & length-normalized \\
++\small
++\setlength{\tabcolsep}{4pt}
++\begin{tabular}{@{}lccc@{}}
++\toprule
++seed & first & full & len.-norm. \\
+@@ -1083 +1205 @@
+-direction under both candidate scorings. Six/eight families are $<24$, so all
++direction under both candidate scorings. The six primary-analysis families and the eight extended families are both $<24$, so all
+@@ -1109 +1231 @@
+-from \texttt{reports/anchor\_eval\_summary.json}.
++from \path{reports/anchor_eval_summary.json}.
+@@ -1123,0 +1246,2 @@
++Table~\ref{tab:gpu-supplement} collects the fixed-configuration checks for both
++studies.
+@@ -1144,6 +1268,6 @@
+-\caption{GPU supplementary fixed-configuration checks. $E_{\mathrm{CF}}$ is
+-reported with its primary \texttt{template\_family} 95\% bootstrap interval
+-(16 clusters for the held-out split, 8 for the validation-based cells; all
+-\texttt{exploratory}). Seed-specific values are not pooled. Intervals are
+-transcribed from the signed v3 statistical report; point means were
+-independently reproduced from the saved scores.}
++\caption{GPU supplementary fixed-configuration checks. $E_{\mathrm{CF}}$ (in
++log-probability units) is reported with its primary \texttt{template\_family}
++95\% bootstrap interval: 16 clusters on the held-out split and 8 on the
++validation-based cells, all \texttt{exploratory}. Values are not pooled across
++seeds. Intervals are transcribed from the signed v3 statistical report, and the
++point means were independently reproduced from the saved scores.}
+@@ -1152 +1276,2 @@
+-\begin{tabular}{llrrrr}
++\setlength{\tabcolsep}{4pt}
++\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+@@ -1169 +1294 @@
+-\end{tabular}
++\end{tabular*}
+@@ -1176 +1301 @@
+-$E_{\mathrm{CF}}$ means are $6.985$, $7.632$, and $7.662$, with exploratory
++$E_{\mathrm{CF}}$ means are $6.985$, $7.632$, and $7.661$, with exploratory
+@@ -1211 +1336 @@
+-\paragraph{What the study establishes.} The audit shows what can change when a
++\paragraph{What the audit shows.} The audit shows what can change when a
+@@ -1329 +1454 @@
+-\section*{Data Availability}
++\section*{Data availability}
+@@ -1341,7 +1466,7 @@
+-and are transcribed from \texttt{reports/anchor\_eval\_summary.json}. Frozen numeric sources are
+-\texttt{reports/bootstrap\_summary.json},
+-\texttt{reports/audit\_2x2\_l\_ci.json},
+-\texttt{reports/audit\_2x2\_formal\_summary.json},
+-\texttt{reports/anchor\_eval\_summary.json}, the six authoritative
+-\texttt{audit\_seq\_*\_b0} cells,
+-\texttt{docs/}\allowbreak\texttt{audit\_seq\_statistical\_interpretation.md},
++and are transcribed from \path{reports/anchor_eval_summary.json}. Frozen numeric sources are
++\texttt{reports/\allowbreak bootstrap\_summary.json},
++\path{reports/audit_2x2_l_ci.json},
++\path{reports/audit_2x2_formal_summary.json},
++\path{reports/anchor_eval_summary.json}, the six authoritative
++\path{audit_seq_*_b0} cells,
++\path{docs/audit_seq_statistical_interpretation.md},
+@@ -1349 +1474 @@
+-\texttt{reports/runs/}. No real corpus exists (\texttt{real=0}) and no AI-generated data were created.
++\path{reports/runs/}. No real corpus exists (\texttt{real=0}) and no AI-generated data were created.
+@@ -1352 +1477 @@
+-scores documented in \texttt{docs/audit/reanalysis\_results.md}. The GPU
++scores documented in \path{docs/audit/reanalysis_results.md}. The GPU
+@@ -1354 +1479 @@
+-\texttt{papers/readkv\_v2\_arxiv/}\allowbreak\texttt{supplement/v3\_gpu/}\allowbreak\texttt{gpu\_followup\_v3.0.yaml}
++\path{papers/readkv_v2_arxiv/supplement/v3_gpu/gpu_followup_v3.0.yaml}
+@@ -1358 +1483 @@
+-\texttt{papers/readkv\_v2\_arxiv/}\allowbreak\texttt{supplement/v3\_gpu/}; the complete 39-cell
++\path{papers/readkv_v2_arxiv/supplement/v3_gpu/}; the complete 39-cell

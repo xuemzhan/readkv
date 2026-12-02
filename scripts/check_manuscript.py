@@ -1,7 +1,9 @@
 """Static consistency check for the four synced manuscripts.
 
 Checks, without a LaTeX engine: defined references/citations, figure files,
-tabular column counts and the presence of the new E3/E4/E7 diagnostics.
+tabular column counts and the presence of the revised diagnostics.  The marker
+check applies to the canonical arXiv paper only; the other three directories are
+historical derivatives (see docs/manuscript_versions.md).
 
 Usage:
     python -m scripts.check_manuscript
@@ -19,7 +21,43 @@ PAPERS = (
     "readkv_v2_arxiv",
     "readkv_v2_zh",
 )
-NEW_MARKERS = ("TOST", "0.436", "61.7", "single-defect", "single defect")
+CANONICAL = "readkv_v2_arxiv"
+# Markers the canonical revision must keep: the permutation baseline, the
+# moment-matched control, the partial-correlation control, the layout of the
+# version effect to the calibration side, and the single-defect disclaimer.
+NEW_MARKERS = {
+    CANONICAL: ("within-family permutation", "moment-matched", "partial",
+                "calibration-side", "single-defect", "23.3"),
+}
+
+
+def tabular_blocks(tex: str):
+    """Yield (spec, body) for every tabular environment, parsing nested braces."""
+    for match in re.finditer(r"\\begin\{tabular\}", tex):
+        i = match.end()
+        if i >= len(tex) or tex[i] != "{":
+            continue
+        depth = 0
+        j = i
+        while j < len(tex):
+            if tex[j] == "{":
+                depth += 1
+            elif tex[j] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        spec = tex[i + 1:j]
+        end = tex.find(r"\end{tabular}", j)
+        if end < 0:
+            continue
+        yield spec, tex[j + 1:end]
+
+
+def n_columns(spec: str) -> int:
+    """Count column entries, ignoring @{...} inter-column material."""
+    cleaned = re.sub(r"@\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}", "", spec)
+    return len(re.findall(r"[lcr]|p\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}", cleaned))
 
 
 def check(paper: str) -> list[str]:
@@ -46,9 +84,8 @@ def check(paper: str) -> list[str]:
         if not target.exists():
             problems.append(f"missing figure: {figure}")
 
-    for block in re.findall(r"\\begin\{tabular\}\{([^}]*)\}(.*?)\\end\{tabular\}", tex, re.S):
-        spec, body = block
-        ncols = len(re.findall(r"[lcr]|@\{[^}]*\}|p\{[^}]*\}", spec))
+    for spec, body in tabular_blocks(tex):
+        ncols = n_columns(spec)
         structural = ("\\toprule", "\\midrule", "\\bottomrule", "\\cmidrule")
         merged: list[str] = []
         buffer = ""
@@ -60,17 +97,15 @@ def check(paper: str) -> list[str]:
             if not buffer.endswith("&"):
                 merged.append(buffer)
                 buffer = ""
-        rows = merged
-        for line in rows:
-            cells = [c for c in line.split("&")]
+        for line in merged:
+            cells = line.split("&")
             if len(cells) != ncols and "\\multicolumn" not in line and "\\cmidrule" not in line:
                 problems.append(f"tabular has {len(cells)} cells but spec has {ncols}: {line.strip()[:70]}")
                 break
 
-    for marker in NEW_MARKERS:
-        alternatives = (marker, "单缺陷干预", "单缺陷") if marker.startswith("single") else (marker,)
-        if not any(alt in tex for alt in alternatives):
-            problems.append(f"missing new-diagnostic marker: {marker}")
+    for marker in NEW_MARKERS.get(paper, ()):
+        if marker not in tex:
+            problems.append(f"missing revised-diagnostic marker: {marker}")
     return problems
 
 

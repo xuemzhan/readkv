@@ -1,3 +1,5 @@
+> **STATUS: superseded / historical** by `p5_full_candidate_resignoff.md` (2026-11-24) and by PI directive `2026-11-27` (`docs/decisions/pi_directive_2026-11-27.md`). Its run counts (31 runs) and "no remaining tasks" statement predate the v2.8/v3.0 artifacts and are no longer current. Historical record only; do not use as a submission authorization. See `docs/decisions/DECISION_LOG.md`.
+
 # 最终项目收口签 off（V2.0 · 失败边界 / 数据教训负面实证研究 · TMLR）
 
 > 裁决人：PI / 课题组长。日期：2026-11-23。

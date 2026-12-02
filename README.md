@@ -2,9 +2,19 @@
 
 跨模型 KV 迁移的**可复现实验平台**（现状：**负面 / 边界实证研究**）。
 
+> **2026-11-27 第二轮（audit2）**：canonical 稿 `papers/readkv_v2_arxiv/` 已按
+> `docs/audit/audit2.md` 重写为审计定位稿（新标题 *Auditing Paired Counterfactual
+> Benchmarks for Cross-Model KV Cache Transfer*，16 页），并完成 Phase 0/1 的
+> CPU 重分析：主效应分解把版本效应定位到**校准侧**；族内置换基线显示 affine 的
+> 方向信息显著高于随机，但**矩匹配随机对照同量级**；E_CF 的逐对关联在不同
+> mapper 间反号。逐项状态见 `docs/audit/audit2_status.md`，数值见
+> `docs/audit/audit2_reanalysis_results.md`。Phase 2 的 GPU 消融未执行（本机无 CUDA）；
+> 可执行方案见 `docs/audit/GPU_experiment_plan_audit2.md`（提案，配套草案
+> `configs/prereg/gpu_followup_v4.0.yaml`，未获批准、未运行）。
+
 > **最终科学定性（2026-11-23，PI 收口）**：原 V2.0「反事实功能保真」主线（H1/H2/H3：utility-preserving gap → V 消费侧机制定位 → CF-RCT 方法改善）在干净数据上被**证伪**，已整体 NO-GO / PIVOT。项目现定位为「**跨模型 KV 迁移的失败边界 + 数据泄漏如何制造虚假科学发现**」的失败边界 / 数据教训实证研究：干净数据上 tested affine mapper 在等深 MVP 对迁移失败（dual 坍塌、`transfer_broken=true`），旧正向 gap / 机制信号源于数据泄漏 / 退化对 / 模板重合；强基线 kd_only 保持迁移效用但仍有稳定非零 gap（**情形 C，仅探索性观察**）。
 
-需求来源：`docs/raw/跨模型KV迁移_第三篇论文研究方案_V2.0_详细版.pdf`（V2.0 方案，2026-11-22）与两篇已有论文 PDF。目标架构见 `docs/architecture.md`，冻结判据与统计设计见 `docs/protocol.md`，GPU 接续见 `docs/gpu_handoff.md`，智能体群协作见 `docs/agent_team.md`。**当前唯一有效的裁决链**：`docs/decisions/clean_data_reversal_ruling.md` → `docs/decisions/final_boundary_study_signoff.md` → `docs/decisions/research_scope_update.md` → **`docs/decisions/p5_final_signoff.md`（P5 附条件最终签 off / ready-to-submit，venue=TMLR）** → `docs/decisions/human_decisions.md`（真实 PI，决策 5 已指定 TMLR；决策 6 署名）+ `docs/decisions/{m4_target_adjustment,ai_dataset_final_ruling}.md`；旧签 off（`final_signoff.md`、`contribution2_final_form.md` 等）对干净数据**不再适用**。V2.0 论文题目、指标名（`E_CF`）、算法名（`CF-RCT`）均为工作版本。**正式数值只来自真实 GPU 产物（`reports/runs/**`）；mock / smoke / `reports/_non_authoritative/**` 数字只用于接线回归，不是科学证据。**
+需求来源：`docs/raw/跨模型KV迁移_第三篇论文研究方案_V2.0_详细版.pdf`（V2.0 方案，2026-11-22）与两篇已有论文 PDF。目标架构见 `docs/architecture.md`，冻结判据与统计设计见 `docs/protocol.md`，GPU 接续见 `docs/gpu_handoff.md`，智能体群协作见 `docs/agent_team.md`。**当前唯一有效的裁决链**：`docs/decisions/DECISION_LOG.md`（单一索引；旧签 off 均已加 STATUS 头注）→ `docs/decisions/clean_data_reversal_ruling.md` → `docs/decisions/research_scope_update.md` → **`docs/decisions/p5_full_candidate_resignoff.md`（当前 active 签 off，CONDITIONAL）** + `docs/decisions/pi_directive_2026-11-27.md`（真实 PI 对复盘的 8 项批复）+ `docs/decisions/human_decisions.md`（决策 5 venue=TMLR；决策 6 署名）+ `docs/decisions/{m4_target_adjustment,ai_dataset_final_ruling}.md`。其余「最终签 off」均为历史记录，见 DECISION_LOG。V2.0 论文题目、指标名（`E_CF`）、算法名（`CF-RCT`）均为工作版本。**正式数值只来自真实 GPU 产物（`reports/runs/**`）；mock / smoke / `reports/_non_authoritative/**` 数字只用于接线回归，不是科学证据。**
 
 ## 设计原则
 
@@ -23,7 +33,7 @@
 - **测试**：`pytest` **53 passed**（V1 + V2 + hooks/kd 相关测试）。
 - **真实 GPU 证据（最终口径）**：干净数据权威主证据为 **7 个 clean run**：`e0_clean_mvp_seed0`、`p1_clean_mvp_seed{0,1,2}`、`p1_kd_clean_mvp_seed{0,1,2}`；另有 **2 个 SQuAD 外部锚点 run**：`anchor_squad_{affine,kd}_seed0`。`reports/runs/` 下共 31 个 run 目录，其余为已 `superseded` 的旧 run（pre-fix 数据）与 δ 网格 run，仅作历史 / 前后对照，不进入当前结论。`bootstrap_summary.json` / `consistency_report.json` 当前均 31 项，7 clean + 2 锚点 `ok=true/traceable=true`（kd 情形 C 的 pair-level vs v2.3 簇级 CI 标注统一见 `docs/reproducibility.md §5.2`）。
 - **数据**：`data/tasks/manifest.json`（`cf_pairs_v2.1`，sha `f910f1f1…a894a`，520 对：probe40/train120/val60/test300、`real=0`）；退化对 0、跨 split 重叠 0、实体重叠 0、flip 分母 398；统计口径 v2.3（`template_family` 主簇 + pair-level 敏感性，8 族 < 24 → `exploratory=true`）。
-- **阶段门控**：P0 / E0、P1 为 **GO（终局）**；**P2 / P3 / P4 正式取消且永久放弃**（真实 PI 决策 8，不另立「修复 broken transfer」新课题）；**P5 = 附条件最终签 off（ready-to-submit）**, venue 已由真实 PI 指定为 **TMLR**（决策 5）；唯一机械性收尾为「写作者把 SQuAD 锚点探索性结果补入论文 + 审稿人出 P5 compliance note」，完成后由**真实 PI 本人经 OpenReview 提交**（agent 不代为提交）。详见「阶段状态」与 `docs/decisions/p5_final_signoff.md`。
+- **阶段门控**：P0 / E0、P1 为 **GO（终局）**；**P2 / P3 / P4 正式取消且永久放弃**（真实 PI 决策 8，不另立「修复 broken transfer」新课题）；**P5 = 附条件最终签 off（ready-to-submit）**, venue 已由真实 PI 指定为 **TMLR**（决策 5）；SQuAD 锚点探索性结果已按冻结值补入 canonical arXiv 稿（§`sec:squadanchor`）；残余机械性收尾为「真实 PI 编译并复核 + 审稿人出 P5 compliance note」，完成后由**真实 PI 本人经 OpenReview 提交**（agent 不代为提交）。详见「阶段状态」与 `docs/decisions/p5_full_candidate_resignoff.md`、`docs/decisions/pi_directive_2026-11-27.md`。
 - **贡献与投稿**：贡献(1) 撤回、贡献(2) 撤回（withheld）、贡献(3) withheld；`real=0`；主终点未评估、封存 test 未评测；论文定位为 TMLR 的**失败边界 / 数据教训负面实证研究（modest contribution）**，已完成 S1–S5、署名、引用核验（无 `[PLACEHOLDER]` 残留），进入附条件最终签 off / ready-to-submit。外部效度仅保留 SQuAD/ARC 锚点 + `real=0` 受阻披露；AI 生成数据集提案已评估并撤回（not activated），无遗留产物，不恢复任何贡献。§9 章节级全文口径复核为非阻塞投递前项。
 
 ## 目录
@@ -73,12 +83,13 @@ docs/
   decisions/                                 # clean_data_reversal_ruling / final_boundary_study_signoff /
                                              # human_decisions / m4_* / ai_dataset_* / anchor_confirmation / …
   raw/
-papers/readkv_v2_draft/                      # main.tex（负面结果重写稿）+ notes.md（权威数值清单，仅内部）
+papers/readkv_v2_arxiv/                      # CANONICAL 投稿包（唯一投稿源；见 docs/manuscript_versions.md）
+papers/readkv_v2_draft/                      # HISTORICAL-REFERENCE（notes.md 不再作数字来源）
 tests/                                       # V1 + V2 单元测试（53 passed）
 .opencode/agents/                            # 已配置 agent 的 Prompt（见「Agent 团队」）
 ```
 
-冻结判据与权威数值的单一来源：`configs/prereg/**`、`docs/decisions/**`、`reports/runs/**/metrics.json`、`reports/engineer_status.md`、`papers/readkv_v2_draft/notes.md`。本 README 只转抄这些来源，不重新计算统计。
+冻结判据与权威数值的单一来源：`configs/prereg/**`、`docs/decisions/**`、`reports/runs/**/metrics.json`、`reports/engineer_status.md`、`reports/bootstrap_summary.json`、`reports/anchor_eval_summary.json`，以及 canonical 稿 `papers/readkv_v2_arxiv/` 的冻结转抄（见 `docs/manuscript_versions.md §2`）。本 README 只转抄这些来源，不重新计算统计。
 
 ## 快速开始
 
@@ -190,7 +201,7 @@ sha256sum data/anchors/squad/dev-v2.0.json   # 80a5225e…82d8
 
 ## 关键结果摘要
 
-全部数值转抄自 `reports/runs/**/metrics.json`、`reports/engineer_status.md`、`docs/decisions/**`、`papers/readkv_v2_draft/notes.md`，不重新计算统计。CI 为簇级 paired bootstrap（10,000 resamples）；干净数据按 v2.3 以 `template_family` 为主簇，8 族 < 24 → `exploratory=true`。
+全部数值转抄自 `reports/runs/**/metrics.json`、`reports/engineer_status.md`、`docs/decisions/**` 与 canonical 稿 `papers/readkv_v2_arxiv/` 的冻结来源清单（见 `docs/manuscript_versions.md §2`），不重新计算统计。CI 为簇级 paired bootstrap（10,000 resamples）；干净数据按 v2.3 以 `template_family` 为主簇，8 族 < 24 → `exploratory=true`。
 
 | 项 | 结果（当前权威产物） | 来源 |
 |---|---|---|
@@ -221,7 +232,7 @@ sha256sum data/anchors/squad/dev-v2.0.json   # 80a5225e…82d8
 | **P2 机制** | **正式取消（不重启）** | 前提（干净失真）已塌，旧证据污染；重启仅当重新构造干净 utility-preserving 失真数据并经 PI 新裁决，当前无此计划 |
 | **P3 方法** | **正式取消（永久放弃）** | 真实 PI 决策 8：方法层无目标、三 δ 负值、翻转后无意义；不另立「修复 broken transfer」新课题 |
 | **P4 泛化** | **正式取消 / NO-GO** | 上游取消、无跨模型 / 真实文档证据、`real=0` |
-| **P5 投递** | **附条件最终签 off / ready-to-submit（TMLR）** | `p5_final_signoff.md`：S1–S5、数据修复 / real=0 披露、kd 三 seed 入稿、署名（Zhang Xuein）、引用核验（无 PLACEHOLDER）、贡献清单全部达标；**venue 已由真实 PI 指定为 TMLR**（`human_decisions.md` 决策 5，采纳 PI 首选推荐）；唯一收尾：写作者补入 SQuAD 锚点探索性结果 + 审稿人出 P5 compliance note（机械性收尾，不改科学结论），随后由**真实 PI 本人经 OpenReview 提交，agent 不代为提交** |
+| **P5 投递** | **附条件最终签 off / ready-to-submit（TMLR）** | `p5_full_candidate_resignoff.md`（active）+ `pi_directive_2026-11-27.md`：canonical 稿定为 `papers/readkv_v2_arxiv/`；v3.0 标为初步结果；SQuAD 锚点已按冻结值补入；中文署名已统一；S1–S5、real=0 披露、贡献清单全部达标；残余收尾：真实 PI 编译复核 + 审稿人 P5 compliance note，随后由**真实 PI 本人经 OpenReview 提交，agent 不代为提交** |
 
 ## Agent 团队
 

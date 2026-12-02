@@ -8,7 +8,7 @@
 
 ## 1. 定位与编制原则
 
-readkv 不是“训一个更强 mapper”的项目，而是一个**可复现的跨模型 KV 迁移实验平台**。智能体群类比一个高水平课题组，采用“核心五角色 + 扩展五角色”编制：
+readkv 不是“训一个更强 mapper”的项目，而是一个**可复现的跨模型 KV 迁移实验平台**。智能体群类比一个高水平课题组，采用“主协调 1 + 核心五角色 + 扩展九角色”编制：
 
 - 覆盖完整研究链路：方向决策 → 算法设计 → 数据准备 → 工程实现 → 代码/一致性审查 → 论文成稿 → 论文/阶段质量审查；
 - 每个角色有唯一主责与独立交付物，阶段主导角色唯一，避免职责重叠；
@@ -113,10 +113,38 @@ PI(拍板：投递、修改或按决策树改写)
 5. **文件边界**：每个 Prompt 列明可读/可写/禁止写入路径，防止工程师误改 `configs/prereg/`、写作者误改代码、数据工程师误改运行产物。
 6. **数据先行但受控**：数据工程师可在 P1 前准备数据与 manifest，但任何影响评测口径的变更必须经科学家提出、PI 批准并记录版本。
 7. **冲突升级**：角色间分歧由 PI 最终裁决，记录裁决理由；不得私自改动冻结判据或测试集指标。
+8. **跨模型独立审稿**：写作者、Paper Reviewer A/B 须来自不同模型家族；若三者同源，审稿视为证据强度不足，必须换模型重审。零上下文数字核对与引用核验由 `paper-claim-audit` / `citation-audit` 在隔离上下文中完成，不复用执行者的摘要与结论。
+9. **人类反馈点**：阶段 Go/No-Go 与论文投稿定稿两个节点必须暂停，交还用户 / 真实 PI 裁决；agent 不代为提交 OpenReview，不代签贡献表述。
+10. **步骤上限**：所有 agent 配置 `steps`（25–60），防止子代理无监督循环；`lab-lead` 负责编排与阶段门控，不做科学裁决。
+11. **自动审稿不构成验收门**：LLM 审稿只能生成批评候选，不得单独给出 GO；记录自动与人类评审的分歧而非取平均；最终门是跨模型审稿 + 人类 PI 签off（arXiv:2501.04227 / 2605.16616 / 2605.30329）。
 
 ---
 
 ## 7. Prompt 使用说明
+
+### 7.1 OpenCode 模型分配
+
+`.opencode/agents/*.md` 的 frontmatter `model` 字段按角色任务性质分配模型（provider 为 `opencode-go`，另有 2 个免费模型）：
+
+| 角色 | 模型 | 分配理由 |
+|------|------|------|
+| `lab-lead`（primary） | `opencode-go/kimi-k3.1-pro` | 主会话入口，编排阶段门控与写改审循环，不代替 PI 裁决 |
+| `pi` | `opencode-go/kimi-k3.1-pro` | 阶段 Go/No-Go 与投递裁决，需最强推理 |
+| `scientist` | `opencode-go/kimi-k3.1-pro` | 算法设计与机制诊断 |
+| `research-advisor` | `opencode-go/deepseek-v4-pro` | 文献与方案独立评估 |
+| `reviewer` | `opencode-go/deepseek-v4-pro` | 统计口径与合规审计 |
+| `paper-reviewer-b` | `opencode-go/deepseek-v4-pro` | 方法与实验可信度 |
+| `engineer` | `opencode-go/kimi-k2.7-code` | 代码实现与 GPU hooks |
+| `engineer-2` | `opencode-go/qwen3.7-plus` | 强基线补跑与汇总（与 engineer 异模型以降低共同失误） |
+| `engineer-3` | `opencode/deepseek-v4.1-flash-free` | Huber δ 网格与审计辅助（免费；产物需经门控复核） |
+| `senior-engineer` | `opencode-go/glm-5.3` | 高风险实现深度审计 |
+| `code-reviewer` | `opencode-go/minimax-m3` | 实现一致性审查 |
+| `paper-reviewer-a` | `opencode-go/mimo-v2.6-pro` | 叙事与证据强度审查 |
+| `writer` | `opencode-go/claude-haiku-5-5` | 论文写作与润色 |
+| `data-engineer` | `opencode-go/deepseek-v4.1-flash` | 数据构造与 manifest 管理（低价模型，产物需经审计） |
+| `doc-engineer` | `opencode/big-pickle`（免费） | 文档同步 |
+
+所有 agent 均设置了 `steps` 上限（25–60 步），避免子代理在无人监督下无限循环；`lab-lead` 为唯一 `primary` 主代理，其余 14 个为 `subagent`，需由主代理或用户显式调用。注意：免费模型（`engineer-3`、`doc-engineer`）的数据留存与是否用于训练的政策未在本项目核实。若本仓库内容不宜外发，请将这两个角色改为 `opencode-go/deepseek-v4.1-flash`（只需修改对应 frontmatter 的 `model` 字段）。
 
 `prompts/` 目录包含核心与扩展角色的 System Prompt 模板，可直接注入智能体框架：
 
@@ -135,6 +163,19 @@ PI(拍板：投递、修改或按决策树改写)
 | `prompts/research-advisor.md` | 研究问题顾问（联网评估方向/方案/实验/结果） |
 
 每个 Prompt 包含统一结构：使命 → 在 readkv 中的职责 → 文件边界 → 否定约束 → 交互协议 → 项目硬约束 → 冲突升级。使用时将对应文件内容作为智能体的 system message 即可。
+
+### 7.2 项目级 Skills（最佳实践固化）
+
+`.opencode/skills/` 下的两个 skill 把高水平论文团队的质控流程固化为可复用步骤，由 `lab-lead` 在相应节点调度：
+
+| Skill | 使用节点 | 作用 |
+|-------|---------|------|
+| `paper-evidence-ledger` | 论文草稿提交审稿前 | 逐条核对摘要/引言/结果/图表的定量与范围声明，溯源到 `reports/runs/**` 冻结产物；检查解释与推测不分、增益来源不清、术语误用、不利结果隐瞒（参考 NeurIPS Paper Checklist 与 Lipton & Steinhardt, arXiv:1807.03341） |
+| `paper-submission-gate` | 投递前 | 汇总声明—证据表、跨模型审稿、引用核验、可复现性、贡献表述门槛（§10）、负面结果披露与人类 PI 签off，输出 READY / CONDITIONAL / BLOCK |
+
+两者均只写 `reports/review/**`，不改论文正文、判据或运行产物。`paper-submission-gate` 明确：自动审稿只是批评候选生成器，不得单独给 GO；引用核验须"检索 + 原文定位"（禁止仅 LLM-as-judge，见 arXiv:2602.06718）；并检查 TMLR 身份合规（LLM 使用脚注、ideas/claims/results 须 human-sourced）。
+
+全局 skills（`C:\Users\liq08\.agents\skills`）中可直接调用的还有：`paper-claim-audit`（零上下文数字核对）、`citation-audit` / `verify-citations`（引用存在性与语境核验）、`paper-review`、`academic-writing`、`latex-compile`、`paper-figure`；`lab-lead` 按任务需要加载，不预置到每个 agent 的 prompt。
 
 ---
 

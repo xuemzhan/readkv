@@ -16,7 +16,204 @@
     "note": "PI 负责把 recomputed_value 回填到 configs/prereg/stats_convention_v2.3.yaml"
   },
   "runs": {
-    "runs/anchor_squad_affine_seed0": {
+    "verify_stage3b_adapter": {
+      "run_id": "verify_stage3b_adapter",
+      "arms": {
+        "self": {
+          "n": 6,
+          "paired": "0.000 [0.000, 0.000]",
+          "cluster": "0.000 [0.000, 0.000]",
+          "replacement": true,
+          "direction": "neutral"
+        },
+        "k_only": {
+          "n": 6,
+          "paired": "-0.002 [-0.003, -0.001]",
+          "cluster": "-0.002 [-0.003, -0.001]",
+          "replacement": true,
+          "direction": "degraded"
+        },
+        "v_only": {
+          "n": 6,
+          "paired": "-0.000 [-0.000, -0.000]",
+          "cluster": "-0.000 [-0.000, -0.000]",
+          "replacement": true,
+          "direction": "degraded"
+        },
+        "joint": {
+          "n": 6,
+          "paired": "-0.002 [-0.003, -0.001]",
+          "cluster": "-0.002 [-0.003, -0.001]",
+          "replacement": true,
+          "direction": "degraded"
+        },
+        "identity": {
+          "n": 6,
+          "paired": "-0.000 [-0.000, -0.000]",
+          "cluster": "-0.000 [-0.000, -0.000]",
+          "replacement": true,
+          "direction": "degraded"
+        }
+      },
+      "protocol": "v1.0",
+      "stats_convention": "n/a (v1 scores)",
+      "bootstrap_seed": 0,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "verify_stage3b_behavioral": {
+      "run_id": "verify_stage3b_behavioral",
+      "arms": {
+        "self": {
+          "n": 6,
+          "paired": "0.000 [0.000, 0.000]",
+          "cluster": "0.000 [0.000, 0.000]",
+          "replacement": true,
+          "direction": "neutral"
+        },
+        "k_only": {
+          "n": 6,
+          "paired": "-0.002 [-0.003, -0.000]",
+          "cluster": "-0.002 [-0.003, -0.000]",
+          "replacement": true,
+          "direction": "degraded"
+        },
+        "v_only": {
+          "n": 6,
+          "paired": "0.068 [-0.013, 0.153]",
+          "cluster": "0.068 [-0.013, 0.153]",
+          "replacement": true,
+          "direction": "neutral"
+        },
+        "joint": {
+          "n": 6,
+          "paired": "0.067 [-0.015, 0.151]",
+          "cluster": "0.067 [-0.015, 0.151]",
+          "replacement": true,
+          "direction": "neutral"
+        },
+        "identity": {
+          "n": 6,
+          "paired": "-0.000 [-0.000, -0.000]",
+          "cluster": "-0.000 [-0.000, -0.000]",
+          "replacement": true,
+          "direction": "degraded"
+        }
+      },
+      "protocol": "v1.0",
+      "stats_convention": "n/a (v1 scores)",
+      "bootstrap_seed": 0,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "verify_stage3b_closed_form": {
+      "run_id": "verify_stage3b_closed_form",
+      "arms": {
+        "self": {
+          "n": 6,
+          "paired": "0.000 [0.000, 0.000]",
+          "cluster": "0.000 [0.000, 0.000]",
+          "replacement": true,
+          "direction": "neutral"
+        },
+        "k_only": {
+          "n": 6,
+          "paired": "-0.002 [-0.003, -0.000]",
+          "cluster": "-0.002 [-0.003, -0.000]",
+          "replacement": true,
+          "direction": "degraded"
+        },
+        "v_only": {
+          "n": 6,
+          "paired": "-0.000 [-0.000, -0.000]",
+          "cluster": "-0.000 [-0.000, -0.000]",
+          "replacement": true,
+          "direction": "degraded"
+        },
+        "joint": {
+          "n": 6,
+          "paired": "-0.002 [-0.003, -0.000]",
+          "cluster": "-0.002 [-0.003, -0.000]",
+          "replacement": true,
+          "direction": "degraded"
+        },
+        "identity": {
+          "n": 6,
+          "paired": "-0.000 [-0.000, -0.000]",
+          "cluster": "-0.000 [-0.000, -0.000]",
+          "replacement": true,
+          "direction": "degraded"
+        }
+      },
+      "protocol": "v1.0",
+      "stats_convention": "n/a (v1 scores)",
+      "bootstrap_seed": 0,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "verify_stage4_probes": {
+      "run_id": "verify_stage4_probes",
+      "arms": {
+        "self": {
+          "n": 6,
+          "paired": "0.000 [0.000, 0.000]",
+          "cluster": "0.000 [0.000, 0.000]",
+          "replacement": true,
+          "direction": "neutral"
+        },
+        "k_only": {
+          "n": 6,
+          "paired": "-0.002 [-0.003, -0.000]",
+          "cluster": "-0.002 [-0.003, -0.000]",
+          "replacement": true,
+          "direction": "degraded"
+        },
+        "v_only": {
+          "n": 6,
+          "paired": "-0.000 [-0.000, -0.000]",
+          "cluster": "-0.000 [-0.000, -0.000]",
+          "replacement": true,
+          "direction": "degraded"
+        },
+        "joint": {
+          "n": 6,
+          "paired": "-0.002 [-0.003, -0.000]",
+          "cluster": "-0.002 [-0.003, -0.000]",
+          "replacement": true,
+          "direction": "degraded"
+        },
+        "identity": {
+          "n": 6,
+          "paired": "-0.000 [-0.000, -0.000]",
+          "cluster": "-0.000 [-0.000, -0.000]",
+          "replacement": true,
+          "direction": "degraded"
+        },
+        "probe:fraction_0.5": {
+          "n": 6,
+          "paired": "-0.001 [-0.001, -0.000]",
+          "cluster": "-0.001 [-0.001, -0.000]",
+          "replacement": true,
+          "direction": "degraded"
+        },
+        "probe:top_third": {
+          "n": 6,
+          "paired": "0.000 [-0.002, 0.002]",
+          "cluster": "0.000 [-0.002, 0.002]",
+          "replacement": true,
+          "direction": "neutral"
+        },
+        "probe:octant_3": {
+          "n": 6,
+          "paired": "0.000 [-0.001, 0.001]",
+          "cluster": "0.000 [-0.001, 0.001]",
+          "replacement": true,
+          "direction": "neutral"
+        }
+      },
+      "protocol": "v1.0",
+      "stats_convention": "n/a (v1 scores)",
+      "bootstrap_seed": 0,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\anchor_squad_affine_seed0": {
       "run_id": "anchor_squad_affine_seed0",
       "arms": {},
       "protocol": "v1.0",
@@ -24,7 +221,7 @@
       "bootstrap_seed": 0,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/anchor_squad_kd_seed0": {
+    "runs\\anchor_squad_kd_seed0": {
       "run_id": "anchor_squad_kd_seed0",
       "arms": {},
       "protocol": "v1.0",
@@ -32,7 +229,2383 @@
       "bootstrap_seed": 0,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/delta_lock_v2p1_0p5": {
+    "runs\\audit_2x2_A00_s0": {
+      "run_id": "audit_2x2_A00_s0",
+      "arms": {
+        "self": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "identity": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "joint": {
+          "n": 60,
+          "E_CF": "1.968 [1.614, 2.324]",
+          "E_CF_pair_level_sensitivity": "1.968 [1.615, 2.320]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "k_only": {
+          "n": 60,
+          "E_CF": "0.630 [0.483, 0.781]",
+          "E_CF_pair_level_sensitivity": "0.630 [0.486, 0.782]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "v_only": {
+          "n": 60,
+          "E_CF": "1.851 [1.547, 2.158]",
+          "E_CF_pair_level_sensitivity": "1.851 [1.542, 2.157]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:random": {
+          "n": 60,
+          "E_CF": "4.218 [3.221, 5.262]",
+          "E_CF_pair_level_sensitivity": "4.218 [3.230, 5.236]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:zero": {
+          "n": 60,
+          "E_CF": "6.159 [5.035, 7.255]",
+          "E_CF_pair_level_sensitivity": "6.159 [5.009, 7.277]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:mismatch": {
+          "n": 60,
+          "E_CF": "6.170 [5.056, 7.269]",
+          "E_CF_pair_level_sensitivity": "6.170 [5.024, 7.288]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.0",
+      "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 0,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_2x2_A00_s1": {
+      "run_id": "audit_2x2_A00_s1",
+      "arms": {
+        "self": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "identity": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "joint": {
+          "n": 60,
+          "E_CF": "1.934 [1.569, 2.311]",
+          "E_CF_pair_level_sensitivity": "1.934 [1.561, 2.314]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "k_only": {
+          "n": 60,
+          "E_CF": "0.566 [0.429, 0.710]",
+          "E_CF_pair_level_sensitivity": "0.566 [0.429, 0.708]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "v_only": {
+          "n": 60,
+          "E_CF": "1.660 [1.356, 1.973]",
+          "E_CF_pair_level_sensitivity": "1.660 [1.355, 1.980]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:random": {
+          "n": 60,
+          "E_CF": "4.466 [3.615, 5.312]",
+          "E_CF_pair_level_sensitivity": "4.466 [3.616, 5.332]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:zero": {
+          "n": 60,
+          "E_CF": "5.897 [4.846, 6.949]",
+          "E_CF_pair_level_sensitivity": "5.897 [4.868, 6.951]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:mismatch": {
+          "n": 60,
+          "E_CF": "5.955 [4.885, 7.061]",
+          "E_CF_pair_level_sensitivity": "5.955 [4.900, 7.049]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.0",
+      "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 1,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_2x2_A00_s2": {
+      "run_id": "audit_2x2_A00_s2",
+      "arms": {
+        "self": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "identity": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "joint": {
+          "n": 60,
+          "E_CF": "2.123 [1.695, 2.571]",
+          "E_CF_pair_level_sensitivity": "2.123 [1.702, 2.568]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "k_only": {
+          "n": 60,
+          "E_CF": "0.555 [0.429, 0.685]",
+          "E_CF_pair_level_sensitivity": "0.555 [0.430, 0.687]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "v_only": {
+          "n": 60,
+          "E_CF": "1.849 [1.504, 2.210]",
+          "E_CF_pair_level_sensitivity": "1.849 [1.501, 2.216]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:random": {
+          "n": 60,
+          "E_CF": "5.164 [3.869, 6.581]",
+          "E_CF_pair_level_sensitivity": "5.164 [3.895, 6.605]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:zero": {
+          "n": 60,
+          "E_CF": "6.643 [5.434, 7.845]",
+          "E_CF_pair_level_sensitivity": "6.643 [5.466, 7.847]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:mismatch": {
+          "n": 60,
+          "E_CF": "6.710 [5.499, 7.901]",
+          "E_CF_pair_level_sensitivity": "6.710 [5.545, 7.912]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.0",
+      "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 2,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_2x2_A01_s0": {
+      "run_id": "audit_2x2_A01_s0",
+      "arms": {
+        "self": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "identity": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "joint": {
+          "n": 60,
+          "E_CF": "5.330 [4.391, 6.299]",
+          "E_CF_pair_level_sensitivity": "5.330 [4.376, 6.302]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "k_only": {
+          "n": 60,
+          "E_CF": "2.042 [1.596, 2.525]",
+          "E_CF_pair_level_sensitivity": "2.042 [1.598, 2.513]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "v_only": {
+          "n": 60,
+          "E_CF": "4.311 [3.674, 4.956]",
+          "E_CF_pair_level_sensitivity": "4.311 [3.666, 4.954]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:random": {
+          "n": 60,
+          "E_CF": "7.682 [6.251, 9.161]",
+          "E_CF_pair_level_sensitivity": "7.682 [6.246, 9.169]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:zero": {
+          "n": 60,
+          "E_CF": "8.584 [7.120, 10.000]",
+          "E_CF_pair_level_sensitivity": "8.584 [7.101, 9.994]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:mismatch": {
+          "n": 60,
+          "E_CF": "8.901 [7.360, 10.381]",
+          "E_CF_pair_level_sensitivity": "8.901 [7.378, 10.386]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.0",
+      "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 0,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_2x2_A01_s1": {
+      "run_id": "audit_2x2_A01_s1",
+      "arms": {
+        "self": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "identity": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "joint": {
+          "n": 60,
+          "E_CF": "6.346 [5.282, 7.414]",
+          "E_CF_pair_level_sensitivity": "6.346 [5.270, 7.402]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "k_only": {
+          "n": 60,
+          "E_CF": "2.584 [2.075, 3.115]",
+          "E_CF_pair_level_sensitivity": "2.584 [2.073, 3.131]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "v_only": {
+          "n": 60,
+          "E_CF": "4.538 [3.814, 5.282]",
+          "E_CF_pair_level_sensitivity": "4.538 [3.794, 5.272]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:random": {
+          "n": 60,
+          "E_CF": "8.585 [6.997, 10.179]",
+          "E_CF_pair_level_sensitivity": "8.585 [7.017, 10.194]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:zero": {
+          "n": 60,
+          "E_CF": "9.065 [7.560, 10.563]",
+          "E_CF_pair_level_sensitivity": "9.065 [7.578, 10.549]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:mismatch": {
+          "n": 60,
+          "E_CF": "9.214 [7.619, 10.846]",
+          "E_CF_pair_level_sensitivity": "9.214 [7.591, 10.811]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.0",
+      "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 1,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_2x2_A01_s2": {
+      "run_id": "audit_2x2_A01_s2",
+      "arms": {
+        "self": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "identity": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "joint": {
+          "n": 60,
+          "E_CF": "6.269 [5.172, 7.350]",
+          "E_CF_pair_level_sensitivity": "6.269 [5.197, 7.352]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "k_only": {
+          "n": 60,
+          "E_CF": "2.628 [2.059, 3.261]",
+          "E_CF_pair_level_sensitivity": "2.628 [2.061, 3.251]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "v_only": {
+          "n": 60,
+          "E_CF": "4.825 [4.046, 5.594]",
+          "E_CF_pair_level_sensitivity": "4.825 [4.043, 5.602]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:random": {
+          "n": 60,
+          "E_CF": "7.660 [6.232, 9.134]",
+          "E_CF_pair_level_sensitivity": "7.660 [6.259, 9.154]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:zero": {
+          "n": 60,
+          "E_CF": "9.684 [8.156, 11.189]",
+          "E_CF_pair_level_sensitivity": "9.684 [8.154, 11.177]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:mismatch": {
+          "n": 60,
+          "E_CF": "9.717 [8.125, 11.275]",
+          "E_CF_pair_level_sensitivity": "9.717 [8.128, 11.259]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.0",
+      "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 2,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_2x2_A10_s0": {
+      "run_id": "audit_2x2_A10_s0",
+      "arms": {
+        "self": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "identity": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "joint": {
+          "n": 60,
+          "E_CF": "5.208 [4.224, 6.176]",
+          "E_CF_pair_level_sensitivity": "5.208 [4.215, 6.180]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "k_only": {
+          "n": 60,
+          "E_CF": "1.157 [0.928, 1.400]",
+          "E_CF_pair_level_sensitivity": "1.157 [0.929, 1.400]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "v_only": {
+          "n": 60,
+          "E_CF": "2.415 [2.029, 2.812]",
+          "E_CF_pair_level_sensitivity": "2.415 [2.019, 2.806]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:random": {
+          "n": 60,
+          "E_CF": "4.951 [3.913, 6.052]",
+          "E_CF_pair_level_sensitivity": "4.951 [3.911, 6.035]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:zero": {
+          "n": 60,
+          "E_CF": "6.159 [5.035, 7.255]",
+          "E_CF_pair_level_sensitivity": "6.159 [5.009, 7.277]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:mismatch": {
+          "n": 60,
+          "E_CF": "5.946 [4.855, 7.034]",
+          "E_CF_pair_level_sensitivity": "5.946 [4.849, 7.030]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.0",
+      "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 0,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_2x2_A10_s1": {
+      "run_id": "audit_2x2_A10_s1",
+      "arms": {
+        "self": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "identity": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "joint": {
+          "n": 60,
+          "E_CF": "4.899 [4.019, 5.798]",
+          "E_CF_pair_level_sensitivity": "4.899 [4.013, 5.793]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "k_only": {
+          "n": 60,
+          "E_CF": "1.291 [1.039, 1.553]",
+          "E_CF_pair_level_sensitivity": "1.291 [1.035, 1.555]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "v_only": {
+          "n": 60,
+          "E_CF": "2.503 [2.062, 2.951]",
+          "E_CF_pair_level_sensitivity": "2.503 [2.069, 2.948]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:random": {
+          "n": 60,
+          "E_CF": "4.430 [3.483, 5.429]",
+          "E_CF_pair_level_sensitivity": "4.430 [3.454, 5.440]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:zero": {
+          "n": 60,
+          "E_CF": "5.897 [4.846, 6.949]",
+          "E_CF_pair_level_sensitivity": "5.897 [4.868, 6.951]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:mismatch": {
+          "n": 60,
+          "E_CF": "6.209 [5.034, 7.447]",
+          "E_CF_pair_level_sensitivity": "6.209 [5.033, 7.431]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.0",
+      "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 1,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_2x2_A10_s2": {
+      "run_id": "audit_2x2_A10_s2",
+      "arms": {
+        "self": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "identity": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "joint": {
+          "n": 60,
+          "E_CF": "5.267 [4.261, 6.319]",
+          "E_CF_pair_level_sensitivity": "5.267 [4.262, 6.327]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "k_only": {
+          "n": 60,
+          "E_CF": "1.332 [1.054, 1.630]",
+          "E_CF_pair_level_sensitivity": "1.332 [1.059, 1.629]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "v_only": {
+          "n": 60,
+          "E_CF": "2.727 [2.260, 3.196]",
+          "E_CF_pair_level_sensitivity": "2.727 [2.254, 3.203]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:random": {
+          "n": 60,
+          "E_CF": "5.632 [4.328, 6.983]",
+          "E_CF_pair_level_sensitivity": "5.632 [4.330, 6.975]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:zero": {
+          "n": 60,
+          "E_CF": "6.643 [5.434, 7.845]",
+          "E_CF_pair_level_sensitivity": "6.643 [5.466, 7.847]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:mismatch": {
+          "n": 60,
+          "E_CF": "6.621 [5.416, 7.846]",
+          "E_CF_pair_level_sensitivity": "6.621 [5.439, 7.838]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.0",
+      "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 2,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_2x2_A11_s0": {
+      "run_id": "audit_2x2_A11_s0",
+      "arms": {
+        "self": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "identity": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "joint": {
+          "n": 60,
+          "E_CF": "6.900 [5.499, 8.313]",
+          "E_CF_pair_level_sensitivity": "6.900 [5.496, 8.321]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "k_only": {
+          "n": 60,
+          "E_CF": "2.692 [2.121, 3.329]",
+          "E_CF_pair_level_sensitivity": "2.692 [2.128, 3.303]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "v_only": {
+          "n": 60,
+          "E_CF": "3.690 [3.070, 4.344]",
+          "E_CF_pair_level_sensitivity": "3.690 [3.060, 4.330]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:random": {
+          "n": 60,
+          "E_CF": "6.765 [5.402, 8.133]",
+          "E_CF_pair_level_sensitivity": "6.765 [5.432, 8.138]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:zero": {
+          "n": 60,
+          "E_CF": "8.584 [7.120, 10.000]",
+          "E_CF_pair_level_sensitivity": "8.584 [7.101, 9.994]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:mismatch": {
+          "n": 60,
+          "E_CF": "8.736 [7.258, 10.201]",
+          "E_CF_pair_level_sensitivity": "8.736 [7.253, 10.178]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.0",
+      "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 0,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_2x2_A11_s1": {
+      "run_id": "audit_2x2_A11_s1",
+      "arms": {
+        "self": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "identity": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "joint": {
+          "n": 60,
+          "E_CF": "8.159 [6.647, 9.702]",
+          "E_CF_pair_level_sensitivity": "8.159 [6.648, 9.701]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "k_only": {
+          "n": 60,
+          "E_CF": "3.009 [2.280, 3.812]",
+          "E_CF_pair_level_sensitivity": "3.009 [2.297, 3.806]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "v_only": {
+          "n": 60,
+          "E_CF": "3.996 [3.278, 4.733]",
+          "E_CF_pair_level_sensitivity": "3.996 [3.279, 4.729]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:random": {
+          "n": 60,
+          "E_CF": "7.448 [5.989, 8.956]",
+          "E_CF_pair_level_sensitivity": "7.448 [5.975, 8.928]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:zero": {
+          "n": 60,
+          "E_CF": "9.065 [7.560, 10.563]",
+          "E_CF_pair_level_sensitivity": "9.065 [7.578, 10.549]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:mismatch": {
+          "n": 60,
+          "E_CF": "9.115 [7.557, 10.686]",
+          "E_CF_pair_level_sensitivity": "9.115 [7.549, 10.676]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.0",
+      "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 1,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_2x2_A11_s2": {
+      "run_id": "audit_2x2_A11_s2",
+      "arms": {
+        "self": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "identity": {
+          "n": 60,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "joint": {
+          "n": 60,
+          "E_CF": "8.540 [7.057, 10.062]",
+          "E_CF_pair_level_sensitivity": "8.540 [7.046, 10.051]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "k_only": {
+          "n": 60,
+          "E_CF": "3.175 [2.439, 3.979]",
+          "E_CF_pair_level_sensitivity": "3.175 [2.433, 3.970]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "v_only": {
+          "n": 60,
+          "E_CF": "4.412 [3.598, 5.194]",
+          "E_CF_pair_level_sensitivity": "4.412 [3.628, 5.209]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:random": {
+          "n": 60,
+          "E_CF": "7.823 [6.342, 9.322]",
+          "E_CF_pair_level_sensitivity": "7.823 [6.335, 9.346]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:zero": {
+          "n": 60,
+          "E_CF": "9.684 [8.156, 11.189]",
+          "E_CF_pair_level_sensitivity": "9.684 [8.154, 11.177]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:mismatch": {
+          "n": 60,
+          "E_CF": "9.895 [8.276, 11.474]",
+          "E_CF_pair_level_sensitivity": "9.895 [8.253, 11.469]",
+          "cluster_unit": "cluster-fallback",
+          "n_clusters": 60,
+          "exploratory": false,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.0",
+      "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 2,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_seq_A00_s0": {
+      "run_id": "audit_seq_A00_s0",
+      "arms": {
+        "self": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "1.968 [1.373, 2.427]",
+              "E_CF_pair_level_sensitivity": "1.968 [1.615, 2.320]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "1.818 [1.216, 2.333]",
+              "E_CF_pair_level_sensitivity": "1.818 [1.455, 2.190]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "1.201 [0.700, 1.813]",
+              "E_CF_pair_level_sensitivity": "1.201 [0.934, 1.485]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        },
+        "joint": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "1.968 [1.373, 2.427]",
+              "E_CF_pair_level_sensitivity": "1.968 [1.615, 2.320]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "1.818 [1.216, 2.333]",
+              "E_CF_pair_level_sensitivity": "1.818 [1.455, 2.190]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "1.201 [0.700, 1.813]",
+              "E_CF_pair_level_sensitivity": "1.201 [0.934, 1.485]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.8",
+      "stats_convention": "v2.8",
+      "sequence_scoring": true,
+      "sequence_readings": [
+        "first",
+        "full",
+        "length_normalized"
+      ],
+      "sequence_scoring_note": "sequence-scoring runs handled separately by reading (first/full/length_normalized); no cross-reading E_CF comparison",
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 0,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_seq_A00_s0_b0": {
+      "run_id": "audit_seq_A00_s0_b0",
+      "arms": {
+        "self": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "1.968 [1.373, 2.427]",
+              "E_CF_pair_level_sensitivity": "1.968 [1.615, 2.320]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "1.818 [1.216, 2.333]",
+              "E_CF_pair_level_sensitivity": "1.818 [1.455, 2.190]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "1.201 [0.700, 1.813]",
+              "E_CF_pair_level_sensitivity": "1.201 [0.934, 1.485]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        },
+        "joint": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "1.968 [1.373, 2.427]",
+              "E_CF_pair_level_sensitivity": "1.968 [1.615, 2.320]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "1.818 [1.216, 2.333]",
+              "E_CF_pair_level_sensitivity": "1.818 [1.455, 2.190]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "1.201 [0.700, 1.813]",
+              "E_CF_pair_level_sensitivity": "1.201 [0.934, 1.485]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.8",
+      "stats_convention": "v2.8",
+      "sequence_scoring": true,
+      "sequence_readings": [
+        "first",
+        "full",
+        "length_normalized"
+      ],
+      "sequence_scoring_note": "sequence-scoring runs handled separately by reading (first/full/length_normalized); no cross-reading E_CF comparison",
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 0,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_seq_A00_s1": {
+      "run_id": "audit_seq_A00_s1",
+      "arms": {
+        "self": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "1.934 [1.187, 2.616]",
+              "E_CF_pair_level_sensitivity": "1.934 [1.561, 2.314]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "1.694 [1.033, 2.338]",
+              "E_CF_pair_level_sensitivity": "1.694 [1.328, 2.086]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "1.082 [0.613, 1.573]",
+              "E_CF_pair_level_sensitivity": "1.082 [0.846, 1.327]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        },
+        "joint": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "1.934 [1.187, 2.616]",
+              "E_CF_pair_level_sensitivity": "1.934 [1.561, 2.314]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "1.694 [1.033, 2.338]",
+              "E_CF_pair_level_sensitivity": "1.694 [1.328, 2.086]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "1.082 [0.613, 1.573]",
+              "E_CF_pair_level_sensitivity": "1.082 [0.846, 1.327]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.8",
+      "stats_convention": "v2.8",
+      "sequence_scoring": true,
+      "sequence_readings": [
+        "first",
+        "full",
+        "length_normalized"
+      ],
+      "sequence_scoring_note": "sequence-scoring runs handled separately by reading (first/full/length_normalized); no cross-reading E_CF comparison",
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 1,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_seq_A00_s1_b0": {
+      "run_id": "audit_seq_A00_s1_b0",
+      "arms": {
+        "self": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "1.934 [1.187, 2.616]",
+              "E_CF_pair_level_sensitivity": "1.934 [1.561, 2.314]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "1.694 [1.033, 2.338]",
+              "E_CF_pair_level_sensitivity": "1.694 [1.328, 2.086]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "1.082 [0.613, 1.573]",
+              "E_CF_pair_level_sensitivity": "1.082 [0.846, 1.327]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        },
+        "joint": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "1.934 [1.187, 2.616]",
+              "E_CF_pair_level_sensitivity": "1.934 [1.561, 2.314]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "1.694 [1.033, 2.338]",
+              "E_CF_pair_level_sensitivity": "1.694 [1.328, 2.086]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "1.082 [0.613, 1.573]",
+              "E_CF_pair_level_sensitivity": "1.082 [0.846, 1.327]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.8",
+      "stats_convention": "v2.8",
+      "sequence_scoring": true,
+      "sequence_readings": [
+        "first",
+        "full",
+        "length_normalized"
+      ],
+      "sequence_scoring_note": "sequence-scoring runs handled separately by reading (first/full/length_normalized); no cross-reading E_CF comparison",
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 1,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_seq_A00_s2": {
+      "run_id": "audit_seq_A00_s2",
+      "arms": {
+        "self": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "2.123 [1.396, 2.746]",
+              "E_CF_pair_level_sensitivity": "2.123 [1.702, 2.568]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "1.852 [1.161, 2.523]",
+              "E_CF_pair_level_sensitivity": "1.852 [1.416, 2.306]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "1.227 [0.665, 1.888]",
+              "E_CF_pair_level_sensitivity": "1.227 [0.923, 1.530]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        },
+        "joint": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "2.123 [1.396, 2.746]",
+              "E_CF_pair_level_sensitivity": "2.123 [1.702, 2.568]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "1.852 [1.161, 2.523]",
+              "E_CF_pair_level_sensitivity": "1.852 [1.416, 2.306]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "1.227 [0.665, 1.888]",
+              "E_CF_pair_level_sensitivity": "1.227 [0.923, 1.530]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.8",
+      "stats_convention": "v2.8",
+      "sequence_scoring": true,
+      "sequence_readings": [
+        "first",
+        "full",
+        "length_normalized"
+      ],
+      "sequence_scoring_note": "sequence-scoring runs handled separately by reading (first/full/length_normalized); no cross-reading E_CF comparison",
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 2,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_seq_A00_s2_b0": {
+      "run_id": "audit_seq_A00_s2_b0",
+      "arms": {
+        "self": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "2.123 [1.396, 2.746]",
+              "E_CF_pair_level_sensitivity": "2.123 [1.702, 2.568]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "1.852 [1.161, 2.523]",
+              "E_CF_pair_level_sensitivity": "1.852 [1.416, 2.306]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "1.227 [0.665, 1.888]",
+              "E_CF_pair_level_sensitivity": "1.227 [0.923, 1.530]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        },
+        "joint": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "2.123 [1.396, 2.746]",
+              "E_CF_pair_level_sensitivity": "2.123 [1.702, 2.568]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "1.852 [1.161, 2.523]",
+              "E_CF_pair_level_sensitivity": "1.852 [1.416, 2.306]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "1.227 [0.665, 1.888]",
+              "E_CF_pair_level_sensitivity": "1.227 [0.923, 1.530]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.8",
+      "stats_convention": "v2.8",
+      "sequence_scoring": true,
+      "sequence_readings": [
+        "first",
+        "full",
+        "length_normalized"
+      ],
+      "sequence_scoring_note": "sequence-scoring runs handled separately by reading (first/full/length_normalized); no cross-reading E_CF comparison",
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 2,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_seq_A11_s0": {
+      "run_id": "audit_seq_A11_s0",
+      "arms": {
+        "self": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "6.900 [3.564, 10.100]",
+              "E_CF_pair_level_sensitivity": "6.900 [5.496, 8.321]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "15.952 [8.874, 22.176]",
+              "E_CF_pair_level_sensitivity": "15.952 [13.202, 18.695]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "8.019 [4.504, 11.094]",
+              "E_CF_pair_level_sensitivity": "8.019 [6.646, 9.384]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        },
+        "joint": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "6.900 [3.564, 10.100]",
+              "E_CF_pair_level_sensitivity": "6.900 [5.496, 8.321]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "15.952 [8.874, 22.176]",
+              "E_CF_pair_level_sensitivity": "15.952 [13.202, 18.695]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "8.019 [4.504, 11.094]",
+              "E_CF_pair_level_sensitivity": "8.019 [6.646, 9.384]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.8",
+      "stats_convention": "v2.8",
+      "sequence_scoring": true,
+      "sequence_readings": [
+        "first",
+        "full",
+        "length_normalized"
+      ],
+      "sequence_scoring_note": "sequence-scoring runs handled separately by reading (first/full/length_normalized); no cross-reading E_CF comparison",
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 0,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_seq_A11_s0_b0": {
+      "run_id": "audit_seq_A11_s0_b0",
+      "arms": {
+        "self": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "6.900 [3.564, 10.100]",
+              "E_CF_pair_level_sensitivity": "6.900 [5.496, 8.321]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "15.952 [8.874, 22.176]",
+              "E_CF_pair_level_sensitivity": "15.952 [13.202, 18.695]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "8.019 [4.504, 11.094]",
+              "E_CF_pair_level_sensitivity": "8.019 [6.646, 9.384]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        },
+        "joint": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "6.900 [3.564, 10.100]",
+              "E_CF_pair_level_sensitivity": "6.900 [5.496, 8.321]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "15.952 [8.874, 22.176]",
+              "E_CF_pair_level_sensitivity": "15.952 [13.202, 18.695]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "8.019 [4.504, 11.094]",
+              "E_CF_pair_level_sensitivity": "8.019 [6.646, 9.384]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.8",
+      "stats_convention": "v2.8",
+      "sequence_scoring": true,
+      "sequence_readings": [
+        "first",
+        "full",
+        "length_normalized"
+      ],
+      "sequence_scoring_note": "sequence-scoring runs handled separately by reading (first/full/length_normalized); no cross-reading E_CF comparison",
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 0,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_seq_A11_s1": {
+      "run_id": "audit_seq_A11_s1",
+      "arms": {
+        "self": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "8.159 [4.357, 11.584]",
+              "E_CF_pair_level_sensitivity": "8.159 [6.648, 9.701]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "17.305 [9.349, 24.355]",
+              "E_CF_pair_level_sensitivity": "17.305 [14.270, 20.311]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "8.769 [4.959, 12.178]",
+              "E_CF_pair_level_sensitivity": "8.769 [7.289, 10.242]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        },
+        "joint": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "8.159 [4.357, 11.584]",
+              "E_CF_pair_level_sensitivity": "8.159 [6.648, 9.701]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "17.305 [9.349, 24.355]",
+              "E_CF_pair_level_sensitivity": "17.305 [14.270, 20.311]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "8.769 [4.959, 12.178]",
+              "E_CF_pair_level_sensitivity": "8.769 [7.289, 10.242]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.8",
+      "stats_convention": "v2.8",
+      "sequence_scoring": true,
+      "sequence_readings": [
+        "first",
+        "full",
+        "length_normalized"
+      ],
+      "sequence_scoring_note": "sequence-scoring runs handled separately by reading (first/full/length_normalized); no cross-reading E_CF comparison",
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 1,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_seq_A11_s1_b0": {
+      "run_id": "audit_seq_A11_s1_b0",
+      "arms": {
+        "self": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "8.159 [4.357, 11.584]",
+              "E_CF_pair_level_sensitivity": "8.159 [6.648, 9.701]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "17.305 [9.349, 24.355]",
+              "E_CF_pair_level_sensitivity": "17.305 [14.270, 20.311]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "8.769 [4.959, 12.178]",
+              "E_CF_pair_level_sensitivity": "8.769 [7.289, 10.242]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        },
+        "joint": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "8.159 [4.357, 11.584]",
+              "E_CF_pair_level_sensitivity": "8.159 [6.648, 9.701]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "17.305 [9.349, 24.355]",
+              "E_CF_pair_level_sensitivity": "17.305 [14.270, 20.311]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "8.769 [4.959, 12.178]",
+              "E_CF_pair_level_sensitivity": "8.769 [7.289, 10.242]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.8",
+      "stats_convention": "v2.8",
+      "sequence_scoring": true,
+      "sequence_readings": [
+        "first",
+        "full",
+        "length_normalized"
+      ],
+      "sequence_scoring_note": "sequence-scoring runs handled separately by reading (first/full/length_normalized); no cross-reading E_CF comparison",
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 1,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_seq_A11_s2": {
+      "run_id": "audit_seq_A11_s2",
+      "arms": {
+        "self": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "8.540 [5.326, 11.610]",
+              "E_CF_pair_level_sensitivity": "8.540 [7.046, 10.051]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "18.998 [11.671, 26.428]",
+              "E_CF_pair_level_sensitivity": "18.998 [15.923, 22.086]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "9.641 [5.995, 13.243]",
+              "E_CF_pair_level_sensitivity": "9.641 [8.108, 11.170]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        },
+        "joint": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "8.540 [5.326, 11.610]",
+              "E_CF_pair_level_sensitivity": "8.540 [7.046, 10.051]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "18.998 [11.671, 26.428]",
+              "E_CF_pair_level_sensitivity": "18.998 [15.923, 22.086]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "9.641 [5.995, 13.243]",
+              "E_CF_pair_level_sensitivity": "9.641 [8.108, 11.170]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.8",
+      "stats_convention": "v2.8",
+      "sequence_scoring": true,
+      "sequence_readings": [
+        "first",
+        "full",
+        "length_normalized"
+      ],
+      "sequence_scoring_note": "sequence-scoring runs handled separately by reading (first/full/length_normalized); no cross-reading E_CF comparison",
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 2,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\audit_seq_A11_s2_b0": {
+      "run_id": "audit_seq_A11_s2_b0",
+      "arms": {
+        "self": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "8.540 [5.326, 11.610]",
+              "E_CF_pair_level_sensitivity": "8.540 [7.046, 10.051]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "18.998 [11.671, 26.428]",
+              "E_CF_pair_level_sensitivity": "18.998 [15.923, 22.086]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "9.641 [5.995, 13.243]",
+              "E_CF_pair_level_sensitivity": "9.641 [8.108, 11.170]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        },
+        "joint": {
+          "n": 60,
+          "sequence_scoring": true,
+          "readings": {
+            "first": {
+              "n": 60,
+              "E_CF": "8.540 [5.326, 11.610]",
+              "E_CF_pair_level_sensitivity": "8.540 [7.046, 10.051]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "full": {
+              "n": 60,
+              "E_CF": "18.998 [11.671, 26.428]",
+              "E_CF_pair_level_sensitivity": "18.998 [15.923, 22.086]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            },
+            "length_normalized": {
+              "n": 60,
+              "E_CF": "9.641 [5.995, 13.243]",
+              "E_CF_pair_level_sensitivity": "9.641 [8.108, 11.170]",
+              "cluster_unit": "template_family",
+              "n_clusters": 8,
+              "exploratory": true
+            }
+          },
+          "n_excluded_non_numeric_per_reading": {
+            "first": 0,
+            "full": 0,
+            "length_normalized": 0
+          },
+          "n_excluded_non_numeric_total": 0,
+          "protocol": "v2.8",
+          "stats_convention": "v2.8"
+        }
+      },
+      "primary_endpoint": null,
+      "repair_vs_random": null,
+      "protocol": "v2.8",
+      "stats_convention": "v2.8",
+      "sequence_scoring": true,
+      "sequence_readings": [
+        "first",
+        "full",
+        "length_normalized"
+      ],
+      "sequence_scoring_note": "sequence-scoring runs handled separately by reading (first/full/length_normalized); no cross-reading E_CF comparison",
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 2,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\delta_lock_v2p1_0p5": {
       "run_id": "delta_lock_v2p1_0p5",
       "arms": {
         "self": {
@@ -158,6 +2731,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -166,7 +2742,7 @@
       "bootstrap_seed": 0,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/delta_lock_v2p1_1p0_par": {
+    "runs\\delta_lock_v2p1_1p0_par": {
       "run_id": "delta_lock_v2p1_1p0_par",
       "arms": {
         "self": {
@@ -292,6 +2868,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -300,7 +2879,7 @@
       "bootstrap_seed": 0,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/delta_lock_v2p1_2p0_par": {
+    "runs\\delta_lock_v2p1_2p0_par": {
       "run_id": "delta_lock_v2p1_2p0_par",
       "arms": {
         "self": {
@@ -426,6 +3005,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -434,7 +3016,7 @@
       "bootstrap_seed": 0,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/e0_clean_mvp_seed0": {
+    "runs\\e0_clean_mvp_seed0": {
       "run_id": "e0_clean_mvp_seed0",
       "arms": {},
       "protocol": "v1.0",
@@ -442,7 +3024,7 @@
       "bootstrap_seed": 0,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/e0_gpu_main_seed0": {
+    "runs\\e0_gpu_main_seed0": {
       "run_id": "e0_gpu_main_seed0",
       "arms": {},
       "protocol": "v1.0",
@@ -450,7 +3032,7 @@
       "bootstrap_seed": 0,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/e0_gpu_mvp_repro_seed0": {
+    "runs\\e0_gpu_mvp_repro_seed0": {
       "run_id": "e0_gpu_mvp_repro_seed0",
       "arms": {},
       "protocol": "v1.0",
@@ -458,7 +3040,7 @@
       "bootstrap_seed": 0,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/e0_gpu_mvp_seed0": {
+    "runs\\e0_gpu_mvp_seed0": {
       "run_id": "e0_gpu_mvp_seed0",
       "arms": {},
       "protocol": "v1.0",
@@ -466,7 +3048,7 @@
       "bootstrap_seed": 0,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p1_clean_mvp_seed0": {
+    "runs\\p1_clean_mvp_seed0": {
       "run_id": "p1_clean_mvp_seed0",
       "arms": {
         "self": {
@@ -592,6 +3174,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -600,7 +3185,7 @@
       "bootstrap_seed": 0,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p1_clean_mvp_seed1": {
+    "runs\\p1_clean_mvp_seed1": {
       "run_id": "p1_clean_mvp_seed1",
       "arms": {
         "self": {
@@ -726,6 +3311,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -734,7 +3322,7 @@
       "bootstrap_seed": 1,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p1_clean_mvp_seed2": {
+    "runs\\p1_clean_mvp_seed2": {
       "run_id": "p1_clean_mvp_seed2",
       "arms": {
         "self": {
@@ -860,6 +3448,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -868,7 +3459,7 @@
       "bootstrap_seed": 2,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p1_gpu_kdonly_mvp_seed0": {
+    "runs\\p1_gpu_kdonly_mvp_seed0": {
       "run_id": "p1_gpu_kdonly_mvp_seed0",
       "arms": {
         "self": {
@@ -994,6 +3585,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -1002,7 +3596,7 @@
       "bootstrap_seed": 0,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p1_gpu_kdonly_mvp_seed1_par": {
+    "runs\\p1_gpu_kdonly_mvp_seed1_par": {
       "run_id": "p1_gpu_kdonly_mvp_seed1_par",
       "arms": {
         "self": {
@@ -1128,6 +3722,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -1136,7 +3733,7 @@
       "bootstrap_seed": 1,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p1_gpu_kdonly_mvp_seed2_fast": {
+    "runs\\p1_gpu_kdonly_mvp_seed2_fast": {
       "run_id": "p1_gpu_kdonly_mvp_seed2_fast",
       "arms": {
         "self": {
@@ -1262,6 +3859,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -1270,7 +3870,7 @@
       "bootstrap_seed": 2,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p1_gpu_main_seed0": {
+    "runs\\p1_gpu_main_seed0": {
       "run_id": "p1_gpu_main_seed0",
       "arms": {
         "self": {
@@ -1396,6 +3996,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -1404,7 +4007,7 @@
       "bootstrap_seed": 0,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p1_gpu_main_seed1": {
+    "runs\\p1_gpu_main_seed1": {
       "run_id": "p1_gpu_main_seed1",
       "arms": {
         "self": {
@@ -1530,6 +4133,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -1538,7 +4144,7 @@
       "bootstrap_seed": 1,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p1_gpu_main_seed2": {
+    "runs\\p1_gpu_main_seed2": {
       "run_id": "p1_gpu_main_seed2",
       "arms": {
         "self": {
@@ -1664,6 +4270,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -1672,7 +4281,7 @@
       "bootstrap_seed": 2,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p1_gpu_mvp_repro_seed0": {
+    "runs\\p1_gpu_mvp_repro_seed0": {
       "run_id": "p1_gpu_mvp_repro_seed0",
       "arms": {
         "self": {
@@ -1798,6 +4407,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -1806,7 +4418,7 @@
       "bootstrap_seed": 0,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p1_gpu_mvp_repro_seed1": {
+    "runs\\p1_gpu_mvp_repro_seed1": {
       "run_id": "p1_gpu_mvp_repro_seed1",
       "arms": {
         "self": {
@@ -1932,6 +4544,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -1940,7 +4555,7 @@
       "bootstrap_seed": 1,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p1_gpu_mvp_repro_seed2": {
+    "runs\\p1_gpu_mvp_repro_seed2": {
       "run_id": "p1_gpu_mvp_repro_seed2",
       "arms": {
         "self": {
@@ -2066,6 +4681,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -2074,7 +4692,7 @@
       "bootstrap_seed": 2,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p1_gpu_mvp_seed0": {
+    "runs\\p1_gpu_mvp_seed0": {
       "run_id": "p1_gpu_mvp_seed0",
       "arms": {
         "self": {
@@ -2200,6 +4818,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -2208,7 +4829,7 @@
       "bootstrap_seed": 0,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p1_gpu_mvp_seed1": {
+    "runs\\p1_gpu_mvp_seed1": {
       "run_id": "p1_gpu_mvp_seed1",
       "arms": {
         "self": {
@@ -2334,6 +4955,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -2342,7 +4966,7 @@
       "bootstrap_seed": 1,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p1_gpu_mvp_seed2": {
+    "runs\\p1_gpu_mvp_seed2": {
       "run_id": "p1_gpu_mvp_seed2",
       "arms": {
         "self": {
@@ -2468,6 +5092,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -2476,7 +5103,7 @@
       "bootstrap_seed": 2,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p1_kd_clean_mvp_seed0": {
+    "runs\\p1_kd_clean_mvp_seed0": {
       "run_id": "p1_kd_clean_mvp_seed0",
       "arms": {
         "self": {
@@ -2602,6 +5229,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -2610,7 +5240,7 @@
       "bootstrap_seed": 0,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p1_kd_clean_mvp_seed1": {
+    "runs\\p1_kd_clean_mvp_seed1": {
       "run_id": "p1_kd_clean_mvp_seed1",
       "arms": {
         "self": {
@@ -2736,6 +5366,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -2744,7 +5377,7 @@
       "bootstrap_seed": 1,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p1_kd_clean_mvp_seed2": {
+    "runs\\p1_kd_clean_mvp_seed2": {
       "run_id": "p1_kd_clean_mvp_seed2",
       "arms": {
         "self": {
@@ -2870,6 +5503,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -2878,7 +5514,7 @@
       "bootstrap_seed": 2,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p2_gpu_mvp_seed0": {
+    "runs\\p2_gpu_mvp_seed0": {
       "run_id": "p2_gpu_mvp_seed0",
       "arms": {
         "self": {
@@ -2926,6 +5562,9 @@
       "repair_vs_random": null,
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -2934,7 +5573,7 @@
       "bootstrap_seed": 0,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p2_gpu_mvp_seed0_delta_rand_audit": {
+    "runs\\p2_gpu_mvp_seed0_delta_rand_audit": {
       "run_id": "p2_gpu_mvp_seed0_delta_rand_audit",
       "arms": {
         "self": {
@@ -3002,6 +5641,9 @@
       },
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -3010,7 +5652,7 @@
       "bootstrap_seed": 0,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p2_gpu_mvp_seed1": {
+    "runs\\p2_gpu_mvp_seed1": {
       "run_id": "p2_gpu_mvp_seed1",
       "arms": {
         "self": {
@@ -3078,6 +5720,9 @@
       },
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
@@ -3086,7 +5731,7 @@
       "bootstrap_seed": 1,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     },
-    "runs/p2_gpu_mvp_seed2": {
+    "runs\\p2_gpu_mvp_seed2": {
       "run_id": "p2_gpu_mvp_seed2",
       "arms": {
         "self": {
@@ -3154,12 +5799,152 @@
       },
       "protocol": "v2.0",
       "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
       "cluster_bootstrap_convention": {
         "primary_cluster_unit": "template_family",
         "pair_level_sensitivity_reported": true,
         "min_clusters_for_inference": 24
       },
       "bootstrap_seed": 2,
+      "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
+    },
+    "runs\\v2_reference_p1": {
+      "run_id": "v2_reference_p1",
+      "arms": {
+        "self": {
+          "n": 360,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "template_family",
+          "n_clusters": 16,
+          "exploratory": true,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "identity": {
+          "n": 360,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "template_family",
+          "n_clusters": 16,
+          "exploratory": true,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "joint": {
+          "n": 360,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "template_family",
+          "n_clusters": 16,
+          "exploratory": true,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "k_only": {
+          "n": 360,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "template_family",
+          "n_clusters": 16,
+          "exploratory": true,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "v_only": {
+          "n": 360,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "template_family",
+          "n_clusters": 16,
+          "exploratory": true,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:mismatch": {
+          "n": 360,
+          "E_CF": "0.227 [0.160, 0.279]",
+          "E_CF_pair_level_sensitivity": "0.227 [0.203, 0.252]",
+          "cluster_unit": "template_family",
+          "n_clusters": 16,
+          "exploratory": true,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:random": {
+          "n": 360,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "template_family",
+          "n_clusters": 16,
+          "exploratory": true,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:zero": {
+          "n": 360,
+          "E_CF": "0.165 [0.117, 0.202]",
+          "E_CF_pair_level_sensitivity": "0.165 [0.148, 0.182]",
+          "cluster_unit": "template_family",
+          "n_clusters": 16,
+          "exploratory": true,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "control:correct": {
+          "n": 360,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "template_family",
+          "n_clusters": 16,
+          "exploratory": true,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        },
+        "new_joint": {
+          "n": 360,
+          "E_CF": "0.000 [0.000, 0.000]",
+          "E_CF_pair_level_sensitivity": "0.000 [0.000, 0.000]",
+          "cluster_unit": "template_family",
+          "n_clusters": 16,
+          "exploratory": true,
+          "protocol": "v2.0",
+          "stats_convention": "v2.3"
+        }
+      },
+      "primary_endpoint": {
+        "point": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "improved": false,
+        "cluster_unit": "template_family",
+        "n_clusters": 16,
+        "exploratory": true,
+        "pair_level_sensitivity": {
+          "point": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "note": "paired E_CF difference (new - baseline); primary cluster = template_family"
+      },
+      "repair_vs_random": null,
+      "protocol": "v2.0",
+      "stats_convention": "v2.3",
+      "sequence_scoring": false,
+      "sequence_readings": [],
+      "sequence_scoring_note": null,
+      "cluster_bootstrap_convention": {
+        "primary_cluster_unit": "template_family",
+        "pair_level_sensitivity_reported": true,
+        "min_clusters_for_inference": 24
+      },
+      "bootstrap_seed": 0,
       "bootstrap_seed_source": "run config (experiment_config.bootstrap_seed / seed)"
     }
   }

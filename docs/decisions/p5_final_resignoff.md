@@ -1,3 +1,5 @@
+> **STATUS: superseded** by `p5_full_candidate_resignoff.md` (2026-11-24), which explicitly replaced this sign-off. Historical record only; do not use as a submission authorization. See `docs/decisions/DECISION_LOG.md`.
+
 # P5 最终重新签off（V2.0 · TMLR · 2×2 后 · 终局）
 
 > 裁决人：PI / 课题组长。日期：2026-11-23。

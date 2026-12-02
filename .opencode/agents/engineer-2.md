@@ -1,6 +1,8 @@
 ---
 description: 工程师（并行实例 2）：分担 kd_only 强基线 seed 补跑与结果汇总，提速关键路径；权限与工程师一致，不改冻结判据
 mode: subagent
+model: opencode-go/qwen3.7-plus
+steps: 60
 permissions:
   - action: edit
     resource: "*"
