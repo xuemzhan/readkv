@@ -17,6 +17,9 @@
 | D7 | 2026-11-24 | `p5_full_candidate_resignoff.md` | 完整候选评分后 CONDITIONAL FINAL SIGN-OFF | **ACTIVE（最新签off）** |
 | D8 | 2026-11-23 | `final_project_closeout.md` | 项目收口、无遗留任务 | historical/superseded by D7、D9（计数与任务状态已过期） |
 | D9 | 2026-11-27 | `pi_directive_2026-11-27.md` | 真实 PI 8 项批复：v3 标初步；arXiv 稿 canonical；修摘要；STATUS 头注；中文署名统一；补 SQuAD；重跑 reports 产物；pinned 审计 | **ACTIVE（执行指令）** |
+| D10 | 2026-12-02 | `audit3_gpu_scope_ruling.md` | PI 批准 audit3 的 E1–E5 全范围；E4 本次不做（不新建密封集、不外部注册、无 confirmatory 主张）；运行前仍须 PI 冻结 v4.0 + 技术门 | superseded by D11（E4 范围已修订） |
+| D11 | 2026-12-02 | `audit3_gpu_scope_amendment_e4.md` | PI 追加：E4 纳入，完整范围 E1–E5 / G0–G6；ModelScope 为模型来源，E4 密封集仍须新建（不可直接用公开数据集）；confirmatory 取决于 PI 外部注册 | active |
+| D12 | 2026-12-02 | `audit3_e1_ruling.md` | E1 裁决：C2 中间态认定分解约束成立（C3 已证明置换注入）、C2 不作废、不按 D 停；R² 用逐层口径；授权进 E2（M0 复用 A11 须核验指纹，指纹不符则重跑不混算） | **ACTIVE（最新授权）** |
 
 ## 2. 当前有效约束（合并 D7 + D9）
 

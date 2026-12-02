@@ -1,16 +1,16 @@
 # ============================================================
-# GPU 实验协议草案（protocol-v4.0-draft）—— audit3 消融 / kd 机制 / 密封评测
-# 本文件为**提案草案，未冻结、未授权**；在 PI 书面批准并由 PI/指定人签署前，
-# 不得启动任何 GPU run。任何正式运行前必须把 status 改为 frozen 并填 frozen_on。
+# GPU 实验协议 v4.0（audit3 消融 / kd 机制 / 密封评测）
+# 状态：**已冻结（frozen）**，frozen_on=2026-12-02，frozen_by=real PI（scope approval D10 + D11, 2026-12-02; recorded via lab-lead orchestration）。
+# 冻结依据：docs/decisions/audit3_gpu_scope_ruling.md（D10）+ docs/decisions/audit3_gpu_scope_amendment_e4.md（D11，最新范围裁决）；冻结后不得改动任何判据/实验矩阵/阈值/预算，任何改动须新增版本号并说明理由。
 # 本文件不回写 v2.1–v2.9，也不改变已发表稿的冻结数字。
 # 配套说明：docs/audit/GPU_experiment_plan_audit2.md
 # ============================================================
 version: "4.0-draft"
-status: "proposed-draft"          # proposed-draft -> frozen（需 PI 签核）
-frozen: false
-frozen_on: null
-frozen_by: null
-decision_ref: []                  # 批准后填入 PI 裁决文件
+status: "frozen"                 # proposed-draft -> frozen（需 PI 签核）
+frozen: true
+frozen_on: "2026-12-02"
+frozen_by: "real PI (scope approval D10 + D11, 2026-12-02; recorded via lab-lead orchestration)"
+decision_ref: ["docs/decisions/audit3_gpu_scope_ruling.md", "docs/decisions/audit3_gpu_scope_amendment_e4.md"]   # 批准后填入 PI 裁决文件
 requires:
   - "PI written approval of the experiment scope (E1-E5 or a subset)"
   - "external registration only if E4 is claimed as confirmatory"

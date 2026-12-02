@@ -1,0 +1,30 @@
+{
+  "run_id": "audit3_C1_s0_smoke",
+  "files": [
+    {
+      "name": "config.json",
+      "sha256": "1ab741f5bf5713e182345adfdf53fc17232e4ab6869eba3514b01d7289645ab7",
+      "size": 10091
+    },
+    {
+      "name": "mapper_state.json",
+      "sha256": "26e6b676ccd3ec04bf3986eefdaaeb6bf2ddffcc268654cb2f8951f4f118ab96",
+      "size": 226
+    },
+    {
+      "name": "mapper_state.npz",
+      "sha256": "8b4387c8e2e0a3673ffa6453aab2d11d43101cdce9d0f9f68794d590d900bc95",
+      "size": 59288022
+    },
+    {
+      "name": "metrics.json",
+      "sha256": "2c693353a6a24693b8d62621b24796f8d67e6cfb568fc58f5f1e9af6f28b7d65",
+      "size": 219322
+    },
+    {
+      "name": "scores.jsonl",
+      "sha256": "0481027894d5dfc43c161eefb6a170cb35ea2f9601b49dc28fe22a376bc32b10",
+      "size": 11822
+    }
+  ]
+}
