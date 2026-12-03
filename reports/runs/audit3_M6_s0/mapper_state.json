@@ -1,0 +1,12 @@
+{
+  "mapper": "affine_per_head",
+  "lam": 0.001,
+  "affine": true,
+  "fullwidth": false,
+  "n_heads": 8,
+  "head_dim": 128,
+  "params": 7397376,
+  "fit_seconds": 2.946751117706299,
+  "control": "layer_perm",
+  "n_train_pairs": 120
+}

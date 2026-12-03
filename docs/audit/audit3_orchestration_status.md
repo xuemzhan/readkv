@@ -28,7 +28,7 @@
 |---|---|---|---|---|
 | G0 | PI + lab-lead | D11 范围授权；v4.0 冻结；指纹 | prereg status=frozen；decision_ref 含 D10/D11 | ✅ 完成：v4.0 已 frozen（frozen_on=2026-12-02，frozen_by 与头部均引用 D10+D11，decision_ref 含 D10/D11，判据正文逐字未动）；指纹待各 run config |
 | G1 | engineer | smoke + C1/C2/C3 | 技术门全过；C1 不过即 STOP | ✅ 7/7 格完成、产物齐全（lab-lead 独立核实 π/R²/lam/params/technical_gate）。C1 PASS；C2 三格 dual=0.45/0.35/0.3167 未达 0.30 地板；C3 三格 dual=0.8333、R²≈1.0 全过。**C3 在同置换下完全恢复→证明头置换确已注入**，中间态待 PI 综合判定；未进 E2 |
-| G2 | engineer | E2 的 M0–M6 + 分析表 | G1 通过；M5/M6 落地板；M0 指纹核验 | 🔄 PI D12 授权进 E2；M0 须先核验 A11 指纹（本机 5090/5.25.0 与归档不一致则不混算、重跑） |
+| G2 | engineer | E2 的 M0–M6 + 分析表 | G1 通过；M5/M6 落地板；M0 指纹核验 | 🔄 M0×3/M5×3(PASS)/M6×3 完成并重算；PI D13 解除 M6 STOP；**M1_s0 完整重算**：Joint dual=0.45[0.242,0.667] 落 0.30–0.60 中间档（非地板非恢复）、CV 选 λ=1.0、params 58.8M、cond max 7.74e13/over1e8≈35-37/56、R²med 0.983；**M1_s1/s2 链式串行中**。机械记录，分支判读待 PI |
 | G3 | engineer + scientist | E3 K1/K3/K4 | K3 先做归档分数 CPU 重分析 | 待 G2（或并行） |
 | G4 | engineer | E5 去泄漏表 | G1 缓存 dump 完成 | 待 G1（可并行） |
 | G5 | engineer + 数据工程师 | E4 密封集、manifest、dry run、6 格 | 数据验收门全过 + PI 外部注册 | 脚本实现中；注册待 PI |
@@ -60,3 +60,5 @@
 - 2026-12-02：G1 结果升级 PI（lab-lead 独立核实冻结产物）：**C1 PASS**（audit3_C1_s0：Joint dual 0.833≥Self 0.817−0.03、R²min 0.99999998/median 1.0、max|E_CF| 0.25≤0.5、240 forwards/2.27GiB/268s，technical_gate 全 true）；**C2 三置换 dual=0.45/0.35/0.3167 均 >0.30 地板**（π 为无不动点 derangement、train+eval 同置换、K/V 同换、teacher-only；per-head affine 在头置换下部分恢复、R²min 0.757–0.772）；**C3 p0** 后台超时转后台、目录未落盘、p1/p2 未跑。冻结判据仅定义"C2≤0.30 地板"与"C2 恢复到 C1 水平（≈0.83，头置换未注入）"，未覆盖 0.30<dual<C1 的中间态。所有 C1/C2 冻结产物已入账。lab-lead 不做科学裁决，暂停交 PI 定夺。
 - 2026-12-02：PI 裁决"先补齐 C3 再综合判定"。engineer 串行补跑 C3 p0/p1/p2 全部完成（各 ~18–20 min，linear_fw ~58.8M params，λ=1e-3 默认）：三格 Joint dual=0.8333、per-layer R²min≈0.9999986、max|E_CF|=0.25（与 C1 一致）；**C3 在同一 derangement 下完全恢复**。lab-lead 独立核实 C3 p0：π=[6,2,7,4,5,1,0,3] 与 C2 p0 相同、lam=1e-3、R²≈1.0、params 58777600、technical_gate 全 true；7 格产物齐全、manifest 校验通过。全 7 格 exploratory=true（8 族<24），机理控制不进主表。关键事实：C3 恢复 ⇒ 头置换确已注入（非"置换未注入"）；C2 per-head affine 部分恢复未到地板；linear_fw cond_over_1e8=56/56（SVD 回退、R²仍≈1.0）。待 PI 综合判定分支/是否进 E2。
 - 2026-12-02：PI 裁决 D12（docs/decisions/audit3_e1_ruling.md）：C2 中间态认定**分解约束成立**（C3 已证明置换注入）、C2 不作废、不按分支 D 停；R² 用**逐层**口径（逐输出维仅补充披露）；**授权进 E2（M0–M6）**，M0 复用 A11 须先核验指纹、不符则重跑不混算。裁决材料 docs/audit/audit3_e1_result_for_pi.md。
+- 2026-12-03：E2 第一批 M0×3/M5×3/M6×3 完成并重算；M5 STOP PASS（dual 0.2167/0.25/0.2333）；M6 s1 dual=0.3000 命中≥0.30 STOP。PI 裁决 D13（docs/decisions/audit3_m6_ruling.md）：认定 s1=0.3000 为边界现象（1/3 seed、CI[0.105,0.534]跨0、另两 seed<0.30），解除 STOP、授权 M1，边界如实披露、不改判据。裁决材料 docs/audit/audit3_e2_batch1_m6_stop.md。
+- 2026-12-03：M1_s0（linear_fw λ=cv）完整重算：Joint dual=0.45[0.242,0.667]、Self 0.8167、L+36.7pp、E_CF 5.725、R²med 0.983/min 0.930、params 58,777,600、CV 选 λ=1.0（网格最大）、cond min≈3.6e5/max≈7.7e13、cond_over_1e8≈35/56（SVD 回退）、solvers={gram,svd}。**dual 落 0.30–0.60 中间档**——按冻结规则"不判族失败、仅描述性"，不满足分支 B 的≥0.60 恢复条件；lab-lead 只机械记录、不判分支、不写论文。M1_s1/s2 后台链串行中。

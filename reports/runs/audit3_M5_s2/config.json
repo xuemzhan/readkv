@@ -1,0 +1,351 @@
+{
+  "run_id": "audit3_M5_s2",
+  "protocol_version": "4.0-draft",
+  "git_hash": "5c0d9ab",
+  "created_at": "2026-12-03T00:02:15+00:00",
+  "seed": 2,
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "kernel": "sdpa",
+  "zero_re_prefill": true,
+  "experiment_config": {
+    "protocol_version": "4.0-draft",
+    "criteria_source": "configs/prereg/gpu_followup_v4.0.yaml (frozen; read-only)",
+    "stage": "audit3_ablate_mapper",
+    "backend": "gpu",
+    "teacher": "/root/.cache/modelscope/models/Qwen--Qwen3-1.7B/snapshots/master",
+    "student": "/root/.cache/modelscope/models/Qwen--Qwen3-0.6B/snapshots/master",
+    "train": "data/audit_2x2/fixed/train_seed2.jsonl",
+    "val": "data/audit_2x2/fixed/val_seed2.jsonl",
+    "train_sha256": "53258777ab214fb9226b85389673672c9c4b1b17c8cb9d07cf1a97beddcf3e6e",
+    "val_sha256": "5633a8bf052f33c44ec694704baef64c96898a1548fc313abc2fb537a5e5b475",
+    "dtype": "bfloat16",
+    "kernel": "sdpa",
+    "zero_re_prefill": true,
+    "control": "shuffled_target",
+    "mapper": "affine_per_head",
+    "lam_requested": "1e-3",
+    "seed": 2,
+    "n_train_requested": null,
+    "drop_overlap": {
+      "mode": "none",
+      "n_train_in": 120,
+      "n_drop_query": 0,
+      "n_drop_doc": 0,
+      "n_drop_entity": 0,
+      "n_drop_union": 0,
+      "n_train_out": 120
+    },
+    "head_perm_seed": 0,
+    "smoke": false,
+    "lam_effective": 0.001,
+    "lam_cv": {
+      "selected_lam": 1.0,
+      "cv_scores": [
+        {
+          "lam": 1e-05,
+          "cv_sse": 15428542237.0
+        },
+        {
+          "lam": 0.0001,
+          "cv_sse": 14907164839.451172
+        },
+        {
+          "lam": 0.001,
+          "cv_sse": 12174942166.108398
+        },
+        {
+          "lam": 0.01,
+          "cv_sse": 6552893979.705078
+        },
+        {
+          "lam": 0.1,
+          "cv_sse": 2987909624.861328
+        },
+        {
+          "lam": 1.0,
+          "cv_sse": 2578466316.1777344
+        }
+      ],
+      "n_folds": 5,
+      "n_families": 16,
+      "grouping": "template_family",
+      "selection_metric": "heldout_reconstruction_sse",
+      "n_docs": 240
+    },
+    "n_train_pairs": 120,
+    "n_train_before_subsample": 120,
+    "n_train_full": 120,
+    "n_val": 60,
+    "drop_overlap_mode": "none",
+    "sample_insufficient": false,
+    "head_perm": null,
+    "layer_perm": null,
+    "target_mode": "row_shuffle",
+    "params": 7397376,
+    "fit_seconds": 5.9926252365112305,
+    "fit_info": {
+      "lam_cv": {
+        "selected_lam": 1.0,
+        "cv_scores": [
+          {
+            "lam": 1e-05,
+            "cv_sse": 15428542237.0
+          },
+          {
+            "lam": 0.0001,
+            "cv_sse": 14907164839.451172
+          },
+          {
+            "lam": 0.001,
+            "cv_sse": 12174942166.108398
+          },
+          {
+            "lam": 0.01,
+            "cv_sse": 6552893979.705078
+          },
+          {
+            "lam": 0.1,
+            "cv_sse": 2987909624.861328
+          },
+          {
+            "lam": 1.0,
+            "cv_sse": 2578466316.1777344
+          }
+        ],
+        "n_folds": 5,
+        "n_families": 16,
+        "grouping": "template_family",
+        "selection_metric": "heldout_reconstruction_sse",
+        "n_docs": 240
+      },
+      "lam": 0.001,
+      "params": 7397376,
+      "fit_seconds": 5.9926252365112305,
+      "lam_effective": 0.001,
+      "n_docs": 240,
+      "n_train_pairs": 120,
+      "target_mode": "row_shuffle"
+    },
+    "reconstruction_r2": {
+      "per_layer": {
+        "0": {
+          "K": 0.02416985586849002,
+          "K_min": 0.01541758559344053,
+          "V": 0.023037051481803072,
+          "V_min": 0.015289009643228213
+        },
+        "1": {
+          "K": 0.02322083081804266,
+          "K_min": 0.01564608267576406,
+          "V": 0.022970886815002145,
+          "V_min": 0.015708774391391733
+        },
+        "2": {
+          "K": 0.023303035686446427,
+          "K_min": 0.016436417116006075,
+          "V": 0.023464886537034546,
+          "V_min": 0.015194809969752865
+        },
+        "3": {
+          "K": 0.021980687764934115,
+          "K_min": 0.014564380377688813,
+          "V": 0.02307035933746926,
+          "V_min": 0.014806957150409583
+        },
+        "4": {
+          "K": 0.02326895159046899,
+          "K_min": 0.014549288697236373,
+          "V": 0.0234365353388144,
+          "V_min": 0.015839719303819
+        },
+        "5": {
+          "K": 0.022649870954018103,
+          "K_min": 0.01574709838318522,
+          "V": 0.022886014195020787,
+          "V_min": 0.015107183647323996
+        },
+        "6": {
+          "K": 0.02261842387946056,
+          "K_min": 0.013957593100900167,
+          "V": 0.022905841406736238,
+          "V_min": 0.014269232467327364
+        },
+        "7": {
+          "K": 0.021990236047493117,
+          "K_min": 0.014187248642206218,
+          "V": 0.02273306344587539,
+          "V_min": 0.015613491792064949
+        },
+        "8": {
+          "K": 0.022704323981655894,
+          "K_min": 0.013946614336137975,
+          "V": 0.021964363007813015,
+          "V_min": 0.013560337621790208
+        },
+        "9": {
+          "K": 0.0223496684687709,
+          "K_min": 0.014789509496189956,
+          "V": 0.023297106760595432,
+          "V_min": 0.014576817994048752
+        },
+        "10": {
+          "K": 0.023314247242853026,
+          "K_min": 0.013799614105122648,
+          "V": 0.022399901054203752,
+          "V_min": 0.013239342018862787
+        },
+        "11": {
+          "K": 0.02236830359935621,
+          "K_min": 0.015060526848265865,
+          "V": 0.02225237384227302,
+          "V_min": 0.014756366283096622
+        },
+        "12": {
+          "K": 0.022683948649031727,
+          "K_min": 0.015177743178507286,
+          "V": 0.02201616341153456,
+          "V_min": 0.015360388361277733
+        },
+        "13": {
+          "K": 0.022230258925206303,
+          "K_min": 0.014197121891186937,
+          "V": 0.021337092924570367,
+          "V_min": 0.013886727229383888
+        },
+        "14": {
+          "K": 0.02258588555084784,
+          "K_min": 0.01540807507633235,
+          "V": 0.022296346407047807,
+          "V_min": 0.013799094385287702
+        },
+        "15": {
+          "K": 0.022092287502794072,
+          "K_min": 0.01483430336156788,
+          "V": 0.0227279764028519,
+          "V_min": 0.014688182741073641
+        },
+        "16": {
+          "K": 0.02290815556654152,
+          "K_min": 0.0158410378602708,
+          "V": 0.022973934926938056,
+          "V_min": 0.014848471350179637
+        },
+        "17": {
+          "K": 0.02246393389842577,
+          "K_min": 0.015073339615603643,
+          "V": 0.023054056953871305,
+          "V_min": 0.015520240930235185
+        },
+        "18": {
+          "K": 0.02231371857702047,
+          "K_min": 0.014966363391277326,
+          "V": 0.022789419716117087,
+          "V_min": 0.01412341990101662
+        },
+        "19": {
+          "K": 0.022581203576111764,
+          "K_min": 0.015255488250951688,
+          "V": 0.022771721024626823,
+          "V_min": 0.015374998247163485
+        },
+        "20": {
+          "K": 0.022777485504876238,
+          "K_min": 0.015581925570800181,
+          "V": 0.022328297044157452,
+          "V_min": 0.015189252392902475
+        },
+        "21": {
+          "K": 0.02265387296364385,
+          "K_min": 0.014010049759427767,
+          "V": 0.022461715147807315,
+          "V_min": 0.01505389099799348
+        },
+        "22": {
+          "K": 0.022630570259996707,
+          "K_min": 0.015106080108452935,
+          "V": 0.022254369721639022,
+          "V_min": 0.014914470490317466
+        },
+        "23": {
+          "K": 0.02256729483395825,
+          "K_min": 0.01465906496641567,
+          "V": 0.022353970553697866,
+          "V_min": 0.01588833810439072
+        },
+        "24": {
+          "K": 0.022523038887735936,
+          "K_min": 0.015656923171875836,
+          "V": 0.0234313058748869,
+          "V_min": 0.016199218674951887
+        },
+        "25": {
+          "K": 0.02235638383387567,
+          "K_min": 0.015054668126645354,
+          "V": 0.02281646905758139,
+          "V_min": 0.013843114362429465
+        },
+        "26": {
+          "K": 0.0221603018241876,
+          "K_min": 0.012692937078552347,
+          "V": 0.02297909439319562,
+          "V_min": 0.015249756595007491
+        },
+        "27": {
+          "K": 0.02317309859165706,
+          "K_min": 0.013250515199196733,
+          "V": 0.02236817859756496,
+          "V_min": 0.015274489099090016
+        }
+      },
+      "median_r2": 0.022651871958830977,
+      "min_r2": 0.021337092924570367,
+      "n_channels_counted": 56,
+      "median_r2_per_output_dim": 0.02267694212011656,
+      "min_r2_per_output_dim": 0.012692937078552347
+    },
+    "teacher_sha256": "1a645cd8e67b7392dfd3c97075c574f15e78c956f41f8c79052023d6f48199f0",
+    "student_sha256": "4bb6e0274e470c8857724b3966cf1fd592ad04c5e636ba963b4228d0e67485a0",
+    "tokenizer_sha256": {
+      "teacher": "1a645cd8e67b7392dfd3c97075c574f15e78c956f41f8c79052023d6f48199f0",
+      "student": "4bb6e0274e470c8857724b3966cf1fd592ad04c5e636ba963b4228d0e67485a0"
+    },
+    "data_manifest_sha256": {
+      "train": "53258777ab214fb9226b85389673672c9c4b1b17c8cb9d07cf1a97beddcf3e6e",
+      "val": "5633a8bf052f33c44ec694704baef64c96898a1548fc313abc2fb537a5e5b475"
+    },
+    "n_layers": 28,
+    "n_kv_heads": 8,
+    "head_dim": 128,
+    "layer_map": {
+      "kind": "identity",
+      "n_student_layers": 28,
+      "n_teacher_layers": 28,
+      "offset": 0,
+      "permutation": null
+    },
+    "scoring": "first_token",
+    "tau": 1.0,
+    "self_threshold": 0.1,
+    "n_resamples": 10000,
+    "smoke_n_val": 6,
+    "non_authoritative": false,
+    "score_state": null,
+    "dump_caches": null,
+    "fit_from_cache": null,
+    "sample_order_audit": "sequential; no shuffling of val; self prefill + injected prefill separate; candidate order as in data (v2.1 swap_candidates retained)",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.25.0",
+    "cuda_available": true,
+    "cuda_version": "13.2",
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "cuda_driver": "580.142",
+    "git_commit": "5c0d9ab3a250a7a0af0032935044859d6de64ba0"
+  },
+  "metadata": {
+    "stage": "audit3_ablate_mapper",
+    "backend": "gpu",
+    "non_authoritative": false,
+    "protocol_version": "4.0-draft"
+  }
+}

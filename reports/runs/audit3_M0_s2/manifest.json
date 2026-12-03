@@ -1,0 +1,30 @@
+{
+  "run_id": "audit3_M0_s2",
+  "files": [
+    {
+      "name": "config.json",
+      "sha256": "fe8ac45562919a4a5d4af799f10b45c6516851c0f396b58e62f02dc7bef12879",
+      "size": 10140
+    },
+    {
+      "name": "mapper_state.json",
+      "sha256": "dce506ca657792055f57cb4abe6ffc7e38f2609d79710a8ca56e5672c285fb7d",
+      "size": 226
+    },
+    {
+      "name": "mapper_state.npz",
+      "sha256": "3e8b2f2bcbff9f89083095ed366edd8ac592b230a5676943da3ed8aee18c3086",
+      "size": 59288022
+    },
+    {
+      "name": "metrics.json",
+      "sha256": "cdec9f07f59f015d25844e67ae6680ab505130ff94725918dfcf987b4bbfd06a",
+      "size": 215967
+    },
+    {
+      "name": "scores.jsonl",
+      "sha256": "fc9023e1f9890514fe8cc7d06882bb8aa7ae137cb09a380dc90e75e18e9778f8",
+      "size": 118269
+    }
+  ]
+}
