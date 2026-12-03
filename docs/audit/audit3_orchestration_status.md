@@ -28,11 +28,23 @@
 |---|---|---|---|---|
 | G0 | PI + lab-lead | D11 范围授权；v4.0 冻结；指纹 | prereg status=frozen；decision_ref 含 D10/D11 | ✅ 完成：v4.0 已 frozen（frozen_on=2026-12-02，frozen_by 与头部均引用 D10+D11，decision_ref 含 D10/D11，判据正文逐字未动）；指纹待各 run config |
 | G1 | engineer | smoke + C1/C2/C3 | 技术门全过；C1 不过即 STOP | ✅ 7/7 格完成、产物齐全（lab-lead 独立核实 π/R²/lam/params/technical_gate）。C1 PASS；C2 三格 dual=0.45/0.35/0.3167 未达 0.30 地板；C3 三格 dual=0.8333、R²≈1.0 全过。**C3 在同置换下完全恢复→证明头置换确已注入**，中间态待 PI 综合判定；未进 E2 |
-| G2 | engineer | E2 的 M0–M6 + 分析表 | G1 通过；M5/M6 落地板；M0 指纹核验 | ✅ 第一批 12 格完成；🔄 第二批 M2/M3/M4 进行中（PI D14 授权，统一判分支）；M3 拟合可 CPU、GPU 只评分 |
-| G3 | engineer + scientist | E3 K1/K3/K4 | K3 先做归档分数 CPU 重分析 | 待 G2（或并行） |
-| G4 | engineer | E5 去泄漏表 | G1 缓存 dump 完成 | 待 G1（可并行） |
-| G5 | engineer + 数据工程师 | E4 密封集、manifest、dry run、6 格 | 数据验收门全过 + PI 外部注册 | 脚本实现中；注册待 PI |
-| G6 | 写作者 + 审稿人 + PI | CPU 统计、表图、论文按分支改写 | 跨模型审稿 + 人类 PI 签off | 待全部结果 |
+| G2 | engineer | E2 的 M0–M6 + 分析表 | G1 通过；M5/M6 落地板；M0 指纹核验 | ✅ **E2 全矩阵齐**（第一批 12 + M2×3 + M3×15 + M4×6）。M2 ridge 无截距 dual 0.667/0.65/0.517（seed0/1 达≥0.60）；M3 触发"调参解释部分失败"；M4 seed2 触发"数据受限"(+8.33pp)。待 PI 统一判分支 |
+
+> ⚠️ 恢复说明（2026-12-03）：engineer 在 M4 会话结束时按"不改 docs/**"纪律对曾处于 modified 的本文件执行了 `git checkout --`，还原到它启动 M4 前的快照；本文件当前状态由 lab-lead 重新补齐。所有 run 产物未受影响。此事件已如实记录，无需追责。
+| G3 | engineer + scientist | E3 K1/K3/K4 | K3 先做归档分数 CPU 重分析 | ✅ 完成：K1 三格 GPU（scratch 实现，config.note 披露）kd wrong-doc dual 0.167/0.25/0.20（≤0.30→内容特异，CI 上界>0.30 如实记）；K3 归档重分析 kd−affine +48.2/+22.7/+34.6pp（CI 排除0，≥20pp→非骨架记忆，preliminary、16族 exploratory）；K2 复用 audit2 1.1；K4 seen-S 缺字段如实报告（未伪造）。产物 reports/audit3_e3_summary.json |
+| G4 | engineer | E5 去泄漏表 | G1 缓存 dump 完成 | ✅ V0 前置 PASS（完美复现 A00 dual 0.667/0.65/0.617、L +1.7/−5.0/+3.3pp）、V1/V2×3 完成；**V3/V4 训练对=0（legacy 候选实体全域重叠）无法拟合，按 prereg 样本不足只描述、不进主判定、结论保持"未识别"**；lab-lead 核实 9 格产物齐全 |
+| G5 | engineer + 数据工程师 | E4 密封集、manifest、dry run、6 格 | 数据验收门全过 + PI 外部注册 | ✅ 数据准备完成：data/sealed/v3 生成（24族/240对/seed2027），验收门 5 PASS + gate5 dry run 待评测前，manifest sha256=23fdf2c5…、prereg v4.0 sha256=ee99e4ff…；注册填充稿 docs/audit/e4_preregistration_draft.md 已回填实测值。⏳ 待 PI 外部注册（唯一卡点） |
+| G6 | 写作者 + 审稿人 + PI | CPU 统计、表图、论文按分支改写 | 跨模型审稿 + 人类 PI 签off | 🔄 统一分析已产出 reports/audit3_reanalysis.json（脚本 exit 0，schema 0 问题，verify=SKELETON_NO_CLAIMS）；**存在未决不一致，见下，未解决前不得写入论文** |
+
+**G6 未决不一致（2026-12-03，lab-lead 记录，待 PI/工程师裁定）**
+1. **K1 口径**：脚本 `_kd_arm` 把 self 行也纳入 kd 组，K1 dual 为 0.492/0.575/0.500（n=120）；仅 kd_wrong_doc 臂为 0.167/0.250/0.200（n=60）。与 reports/audit3_e3_summary.json 及 docs 的 K1 数字不一致。需脚本口径裁决，不得择一。
+2. **M0 来源**：分析脚本 M0 复用 audit_2x2_A11（dual 0.417/0.283/0.383），而本轮新跑的 audit3_M0_s0/1/2（dual 0.417/0.417/0.400）未进入统一表。两者需并列说明或由 PI 裁定口径。
+3. **M3 λ=1e-3 缺格**：统一表 λ=1e-3 三 seed 为 null（M0 属另一来源），需补口径，否则 λ 曲线缺基线点。
+4. **K3/K4、E5 V3/V4**：脚本无产物输入，全部 null/待注册，已如实标注，不是报错。
+5. **E5 口径**：脚本 n_train_families_actual=null，drop 计数原样带出，与 docs 描述有出入，需对齐后再写。
+6. **E4**：占位待注册，未运行。
+
+以上任何一项都改变数字或结论口径，所以不替您择一，待 PI 决定后再由工程师修脚本并重跑 G6。
 
 ## 4. 问题升级路径（技术问题就地解决）
 
@@ -63,3 +75,8 @@
 - 2026-12-03：E2 第一批 M0×3/M5×3/M6×3 完成并重算；M5 STOP PASS（dual 0.2167/0.25/0.2333）；M6 s1 dual=0.3000 命中≥0.30 STOP。PI 裁决 D13（docs/decisions/audit3_m6_ruling.md）：认定 s1=0.3000 为边界现象（1/3 seed、CI[0.105,0.534]跨0、另两 seed<0.30），解除 STOP、授权 M1，边界如实披露、不改判据。裁决材料 docs/audit/audit3_e2_batch1_m6_stop.md。
 - 2026-12-03：M1_s0（linear_fw λ=cv）完整重算：Joint dual=0.45[0.242,0.667]、Self 0.8167、L+36.7pp、E_CF 5.725、R²med 0.983/min 0.930、params 58,777,600、CV 选 λ=1.0（网格最大）、cond min≈3.6e5/max≈7.7e13、cond_over_1e8≈35/56（SVD 回退）、solvers={gram,svd}。**dual 落 0.30–0.60 中间档**——按冻结规则"不判族失败、仅描述性"，不满足分支 B 的≥0.60 恢复条件；lab-lead 只机械记录、不判分支、不写论文。M1_s1/s2 后台链串行中。
 - 2026-12-03：E2 第一批全部完成（12 格，lab-lead 核实产物齐全）。M1×3 dual=0.45/0.50/0.5333（全 0.30–0.60 中间档，CI 均跨 0 下界>0.24）、L+26.7…+40.0pp、R²~0.98、CV 各格选 λ=1.0、params 58.8M、cond>1e8 约 35-36/56/SVD 回退。STOP 门：M5 PASS、M6 曾触发经 D13 解除、M1 无 STOP 规则。**关键事实**：全宽 linear_fw 在真实 1.7B→0.6B 上重构 R²≈0.98 高，但行为 dual 仅 0.45–0.53（未达≥0.60 恢复、也未到≤0.30 地板），与 M0 affine（0.40–0.42）同量级——不满足分支 B 恢复条件。lab-lead 不判分支、不写论文，交 PI + 审稿人。
+- 2026-12-03：E2 第二批完成（PI D14 授权）。**M2 ridge_per_head 无截距**（λcv=1.0）dual=0.667/0.650/0.517（seed0/1 达≥0.60 恢复档、seed2 中间档），R²≈0.825，与 M1 全宽/M0 affine 对照——**无截距 ridge 的 dual 明显高于 affine/全宽**。**M3 λ 扫描**（affine 6 档×3seed，λ=1e-3 复用 M0）：CV λ=1.0 三 seed 一致，oracle λ 逐 seed 不同（0.01/1/0.1，诊断）；**机械触发"调参解释部分失败"**——seed0 λ=1e-2/1e-1/1（+18.3/+11.7/+15.0pp CI排除0）、seed1 λ=1（+20.0pp CI排除0）。lab-lead 核实 M2_s0 产物齐全。
+- 2026-12-03：E2 第三批 M4×6 完成（校准规模 30/60，120 复用 M0）。规模曲线 n30→60→120 dual：seed0 0.633→0.483→0.417、seed1 0.600→0.400→0.417、seed2 0.483→0.317→0.400（n30 三 seed 均最高、非单调）；**机械触发"数据受限"**仅 seed2（60→120 +8.33pp≥5pp，paired CI 跨0），seed0/1 未触发。**E2 全矩阵（M0–M6）已齐**。engineer 因"不改 docs"纪律对曾被外部修改的本台账执行 git checkout 还原到其启动前快照，lab-lead 已重新补齐（run 产物未受影响）。下一步：E2 全表交 PI 统一判分支（B 分解约束 / C 调参 / A 族失败的张力），再推进 E3/E5/E4/G6。
+- 2026-12-03：PI D15 裁决（docs/decisions/audit3_e2_final_ruling.md）：分解+调参共同约束，进 E3/E5 补证，不走分支 A；E3/E5 出齐后 PI+审稿人定稿。
+- 2026-12-03：E4 准备完成（不阻塞 E3）。data-engineer 生成 data/sealed/v3（24族×10对=240对，seed2027，未改 data/ 既有文件）；验收门 5 PASS（骨架/逐字/实体零重叠、候选互异+gold 100%规则自检、每族10对/24族、manifest哈希）+ gate5 dry run 待评测前（需GPU）+ gate6 只读由保管者设。manifest sha256=23fdf2c5eec3…，prereg v4.0 sha256=ee99e4ff12b0…。注册填充稿 docs/audit/e4_preregistration_draft.md 已回填实测哈希与 AsPredicted 8 字段/OSF 附加项。E4 唯一卡点=PI 外部注册（OSF/AsPredicted），注册后按"先注册→dry run→一次评测"顺序执行。PI D16：E5 接受现状、实现差异记录报告局限。
+- 2026-12-03：E5 完成（9 格产物齐全，lab-lead 核实）。**V0 legacy_all 前置核验 PASS**——完美复现 A00（dual 0.6667/0.65/0.6167、L +1.667/−5.0/+3.333pp，Δ=0）；V1 drop_query（dual 0.70/0.583/0.65，s2 n_out=27<30 标样本不足）、V2 drop_doc（dual≈V0，n_out 117–119）完成。**V3 drop_entity / V4 drop_all 训练对=0（legacy 候选实体全域重叠、n_drop_entity=120）无法拟合**，按 prereg 样本不足只描述、不进主判定，E5 结论保持"未识别"；未伪造数字、未改 drop 匹配实现。实现差异上报 PI：n_train_out=0 时 build_calibration 抛 ValueError 早于写 cell，是否改为输出空 sample_insufficient cell 属规格问题，待 PI（不影响主判定，样本数由 CPU drop_overlap 给出）。

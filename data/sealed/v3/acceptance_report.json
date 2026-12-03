@@ -1,0 +1,27 @@
+{
+  "skeleton_intersection_empty": true,
+  "skeleton_intersection_detail": [],
+  "verbatim_doc_overlap_empty": true,
+  "query_overlap_empty": true,
+  "entity_overlap_empty": true,
+  "entity_overlap_detail": [],
+  "candidate_distinctness": true,
+  "gold_audit": {
+    "n_pairs": 240,
+    "n_problems": 0,
+    "problems": [],
+    "passed": true
+  },
+  "n_pairs_per_structure_min": 10,
+  "n_pairs_per_structure_ok": true,
+  "n_structures": 24,
+  "n_structures_ok": true,
+  "n_families_equals_structures": true,
+  "new_entity_pools": true,
+  "evaluator_dry_run": {
+    "status": "NOT_RUN",
+    "note": "evaluator dry run on public practice set; requires GPU + model; not executed in implementation-prep task; not part of result.",
+    "n_practice_pairs": 0
+  },
+  "all_mandatory_pass": true
+}

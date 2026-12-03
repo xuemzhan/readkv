@@ -1,0 +1,54 @@
+{
+  "task": "E4 sealed eval set generation (PI D11 authorized; docs/audit/GPU_experiment_plan_audit2.md §4 E4 + prereg v4.0 E4 acceptance_gate, frozen 2026-12-02 D10+D11)",
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m scripts.build_sealed_set --out data/sealed/v3 --structures 24 --pairs-per-structure 10 --seed 2027",
+  "cpu_only": true,
+  "no_gpu": true,
+  "no_evaluation_run": true,
+  "no_scientific_judgment": true,
+  "generation_success": true,
+  "out_dir": "data/sealed/v3",
+  "existing_data_unmodified": true,
+  "cf_pairs_v2_1_unmodified": true,
+  "version_tag": "cf_pairs_sealed_v3",
+  "name": "cf_pairs_sealed_v3",
+  "seed": 2027,
+  "n_structures": 24,
+  "n_families": 24,
+  "family_prefix": "X-SEALED",
+  "pairs_per_structure_min": 10,
+  "n_pairs": 240,
+  "n_pairs_total": 240,
+  "n_pairs_total_requirement": ">=240",
+  "slice_id": "F1",
+  "must_flip": true,
+  "split": "test",
+  "registration_data_hashes_to_lock": {
+    "manifest_json_sha256": "23fdf2c5eec35aac1072406cd2b3eeb9259e4db0b4a46531929347367600bd53",
+    "cf_pairs_sealed_v3_jsonl_sha256": "14e56b7f59f23adb40947b8047ee44f237fd2f9b55e18968066f402967225574",
+    "acceptance_report_json_sha256": "63cc893e5c1623e73035584da3a2b92cd8f713a4a65fa8f3b9d2f15251552e4b",
+    "n_per_sample_sha256_in_manifest": 240,
+    "per_sample_sha256_recomputed_match": true
+  },
+  "file_sha256_inventory": [
+    {"path": "data/sealed/v3/acceptance_report.json", "sha256": "63cc893e5c1623e73035584da3a2b92cd8f713a4a65fa8f3b9d2f15251552e4b"},
+    {"path": "data/sealed/v3/cf_pairs_sealed_v3.jsonl", "sha256": "14e56b7f59f23adb40947b8047ee44f237fd2f9b55e18968066f402967225574"},
+    {"path": "data/sealed/v3/manifest.json", "sha256": "23fdf2c5eec35aac1072406cd2b3eeb9259e4db0b4a46531929347367600bd53"}
+  ],
+  "acceptance_gate_6_items": {
+    "1_skeleton_intersection_with_v21_S_U_empty": {"status": "PASS", "detail": [], "independently_reverified": true, "v21_base_structures": 32, "note": "skeleton-hash + base_structure-name intersection empty; sealed families X-SEALED-*; no S-*/U-*"},
+    "2_verbatim_doc_query_candidate_entity_overlap_with_v21_empty": {"status": "PASS", "verbatim_doc_overlap": 0, "query_overlap": 0, "candidate_entity_overlap": 0, "independently_reverified": true, "v21_corpus_records": 1600, "v21_entity_pool": 320, "sealed_candidate_entities": 400, "all_sealed_only": true},
+    "3_candidate_distinctness_gold_100pct_audit": {"status": "PASS", "n_pairs": 240, "n_problems": 0, "problems": [], "candidate_distinctness": true, "correct_A_B_valid": true, "context_A_neq_context_B": true, "must_flip_consistent": true, "independently_reverified": true, "note": "script audit_gold hook; prereg also asks 100% human/rule audit; no scientific judgment made here"},
+    "4_min10_per_structure_24_structures_24_families": {"status": "PASS", "n_pairs_per_structure_min": 10, "every_family_exactly_10": true, "n_structures": 24, "n_families": 24, "n_families_equals_structures": true},
+    "5_evaluator_dry_run_public_practice_set": {"status": "PENDING_DRY_RUN", "script_status": "NOT_RUN", "note": "hook left empty; requires GPU + model; not executed in this CPU-only task; not part of result; 待 dry run", "n_practice_pairs": 0},
+    "6_manifest_per_sample_sha256_file_sha256_readonly": {"status": "PASS_MANIFEST_PART", "per_sample_sha256_in_manifest": 240, "per_sample_recomputed_match": true, "file_sha256_in_manifest": true, "file_sha256_recomputed_match": true, "readonly_recommended": true, "readonly_bit_set_by": "custodian (script does NOT set read-only; 由保管者设，记录即可)", "readonly_bit_set": false}
+  },
+  "all_mandatory_pass_script": true,
+  "frozen_prereg_locked_hash": {
+    "path": "configs/prereg/gpu_followup_v4.0.yaml",
+    "sha256": "ee99e4ff12b02d4a4d50976c5927063c8f22b7cda4d2c0bb6f8f242ada161b34",
+    "read_only_not_modified": true,
+    "note": "E4 registration fill-in (docs/audit/e4_preregistration_draft.md) needs this file hash locked"
+  },
+  "anomalies": [],
+  "notes": "No skeleton-overlap self-check failure; no data modification; mock data not used; no scientific claim. Custodian must be a non-participant; external registration (OSF/AsPredicted) by PI before evaluation, else exploratory only; single look; evaluation directory read-only to be set by custodian."
+}

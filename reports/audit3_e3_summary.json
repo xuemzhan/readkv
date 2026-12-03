@@ -1,0 +1,338 @@
+{
+  "task": "audit3 E3 kd content vs template (PI D15; docs/decisions/audit3_e2_final_ruling.md; v4.0 E3)",
+  "protocol_version": "4.0-draft",
+  "criteria_source": "configs/prereg/gpu_followup_v4.0.yaml (frozen; read-only; not modified)",
+  "no_branch_judgment": true,
+  "no_paper": true,
+  "no_scientific_verdict": true,
+  "mechanical_record_only": true,
+  "no_repo_modification_besides_outputs": true,
+  "constraints_check": {
+    "configs_prereg_modified": false,
+    "data_modified": false,
+    "docs_modified": false,
+    "history_runs_modified": false,
+    "criteria_seed_lambda_threshold_changed": false,
+    "numbers_recomputed_from_frozen_artifacts_not_hand_edited": true,
+    "mock_used_as_evidence": false,
+    "no_test_tuning": true,
+    "no_unlocked_test_raw_read_for_tuning": true,
+    "k3_k4_use_archived_scores_only": true
+  },
+  "statistics": {
+    "n_resamples": 10000,
+    "ci": 0.95,
+    "cluster": "template_family",
+    "per_seed_not_pooled": true,
+    "exploratory": true,
+    "scoring": "first_token",
+    "dtype": "bfloat16",
+    "kernel": "sdpa",
+    "zero_re_prefill": true,
+    "protocol": "4.0-draft"
+  },
+  "K1_kd_wrong_doc": {
+    "status": "DONE",
+    "cells": 3,
+    "grid": "audit3_K1_s{0,1,2}",
+    "mapper": "kd_only",
+    "implementation": "scratch /tmp/opencode/e3/k1_wrong_doc.py; NO existing CLI --wrong-doc; no repo file modified; disclosed in config.note",
+    "mapping": "kd_only trained on fixed train; eval swaps mapped cache with CYCLIC NEXT PAIR (i+1)%N; BOTH sides swapped; kd mapped cache",
+    "frozen": {
+      "kd_epochs": 8,
+      "kd_lr": 0.001,
+      "n_train": 120,
+      "n_train_pairs_source": "data/audit_2x2/fixed/train_seed{S}.jsonl",
+      "eval": "data/audit_2x2/fixed/val_seed{S}.jsonl (NOT test)",
+      "train_val_fixed": true,
+      "dtype": "bfloat16",
+      "kernel": "sdpa",
+      "zero_re_prefill": true,
+      "scoring": "first_token",
+      "teacher": "Qwen3-1.7B",
+      "student": "Qwen3-0.6B",
+      "layer_map": "identity 28->28"
+    },
+    "eval_split": "val (NOT test; no unlocked test raw read; no tuning)",
+    "exploratory": true,
+    "schema": "39 frozen fields; verified no missing schema fields",
+    "per_seed": [
+      {
+        "seed": 0,
+        "run_id": "audit3_K1_s0",
+        "n": 60,
+        "n_families": 8,
+        "kd_wrong_doc_dual": {
+          "point": 0.166667,
+          "ci95_family": [
+            0.0,
+            0.413793
+          ]
+        },
+        "kd_wrong_doc_E_CF": {
+          "point": 8.83573,
+          "ci95_family": [
+            4.972987,
+            12.24954
+          ]
+        },
+        "d_A": 0.5,
+        "d_B": 0.516667,
+        "sign_agreement": 0.355556,
+        "coverage": 0.866667,
+        "self_dual_reference": 0.816667,
+        "k1_mechanical_check": "kd_dual<=0.30 -> content_specific"
+      },
+      {
+        "seed": 1,
+        "run_id": "audit3_K1_s1",
+        "n": 60,
+        "n_families": 8,
+        "kd_wrong_doc_dual": {
+          "point": 0.25,
+          "ci95_family": [
+            0.098361,
+            0.474576
+          ]
+        },
+        "kd_wrong_doc_E_CF": {
+          "point": 9.158789,
+          "ci95_family": [
+            5.08038,
+            12.817561
+          ]
+        },
+        "d_A": 0.566667,
+        "d_B": 0.533333,
+        "sign_agreement": 0.478261,
+        "coverage": 0.883333,
+        "self_dual_reference": 0.9,
+        "k1_mechanical_check": "kd_dual<=0.30 -> content_specific"
+      },
+      {
+        "seed": 2,
+        "run_id": "audit3_K1_s2",
+        "n": 60,
+        "n_families": 8,
+        "kd_wrong_doc_dual": {
+          "point": 0.2,
+          "ci95_family": [
+            0.04918,
+            0.438596
+          ]
+        },
+        "kd_wrong_doc_E_CF": {
+          "point": 9.684342,
+          "ci95_family": [
+            5.761454,
+            13.305238
+          ]
+        },
+        "d_A": 0.583333,
+        "d_B": 0.533333,
+        "sign_agreement": 0.456522,
+        "coverage": 0.883333,
+        "self_dual_reference": 0.8,
+        "k1_mechanical_check": "kd_dual<=0.30 -> content_specific"
+      }
+    ],
+    "criterion": "K1 kd dual <=0.30 content-specific; >=0.60 non-content shortcut (mechanical only)",
+    "artifacts": [
+      "reports/runs/audit3_K1_s0/",
+      "reports/runs/audit3_K1_s1/",
+      "reports/runs/audit3_K1_s2/"
+    ]
+  },
+  "K2_per_pair_kd": {
+    "status": "REUSED_NOT_RERUN",
+    "source": "audit2 1.1 (CPU)",
+    "corr(D_trans,D_self)": 0.94,
+    "sign_agreement": "0.91-0.94",
+    "note": "audit2 1.1 completed; reference only; no GPU; not re-run"
+  },
+  "K3_structural_new_Ustar_test": {
+    "eval_set": "test: 300 pairs, 16 U-* families (structurally new; archived v3 E2 heldout)",
+    "n_pairs": 300,
+    "n_families": 16,
+    "exploratory": true,
+    "preliminary": true,
+    "mappers": [
+      "affine_per_head",
+      "kd_only"
+    ],
+    "per_seed": [
+      {
+        "seed": 0,
+        "n_pairs": 300,
+        "n_families": 16,
+        "affine_dual": 0.28,
+        "kd_dual": 0.763333,
+        "kd_minus_affine_dual": 0.481542,
+        "kd_minus_affine_dual_pp": 48.1542,
+        "ci95_family_kd_minus_affine": [
+          0.315968,
+          0.631944
+        ],
+        "ci95_family_kd_minus_affine_pp": [
+          31.5968,
+          63.1944
+        ],
+        "source_field": "E2.paired_affine_minus_kd.affine_minus_kd_dual_family (affine-kd; inverted to kd-affine; family-clustered 95%, family_equal=True, n_boot=10000)",
+        "ci_excludes_0": true,
+        "kd_minus_affine_dual_raw_diff_pp": 48.3333,
+        "mechanical_check": "U-* kd-affine>=20pp & CI excl 0 -> advantage not skeleton-bound"
+      },
+      {
+        "seed": 1,
+        "n_pairs": 300,
+        "n_families": 16,
+        "affine_dual": 0.366667,
+        "kd_dual": 0.593333,
+        "kd_minus_affine_dual": 0.226608,
+        "kd_minus_affine_dual_pp": 22.6608,
+        "ci95_family_kd_minus_affine": [
+          0.115132,
+          0.336084
+        ],
+        "ci95_family_kd_minus_affine_pp": [
+          11.5132,
+          33.6084
+        ],
+        "source_field": "E2.paired_affine_minus_kd.affine_minus_kd_dual_family (affine-kd; inverted to kd-affine; family-clustered 95%, family_equal=True, n_boot=10000)",
+        "ci_excludes_0": true,
+        "kd_minus_affine_dual_raw_diff_pp": 22.6666,
+        "mechanical_check": "U-* kd-affine>=20pp & CI excl 0 -> advantage not skeleton-bound"
+      },
+      {
+        "seed": 2,
+        "n_pairs": 300,
+        "n_families": 16,
+        "affine_dual": 0.32,
+        "kd_dual": 0.666667,
+        "kd_minus_affine_dual": 0.345577,
+        "kd_minus_affine_dual_pp": 34.5577,
+        "ci95_family_kd_minus_affine": [
+          0.198648,
+          0.487025
+        ],
+        "ci95_family_kd_minus_affine_pp": [
+          19.8648,
+          48.7025
+        ],
+        "source_field": "E2.paired_affine_minus_kd.affine_minus_kd_dual_family (affine-kd; inverted to kd-affine; family-clustered 95%, family_equal=True, n_boot=10000)",
+        "ci_excludes_0": true,
+        "kd_minus_affine_dual_raw_diff_pp": 34.6667,
+        "mechanical_check": "U-* kd-affine>=20pp & CI excl 0 -> advantage not skeleton-bound"
+      }
+    ],
+    "not_pooled_seeds": true,
+    "criterion": "U-* kd-affine dual gap >=20pp & CI excl 0 -> not skeleton-bound; <10pp or CI cross 0 -> skeleton-specific (mechanical only)",
+    "locked_reanalysis": true,
+    "no_rerun": true,
+    "note": "numbers from archived v3 scores; NOT recomputed from raw here; raw v3 scores.jsonl absent; not re-run"
+  },
+  "K4_seenS_vs_Ustar_stratified": {
+    "not_pooled": true,
+    "new_structure_U": {
+      "source": "E2 test U-* (same as K3 per-seed)",
+      "per_seed": [
+        {
+          "seed": 0,
+          "n_pairs": 300,
+          "n_families": 16,
+          "affine_dual": 0.28,
+          "kd_dual": 0.763333,
+          "kd_minus_affine_dual": 0.481542,
+          "kd_minus_affine_dual_pp": 48.1542,
+          "ci95_family_kd_minus_affine": [
+            0.315968,
+            0.631944
+          ],
+          "ci95_family_kd_minus_affine_pp": [
+            31.5968,
+            63.1944
+          ],
+          "source_field": "E2.paired_affine_minus_kd.affine_minus_kd_dual_family (affine-kd; inverted to kd-affine; family-clustered 95%, family_equal=True, n_boot=10000)",
+          "ci_excludes_0": true,
+          "kd_minus_affine_dual_raw_diff_pp": 48.3333,
+          "mechanical_check": "U-* kd-affine>=20pp & CI excl 0 -> advantage not skeleton-bound"
+        },
+        {
+          "seed": 1,
+          "n_pairs": 300,
+          "n_families": 16,
+          "affine_dual": 0.366667,
+          "kd_dual": 0.593333,
+          "kd_minus_affine_dual": 0.226608,
+          "kd_minus_affine_dual_pp": 22.6608,
+          "ci95_family_kd_minus_affine": [
+            0.115132,
+            0.336084
+          ],
+          "ci95_family_kd_minus_affine_pp": [
+            11.5132,
+            33.6084
+          ],
+          "source_field": "E2.paired_affine_minus_kd.affine_minus_kd_dual_family (affine-kd; inverted to kd-affine; family-clustered 95%, family_equal=True, n_boot=10000)",
+          "ci_excludes_0": true,
+          "kd_minus_affine_dual_raw_diff_pp": 22.6666,
+          "mechanical_check": "U-* kd-affine>=20pp & CI excl 0 -> advantage not skeleton-bound"
+        },
+        {
+          "seed": 2,
+          "n_pairs": 300,
+          "n_families": 16,
+          "affine_dual": 0.32,
+          "kd_dual": 0.666667,
+          "kd_minus_affine_dual": 0.345577,
+          "kd_minus_affine_dual_pp": 34.5577,
+          "ci95_family_kd_minus_affine": [
+            0.198648,
+            0.487025
+          ],
+          "ci95_family_kd_minus_affine_pp": [
+            19.8648,
+            48.7025
+          ],
+          "source_field": "E2.paired_affine_minus_kd.affine_minus_kd_dual_family (affine-kd; inverted to kd-affine; family-clustered 95%, family_equal=True, n_boot=10000)",
+          "ci_excludes_0": true,
+          "kd_minus_affine_dual_raw_diff_pp": 34.6667,
+          "mechanical_check": "U-* kd-affine>=20pp & CI excl 0 -> advantage not skeleton-bound"
+        }
+      ],
+      "n_families": 16,
+      "n_pairs": 300
+    },
+    "seen_skeleton_S": {
+      "status": "MISSING",
+      "present_in_summary_json": false,
+      "note": "summary JSON has no seen-S(val S-*) kd-vs-affine paired fields; raw v3 scores absent; cannot populate seen_skeleton_S from this JSON; NOT re-run; no pooling with U-*",
+      "kd_minus_affine_dual_pp": null
+    },
+    "criterion": "same K3/K4 rule applied per stratum; seen-S vs U-* reported separately, not pooled (mechanical only)"
+  },
+  "field_sufficiency": {
+    "fields_required_k3": [
+      "cells.affine_<seed>.dual",
+      "cells.kd_only_<seed>.dual",
+      "cells.*.n",
+      "cells.*.families",
+      "paired_affine_minus_kd.<seed>.affine_minus_kd_dual_family[point,lo,hi]"
+    ],
+    "missing_fields": [],
+    "per_family_names_present": false,
+    "note": "family-level per-family names not in summary JSON; U-* classification per protocol, not re-verifiable from raw (raw v3 scores not in repo)",
+    "raw_per_pair_scores_present": false,
+    "reanalysis_level": "summary JSON only (per-seed cell + per-seed family-clustered CI precomputed from raw in v3 repo); cannot recompute clustered bootstrap from per-pair rows here; NOT re-run"
+  },
+  "K3_K4_source": {
+    "path": "reports/v3_gpu_independent_analysis.json",
+    "note": "recomputed from scores.jsonl; no GPU no new data",
+    "no_gpu": true,
+    "no_new_data": true,
+    "no_rerun": true,
+    "raw_v3_scores_in_repo": false,
+    "preliminary": true,
+    "exploratory": true
+  }
+}

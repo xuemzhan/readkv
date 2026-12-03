@@ -1,0 +1,20 @@
+{
+  "run_id": "audit3_K1_s0",
+  "files": [
+    {
+      "name": "config.json",
+      "sha256": "ec1d835f93e63639d2618b15ee0dd9f9fee98f5943dece730e78b982cef3d945",
+      "size": 2146
+    },
+    {
+      "name": "metrics.json",
+      "sha256": "b808b46099c6763b10b2f9d5adc14a9574df552735cca9e1a48c474f264d11a6",
+      "size": 1434
+    },
+    {
+      "name": "scores.jsonl",
+      "sha256": "8f1bac8f0b95b206a0a756b3053bc8ff9cee8efdb1d0fc17ca8bd72d69d8ef34",
+      "size": 139593
+    }
+  ]
+}

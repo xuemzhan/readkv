@@ -1,0 +1,30 @@
+{
+  "run_id": "audit3_E5_dropd_s1",
+  "files": [
+    {
+      "name": "config.json",
+      "sha256": "cf0e5c7d2af11e63742cf66668fb4c4f3b48f4e9b6fa99b0873a7b6e1e49ecb2",
+      "size": 10217
+    },
+    {
+      "name": "mapper_state.json",
+      "sha256": "c7036c9ae503f21c1e3694d7bd6d1dfda0434c2294302001b71590599b6de8bc",
+      "size": 227
+    },
+    {
+      "name": "mapper_state.npz",
+      "sha256": "4dbfdf2da2e3b5d79e0660b51c64c5d4d0ed44edbdba82a94fc0f63001eb3ce1",
+      "size": 59288022
+    },
+    {
+      "name": "metrics.json",
+      "sha256": "5fbddf8111bdd3765c5b3b0a47cb6a8706854fb764a7f9ebd664585922ee414f",
+      "size": 216089
+    },
+    {
+      "name": "scores.jsonl",
+      "sha256": "385cefc8d4013781a41f974a916323800015c059ed150e7ae1cb8764cba0fb85",
+      "size": 117828
+    }
+  ]
+}

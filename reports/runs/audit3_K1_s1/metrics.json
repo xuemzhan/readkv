@@ -1,0 +1,52 @@
+{
+  "run_id": "audit3_K1_s1",
+  "stage": "audit3_E3_K1",
+  "backend": "gpu",
+  "protocol_version": "4.0-draft",
+  "mapper": "kd_only",
+  "seed": 1,
+  "dtype": "bfloat16",
+  "kernel": "sdpa",
+  "zero_re_prefill": true,
+  "control": "wrong_doc_cyclic_next",
+  "k1_mapping": "cyclic next pair (i+1)%N both sides; scratch; no CLI --wrong-doc",
+  "n_val": 60,
+  "n_families": 8,
+  "exploratory": true,
+  "n_scores": 120,
+  "n_train": 120,
+  "kd_epochs": 8,
+  "kd_lr": 0.001,
+  "params": 7340032,
+  "fit_seconds": 444.4,
+  "n_forwards": 240,
+  "k1_metrics": {
+    "n": 60,
+    "n_families": 8,
+    "kd_wrong_doc_dual": {
+      "point": 0.25,
+      "ci95_family": [
+        0.098361,
+        0.474576
+      ],
+      "n_families": 8,
+      "n_pairs": 60
+    },
+    "kd_wrong_doc_E_CF": {
+      "point": 9.158789,
+      "ci95_family": [
+        5.08038,
+        12.817561
+      ]
+    },
+    "d_A": 0.566667,
+    "d_B": 0.533333,
+    "sign_agreement": 0.478261,
+    "n_sign_evaluable": 46,
+    "coverage": 0.883333,
+    "self_dual_reference": 0.9
+  },
+  "k1_mechanical_check": "kd_dual<=0.30 -> content_specific",
+  "criterion": "K1 kd dual <=0.30 content-specific; >=0.60 non-content shortcut (mechanical only)",
+  "note": "K1 kd wrong-doc scratch: NO existing CLI --wrong-doc; kd_only trained on fixed train; eval swaps mapped cache with CYCLIC NEXT PAIR (i+1)%N, BOTH sides swapped; no repo file modified; not a frozen-flag run; exploratory"
+}
