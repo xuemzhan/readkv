@@ -1,0 +1,14 @@
+{
+  "main_audit4.pdf": {
+    "bytes": 757668,
+    "sha256": "ffb8c3bf694805be2e37ca6adc904f54cedf51e0645d64b8c31488ffe9ec085a"
+  },
+  "arxiv_source_audit4.zip": {
+    "bytes": 277497,
+    "sha256": "ecf045506dceb6c1c8d11dfe48a60606001b3d3b2b5fc23f8629a30ab3ad144f"
+  },
+  "cpu_replay_audit4.zip": {
+    "bytes": 78567281,
+    "sha256": "42c11091483b1de3dcac37c6c5e1edfb6d74b78357cd280aaf702f3082aef494"
+  }
+}

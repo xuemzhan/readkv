@@ -1,0 +1,647 @@
+{
+  "leave_one_family": [
+    {
+      "cell": "A00",
+      "seed": 0,
+      "a": {
+        "n_families": 8,
+        "point_pp": 1.6666666666666667,
+        "delete_family_pp": {
+          "val-T-F1-city-C": 0.0,
+          "val-T-F1-person-C": 1.9230769230769231,
+          "val-T-F2-alias-C": 1.9230769230769231,
+          "val-T-F3-direction-C": 1.9230769230769231,
+          "val-T-F3-negation-C": 1.8867924528301887,
+          "val-T-F4-distractor-C": 3.8461538461538463,
+          "val-T-F5-paraphrase-C": 1.8867924528301887,
+          "val-T-F6-position-C": 0.0
+        },
+        "range_pp": [
+          0.0,
+          3.8461538461538463
+        ]
+      },
+      "b2": {
+        "n_families": 6,
+        "point_pp": 0.0,
+        "delete_family_pp": {
+          "val-T-F1-city-C": -2.5641025641025643,
+          "val-T-F1-person-C": 0.0,
+          "val-T-F2-alias-C": 0.0,
+          "val-T-F3-direction-C": 0.0,
+          "val-T-F3-negation-C": 0.0,
+          "val-T-F4-distractor-C": 2.6315789473684212
+        },
+        "range_pp": [
+          -2.5641025641025643,
+          2.6315789473684212
+        ]
+      }
+    },
+    {
+      "cell": "A00",
+      "seed": 1,
+      "a": {
+        "n_families": 8,
+        "point_pp": -5.0,
+        "delete_family_pp": {
+          "val-T-F1-city-C": -3.7735849056603774,
+          "val-T-F1-person-C": -5.769230769230769,
+          "val-T-F2-alias-C": -9.615384615384615,
+          "val-T-F3-direction-C": -1.9230769230769231,
+          "val-T-F3-negation-C": -5.660377358490566,
+          "val-T-F4-distractor-C": -1.9230769230769231,
+          "val-T-F5-paraphrase-C": -5.660377358490566,
+          "val-T-F6-position-C": -5.660377358490566
+        },
+        "range_pp": [
+          -9.615384615384615,
+          -1.9230769230769231
+        ]
+      },
+      "b2": {
+        "n_families": 6,
+        "point_pp": -6.521739130434782,
+        "delete_family_pp": {
+          "val-T-F1-city-C": -5.128205128205129,
+          "val-T-F1-person-C": -7.894736842105263,
+          "val-T-F2-alias-C": -13.157894736842104,
+          "val-T-F3-direction-C": -2.6315789473684212,
+          "val-T-F3-negation-C": -7.6923076923076925,
+          "val-T-F4-distractor-C": -2.6315789473684212
+        },
+        "range_pp": [
+          -13.157894736842104,
+          -2.6315789473684212
+        ]
+      }
+    },
+    {
+      "cell": "A00",
+      "seed": 2,
+      "a": {
+        "n_families": 8,
+        "point_pp": 3.3333333333333335,
+        "delete_family_pp": {
+          "val-T-F1-city-C": 0.0,
+          "val-T-F1-person-C": 3.8461538461538463,
+          "val-T-F2-alias-C": 3.8461538461538463,
+          "val-T-F3-direction-C": 3.8461538461538463,
+          "val-T-F3-negation-C": 3.7735849056603774,
+          "val-T-F4-distractor-C": 3.8461538461538463,
+          "val-T-F5-paraphrase-C": 3.7735849056603774,
+          "val-T-F6-position-C": 3.7735849056603774
+        },
+        "range_pp": [
+          0.0,
+          3.8461538461538463
+        ]
+      },
+      "b2": {
+        "n_families": 6,
+        "point_pp": 4.3478260869565215,
+        "delete_family_pp": {
+          "val-T-F1-city-C": 0.0,
+          "val-T-F1-person-C": 5.2631578947368425,
+          "val-T-F2-alias-C": 5.2631578947368425,
+          "val-T-F3-direction-C": 5.2631578947368425,
+          "val-T-F3-negation-C": 5.128205128205129,
+          "val-T-F4-distractor-C": 5.2631578947368425
+        },
+        "range_pp": [
+          0.0,
+          5.2631578947368425
+        ]
+      }
+    },
+    {
+      "cell": "A01",
+      "seed": 0,
+      "a": {
+        "n_families": 8,
+        "point_pp": 26.666666666666668,
+        "delete_family_pp": {
+          "val-S-F1-city-C": 26.41509433962264,
+          "val-S-F1-person-C": 25.0,
+          "val-S-F2-alias-C": 21.153846153846153,
+          "val-S-F3-direction-C": 28.846153846153847,
+          "val-S-F3-negation-C": 35.84905660377358,
+          "val-S-F4-distractor-C": 19.23076923076923,
+          "val-S-F5-paraphrase-C": 30.18867924528302,
+          "val-S-F6-position-C": 26.41509433962264
+        },
+        "range_pp": [
+          19.23076923076923,
+          35.84905660377358
+        ]
+      },
+      "b2": {
+        "n_families": 6,
+        "point_pp": 30.434782608695652,
+        "delete_family_pp": {
+          "val-S-F1-city-C": 30.76923076923077,
+          "val-S-F1-person-C": 28.94736842105263,
+          "val-S-F2-alias-C": 23.68421052631579,
+          "val-S-F3-direction-C": 34.21052631578947,
+          "val-S-F3-negation-C": 43.58974358974359,
+          "val-S-F4-distractor-C": 21.05263157894737
+        },
+        "range_pp": [
+          21.05263157894737,
+          43.58974358974359
+        ]
+      }
+    },
+    {
+      "cell": "A01",
+      "seed": 1,
+      "a": {
+        "n_families": 8,
+        "point_pp": 28.333333333333332,
+        "delete_family_pp": {
+          "val-S-F1-city-C": 26.41509433962264,
+          "val-S-F1-person-C": 30.76923076923077,
+          "val-S-F2-alias-C": 26.923076923076923,
+          "val-S-F3-direction-C": 30.76923076923077,
+          "val-S-F3-negation-C": 33.9622641509434,
+          "val-S-F4-distractor-C": 21.153846153846153,
+          "val-S-F5-paraphrase-C": 32.075471698113205,
+          "val-S-F6-position-C": 24.528301886792452
+        },
+        "range_pp": [
+          21.153846153846153,
+          33.9622641509434
+        ]
+      },
+      "b2": {
+        "n_families": 6,
+        "point_pp": 28.26086956521739,
+        "delete_family_pp": {
+          "val-S-F1-city-C": 25.641025641025642,
+          "val-S-F1-person-C": 31.57894736842105,
+          "val-S-F2-alias-C": 26.31578947368421,
+          "val-S-F3-direction-C": 31.57894736842105,
+          "val-S-F3-negation-C": 35.8974358974359,
+          "val-S-F4-distractor-C": 18.42105263157895
+        },
+        "range_pp": [
+          18.42105263157895,
+          35.8974358974359
+        ]
+      }
+    },
+    {
+      "cell": "A01",
+      "seed": 2,
+      "a": {
+        "n_families": 8,
+        "point_pp": 33.333333333333336,
+        "delete_family_pp": {
+          "val-S-F1-city-C": 28.30188679245283,
+          "val-S-F1-person-C": 34.61538461538461,
+          "val-S-F2-alias-C": 28.846153846153847,
+          "val-S-F3-direction-C": 38.46153846153846,
+          "val-S-F3-negation-C": 39.62264150943396,
+          "val-S-F4-distractor-C": 28.846153846153847,
+          "val-S-F5-paraphrase-C": 37.735849056603776,
+          "val-S-F6-position-C": 30.18867924528302
+        },
+        "range_pp": [
+          28.30188679245283,
+          39.62264150943396
+        ]
+      },
+      "b2": {
+        "n_families": 6,
+        "point_pp": 34.78260869565217,
+        "delete_family_pp": {
+          "val-S-F1-city-C": 28.205128205128204,
+          "val-S-F1-person-C": 36.8421052631579,
+          "val-S-F2-alias-C": 28.94736842105263,
+          "val-S-F3-direction-C": 42.10526315789474,
+          "val-S-F3-negation-C": 43.58974358974359,
+          "val-S-F4-distractor-C": 28.94736842105263
+        },
+        "range_pp": [
+          28.205128205128204,
+          43.58974358974359
+        ]
+      }
+    },
+    {
+      "cell": "A10",
+      "seed": 0,
+      "a": {
+        "n_families": 8,
+        "point_pp": 38.333333333333336,
+        "delete_family_pp": {
+          "val-T-F1-city-C": 33.9622641509434,
+          "val-T-F1-person-C": 34.61538461538461,
+          "val-T-F2-alias-C": 34.61538461538461,
+          "val-T-F3-direction-C": 44.23076923076923,
+          "val-T-F3-negation-C": 43.39622641509434,
+          "val-T-F4-distractor-C": 36.53846153846154,
+          "val-T-F5-paraphrase-C": 43.39622641509434,
+          "val-T-F6-position-C": 35.84905660377358
+        },
+        "range_pp": [
+          33.9622641509434,
+          44.23076923076923
+        ]
+      },
+      "b2": {
+        "n_families": 6,
+        "point_pp": 41.30434782608695,
+        "delete_family_pp": {
+          "val-T-F1-city-C": 35.8974358974359,
+          "val-T-F1-person-C": 36.8421052631579,
+          "val-T-F2-alias-C": 36.8421052631579,
+          "val-T-F3-direction-C": 50.0,
+          "val-T-F3-negation-C": 48.717948717948715,
+          "val-T-F4-distractor-C": 39.473684210526315
+        },
+        "range_pp": [
+          35.8974358974359,
+          50.0
+        ]
+      }
+    },
+    {
+      "cell": "A10",
+      "seed": 1,
+      "a": {
+        "n_families": 8,
+        "point_pp": 23.333333333333332,
+        "delete_family_pp": {
+          "val-T-F1-city-C": 20.754716981132077,
+          "val-T-F1-person-C": 21.153846153846153,
+          "val-T-F2-alias-C": 19.23076923076923,
+          "val-T-F3-direction-C": 28.846153846153847,
+          "val-T-F3-negation-C": 26.41509433962264,
+          "val-T-F4-distractor-C": 23.076923076923077,
+          "val-T-F5-paraphrase-C": 26.41509433962264,
+          "val-T-F6-position-C": 20.754716981132077
+        },
+        "range_pp": [
+          19.23076923076923,
+          28.846153846153847
+        ]
+      },
+      "b2": {
+        "n_families": 6,
+        "point_pp": 23.91304347826087,
+        "delete_family_pp": {
+          "val-T-F1-city-C": 20.512820512820515,
+          "val-T-F1-person-C": 21.05263157894737,
+          "val-T-F2-alias-C": 18.42105263157895,
+          "val-T-F3-direction-C": 31.57894736842105,
+          "val-T-F3-negation-C": 28.205128205128204,
+          "val-T-F4-distractor-C": 23.68421052631579
+        },
+        "range_pp": [
+          18.42105263157895,
+          31.57894736842105
+        ]
+      }
+    },
+    {
+      "cell": "A10",
+      "seed": 2,
+      "a": {
+        "n_families": 8,
+        "point_pp": 25.0,
+        "delete_family_pp": {
+          "val-T-F1-city-C": 22.641509433962263,
+          "val-T-F1-person-C": 21.153846153846153,
+          "val-T-F2-alias-C": 21.153846153846153,
+          "val-T-F3-direction-C": 30.76923076923077,
+          "val-T-F3-negation-C": 32.075471698113205,
+          "val-T-F4-distractor-C": 21.153846153846153,
+          "val-T-F5-paraphrase-C": 28.30188679245283,
+          "val-T-F6-position-C": 22.641509433962263
+        },
+        "range_pp": [
+          21.153846153846153,
+          32.075471698113205
+        ]
+      },
+      "b2": {
+        "n_families": 6,
+        "point_pp": 26.08695652173913,
+        "delete_family_pp": {
+          "val-T-F1-city-C": 23.076923076923077,
+          "val-T-F1-person-C": 21.05263157894737,
+          "val-T-F2-alias-C": 21.05263157894737,
+          "val-T-F3-direction-C": 34.21052631578947,
+          "val-T-F3-negation-C": 35.8974358974359,
+          "val-T-F4-distractor-C": 21.05263157894737
+        },
+        "range_pp": [
+          21.05263157894737,
+          35.8974358974359
+        ]
+      }
+    },
+    {
+      "cell": "A11",
+      "seed": 0,
+      "a": {
+        "n_families": 8,
+        "point_pp": 40.0,
+        "delete_family_pp": {
+          "val-S-F1-city-C": 37.735849056603776,
+          "val-S-F1-person-C": 32.69230769230769,
+          "val-S-F2-alias-C": 38.46153846153846,
+          "val-S-F3-direction-C": 46.15384615384615,
+          "val-S-F3-negation-C": 45.283018867924525,
+          "val-S-F4-distractor-C": 34.61538461538461,
+          "val-S-F5-paraphrase-C": 45.283018867924525,
+          "val-S-F6-position-C": 39.62264150943396
+        },
+        "range_pp": [
+          32.69230769230769,
+          46.15384615384615
+        ]
+      },
+      "b2": {
+        "n_families": 6,
+        "point_pp": 45.65217391304348,
+        "delete_family_pp": {
+          "val-S-F1-city-C": 43.58974358974359,
+          "val-S-F1-person-C": 36.8421052631579,
+          "val-S-F2-alias-C": 44.73684210526316,
+          "val-S-F3-direction-C": 55.26315789473684,
+          "val-S-F3-negation-C": 53.84615384615385,
+          "val-S-F4-distractor-C": 39.473684210526315
+        },
+        "range_pp": [
+          36.8421052631579,
+          55.26315789473684
+        ]
+      }
+    },
+    {
+      "cell": "A11",
+      "seed": 1,
+      "a": {
+        "n_families": 8,
+        "point_pp": 61.666666666666664,
+        "delete_family_pp": {
+          "val-S-F1-city-C": 58.490566037735846,
+          "val-S-F1-person-C": 57.69230769230769,
+          "val-S-F2-alias-C": 57.69230769230769,
+          "val-S-F3-direction-C": 67.3076923076923,
+          "val-S-F3-negation-C": 62.264150943396224,
+          "val-S-F4-distractor-C": 63.46153846153846,
+          "val-S-F5-paraphrase-C": 69.81132075471699,
+          "val-S-F6-position-C": 56.60377358490566
+        },
+        "range_pp": [
+          56.60377358490566,
+          69.81132075471699
+        ]
+      },
+      "b2": {
+        "n_families": 6,
+        "point_pp": 65.21739130434783,
+        "delete_family_pp": {
+          "val-S-F1-city-C": 61.53846153846154,
+          "val-S-F1-person-C": 60.526315789473685,
+          "val-S-F2-alias-C": 60.526315789473685,
+          "val-S-F3-direction-C": 73.6842105263158,
+          "val-S-F3-negation-C": 66.66666666666667,
+          "val-S-F4-distractor-C": 68.42105263157895
+        },
+        "range_pp": [
+          60.526315789473685,
+          73.6842105263158
+        ]
+      }
+    },
+    {
+      "cell": "A11",
+      "seed": 2,
+      "a": {
+        "n_families": 8,
+        "point_pp": 40.0,
+        "delete_family_pp": {
+          "val-S-F1-city-C": 41.509433962264154,
+          "val-S-F1-person-C": 34.61538461538461,
+          "val-S-F2-alias-C": 40.38461538461539,
+          "val-S-F3-direction-C": 46.15384615384615,
+          "val-S-F3-negation-C": 39.62264150943396,
+          "val-S-F4-distractor-C": 34.61538461538461,
+          "val-S-F5-paraphrase-C": 45.283018867924525,
+          "val-S-F6-position-C": 37.735849056603776
+        },
+        "range_pp": [
+          34.61538461538461,
+          46.15384615384615
+        ]
+      },
+      "b2": {
+        "n_families": 6,
+        "point_pp": 43.47826086956522,
+        "delete_family_pp": {
+          "val-S-F1-city-C": 46.15384615384615,
+          "val-S-F1-person-C": 36.8421052631579,
+          "val-S-F2-alias-C": 44.73684210526316,
+          "val-S-F3-direction-C": 52.63157894736842,
+          "val-S-F3-negation-C": 43.58974358974359,
+          "val-S-F4-distractor-C": 36.8421052631579
+        },
+        "range_pp": [
+          36.8421052631579,
+          52.63157894736842
+        ]
+      }
+    }
+  ],
+  "equivalence": [
+    {
+      "seed": 0,
+      "control": "mismatch",
+      "n_families": 8,
+      "mean": -1.8888898577008928,
+      "ci90": [
+        -2.8868748083289733,
+        -0.8909049070728124
+      ],
+      "halfwidth90": 0.9979849506280803,
+      "smallest_margin_for_ci_inclusion": 2.8868748083289733,
+      "tost_p": {
+        "0.5": 0.9832073272189381,
+        "1": 0.9323146500478806,
+        "2": 0.41947471188812624,
+        "3": 0.03642991871451915
+      }
+    },
+    {
+      "seed": 0,
+      "control": "zero",
+      "n_families": 8,
+      "mean": -1.7095598493303572,
+      "ci90": [
+        -2.6323911811179066,
+        -0.7867285175428078
+      ],
+      "halfwidth90": 0.9228313317875494,
+      "smallest_margin_for_ci_inclusion": 2.6323911811179066,
+      "tost_p": {
+        "0.5": 0.9789946614166343,
+        "1": 0.905732022240047,
+        "2": 0.2848814535162846,
+        "3": 0.016488024674727045
+      }
+    },
+    {
+      "seed": 0,
+      "control": "random",
+      "n_families": 8,
+      "mean": 0.009852818080357206,
+      "ci90": [
+        -2.153074653932599,
+        2.1727802900933133
+      ],
+      "halfwidth90": 2.162927472012956,
+      "smallest_margin_for_ci_inclusion": 2.1727802900933133,
+      "tost_p": {
+        "0.5": 0.34029186334898603,
+        "1": 0.20725801186156415,
+        "2": 0.0624093580019756,
+        "3": 0.017225442323532764
+      }
+    },
+    {
+      "seed": 1,
+      "control": "mismatch",
+      "n_families": 8,
+      "mean": -0.9313637869698661,
+      "ci90": [
+        -1.7463303257717029,
+        -0.11639724816802932
+      ],
+      "halfwidth90": 0.8149665388018368,
+      "smallest_margin_for_ci_inclusion": 1.7463303257717029,
+      "tost_p": {
+        "0.5": 0.8253238217466192,
+        "1": 0.4388667448709654,
+        "2": 0.02097280716056574,
+        "3": 0.0009729589256710559
+      }
+    },
+    {
+      "seed": 1,
+      "control": "zero",
+      "n_families": 8,
+      "mean": -0.8755057198660714,
+      "ci90": [
+        -1.6435399276084066,
+        -0.10747151212373629
+      ],
+      "halfwidth90": 0.7680342077423351,
+      "smallest_margin_for_ci_inclusion": 1.6435399276084066,
+      "tost_p": {
+        "0.5": 0.8074417288400357,
+        "1": 0.3838504754605128,
+        "2": 0.013769692505168954,
+        "3": 0.0005991818181567416
+      }
+    },
+    {
+      "seed": 1,
+      "control": "random",
+      "n_families": 8,
+      "mean": 0.6721608979361398,
+      "ci90": [
+        -0.6048361747219446,
+        1.9491579705942241
+      ],
+      "halfwidth90": 1.2769970726580844,
+      "smallest_margin_for_ci_inclusion": 1.9491579705942241,
+      "tost_p": {
+        "0.5": 0.5971299277537989,
+        "1": 0.32077454094114827,
+        "2": 0.04474501331558743,
+        "3": 0.005319453819129715
+      }
+    },
+    {
+      "seed": 2,
+      "control": "mismatch",
+      "n_families": 8,
+      "mean": -1.2975959777832031,
+      "ci90": [
+        -2.346805683370267,
+        -0.24838627219613962
+      ],
+      "halfwidth90": 1.0492097055870635,
+      "smallest_margin_for_ci_inclusion": 2.346805683370267,
+      "tost_p": {
+        "0.5": 0.9035065197821424,
+        "1": 0.6961700999698763,
+        "2": 0.1226129417948969,
+        "3": 0.008982288893912118
+      }
+    },
+    {
+      "seed": 2,
+      "control": "zero",
+      "n_families": 8,
+      "mean": -1.0897140502929688,
+      "ci90": [
+        -2.2510526636453765,
+        0.07162456305943898
+      ],
+      "halfwidth90": 1.1613386133524077,
+      "smallest_margin_for_ci_inclusion": 2.2510526636453765,
+      "tost_p": {
+        "0.5": 0.8159630710898524,
+        "1": 0.5561174412363878,
+        "2": 0.09055943870063611,
+        "3": 0.008464489141688089
+      }
+    },
+    {
+      "seed": 2,
+      "control": "random",
+      "n_families": 8,
+      "mean": 0.7219031197684151,
+      "ci90": [
+        -0.334487125777547,
+        1.7782933653143773
+      ],
+      "halfwidth90": 1.0563902455459622,
+      "smallest_margin_for_ci_inclusion": 1.7782933653143773,
+      "tost_p": {
+        "0.5": 0.6487452866511063,
+        "1": 0.31662136933072327,
+        "2": 0.027813536650468627,
+        "3": 0.002328223107802294
+      }
+    }
+  ],
+  "bootstrap": "No new bootstrap; family deletion point estimates and paired family t intervals.",
+  "margin_summary": [
+    {
+      "margin": 0.5,
+      "unadjusted_pass": 0,
+      "holm_pass": 0
+    },
+    {
+      "margin": 1,
+      "unadjusted_pass": 0,
+      "holm_pass": 0
+    },
+    {
+      "margin": 2,
+      "unadjusted_pass": 4,
+      "holm_pass": 0
+    },
+    {
+      "margin": 3,
+      "unadjusted_pass": 9,
+      "holm_pass": 9
+    }
+  ]
+}

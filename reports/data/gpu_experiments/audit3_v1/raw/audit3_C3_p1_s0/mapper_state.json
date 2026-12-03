@@ -1,0 +1,12 @@
+{
+  "mapper": "linear_fw",
+  "lam": 0.001,
+  "affine": true,
+  "fullwidth": true,
+  "n_heads": 8,
+  "head_dim": 128,
+  "params": 58777600,
+  "fit_seconds": 130.65588641166687,
+  "control": "head_perm",
+  "n_train_pairs": 120
+}

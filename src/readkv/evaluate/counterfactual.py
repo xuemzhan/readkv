@@ -194,11 +194,24 @@ def _single_cache_g(logits: Sequence[float], a_idx: int, b_idx: int) -> float:
 
 
 def _pick(logits: Sequence[float], correct: str) -> bool:
+    """判断模型是否选出了正确候选。
+
+    - 标签 "A"：argmax 必须为 candidate_a_index（默认 0）。
+    - 标签 "B"：argmax 必须为 candidate_b_index（默认 1）。
+    - 标签 "A/B"（F5 非翻转负控）：两候选都视为正确，恒返回 True。
+      该标签表示两个文档均有效，因此无论 argmax 指向哪个候选，都判定为正确。
+    """
     x = np.asarray(logits, dtype=float).reshape(-1)
     idx = int(np.argmax(x))
     label = correct.strip().upper()
-    if label.startswith("A") and label.startswith("B"):
-        return True  # F5 非翻转负控：两个候选都正确
+    if "A" in label and "B" in label:
+        # F5 非翻转负控：candidate A 与 B 均视为正确
+        return True
+    if label == "A":
+        return idx == 0
+    if label == "B":
+        return idx == 1
+    # Fallback：兼容 "A/B" 以外的复合格式，按首字符推断
     expected = 0 if label.startswith("A") else 1
     return idx == expected
 

@@ -1,0 +1,8 @@
+cell,seed,run_id,Joint_dual_a,Joint_dual_b,Self_dual_a,Self_dual_b,R2,max_abs_E_CF
+C1,0,audit3_C1_s0,0.8333,0.8113,0.8167,0.7925,NA (not in jsonl),0.25000
+C2_p0,0,audit3_C2_p0_s0,0.4500,0.3774,0.8167,0.7925,NA (not in jsonl),21.48828
+C2_p1,0,audit3_C2_p1_s0,0.3500,0.2642,0.8167,0.7925,NA (not in jsonl),18.45312
+C2_p2,0,audit3_C2_p2_s0,0.3167,0.2264,0.8167,0.7925,NA (not in jsonl),18.98438
+C3_p0,0,audit3_C3_p0_s0,0.8333,0.8113,0.8167,0.7925,NA (not in jsonl),0.25000
+C3_p1,0,audit3_C3_p1_s0,0.8333,0.8113,0.8167,0.7925,NA (not in jsonl),0.25000
+C3_p2,0,audit3_C3_p2_s0,0.8333,0.8113,0.8167,0.7925,NA (not in jsonl),0.25000

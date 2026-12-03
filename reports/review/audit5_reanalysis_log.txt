@@ -1,0 +1,457 @@
+{
+  "overlap": [
+    {
+      "cell": "A00",
+      "seed": 0,
+      "n_train": 120,
+      "n_val": 60,
+      "query": 23,
+      "docs": 2,
+      "entities": 17
+    },
+    {
+      "cell": "A00",
+      "seed": 1,
+      "n_train": 120,
+      "n_val": 60,
+      "query": 20,
+      "docs": 5,
+      "entities": 17
+    },
+    {
+      "cell": "A00",
+      "seed": 2,
+      "n_train": 120,
+      "n_val": 60,
+      "query": 26,
+      "docs": 1,
+      "entities": 18
+    },
+    {
+      "cell": "A01",
+      "seed": 0,
+      "n_train": 120,
+      "n_val": 60,
+      "query": 0,
+      "docs": 0,
+      "entities": 0
+    },
+    {
+      "cell": "A01",
+      "seed": 1,
+      "n_train": 120,
+      "n_val": 60,
+      "query": 0,
+      "docs": 0,
+      "entities": 0
+    },
+    {
+      "cell": "A01",
+      "seed": 2,
+      "n_train": 120,
+      "n_val": 60,
+      "query": 0,
+      "docs": 0,
+      "entities": 0
+    },
+    {
+      "cell": "A10",
+      "seed": 0,
+      "n_train": 120,
+      "n_val": 60,
+      "query": 0,
+      "docs": 0,
+      "entities": 2
+    },
+    {
+      "cell": "A10",
+      "seed": 1,
+      "n_train": 120,
+      "n_val": 60,
+      "query": 0,
+      "docs": 0,
+      "entities": 2
+    },
+    {
+      "cell": "A10",
+      "seed": 2,
+      "n_train": 120,
+      "n_val": 60,
+      "query": 0,
+      "docs": 0,
+      "entities": 2
+    },
+    {
+      "cell": "A11",
+      "seed": 0,
+      "n_train": 120,
+      "n_val": 60,
+      "query": 0,
+      "docs": 0,
+      "entities": 0
+    },
+    {
+      "cell": "A11",
+      "seed": 1,
+      "n_train": 120,
+      "n_val": 60,
+      "query": 0,
+      "docs": 0,
+      "entities": 0
+    },
+    {
+      "cell": "A11",
+      "seed": 2,
+      "n_train": 120,
+      "n_val": 60,
+      "query": 0,
+      "docs": 0,
+      "entities": 0
+    }
+  ],
+  "interaction": [
+    {
+      "seed": 0,
+      "joint_difference_in_differences_pp": [
+        23.33333333333333,
+        -3.3898305084745743,
+        47.620340327510334
+      ],
+      "definition": "(A11-A01)-(A10-A00), pair within validation version, independent family bootstrap across versions"
+    },
+    {
+      "seed": 1,
+      "joint_difference_in_differences_pp": [
+        -5.0000000000000036,
+        -30.981580531629152,
+        22.93115938613525
+      ],
+      "definition": "(A11-A01)-(A10-A00), pair within validation version, independent family bootstrap across versions"
+    },
+    {
+      "seed": 2,
+      "joint_difference_in_differences_pp": [
+        15.0,
+        -16.09393413879334,
+        44.035905441570016
+      ],
+      "definition": "(A11-A01)-(A10-A00), pair within validation version, independent family bootstrap across versions"
+    }
+  ],
+  "offset": [
+    {
+      "mapper": "Affine",
+      "seed": 0,
+      "n_pairs": 46,
+      "mean_gA_plus_gB": 0.06783924932065218,
+      "median_abs_gA_plus_gB": 4.16015625,
+      "dual": 0.30434782608695654,
+      "centered_dual": 0.7608695652173914,
+      "dA": 0.6086956521739131,
+      "dB": 0.6521739130434783
+    },
+    {
+      "mapper": "Affine",
+      "seed": 1,
+      "n_pairs": 46,
+      "mean_gA_plus_gB": 0.4808508831521739,
+      "median_abs_gA_plus_gB": 3.75,
+      "dual": 0.21739130434782608,
+      "centered_dual": 0.7391304347826086,
+      "dA": 0.5434782608695652,
+      "dB": 0.5652173913043478
+    },
+    {
+      "mapper": "Affine",
+      "seed": 2,
+      "n_pairs": 46,
+      "mean_gA_plus_gB": 0.735213569972826,
+      "median_abs_gA_plus_gB": 3.8203125,
+      "dual": 0.2826086956521739,
+      "centered_dual": 0.6956521739130435,
+      "dA": 0.6521739130434783,
+      "dB": 0.5652173913043478
+    },
+    {
+      "mapper": "kd-only",
+      "seed": 0,
+      "n_pairs": 46,
+      "mean_gA_plus_gB": 0.028872282608695652,
+      "median_abs_gA_plus_gB": 1.4609375,
+      "dual": 0.6086956521739131,
+      "centered_dual": 0.9130434782608695,
+      "dA": 0.782608695652174,
+      "dB": 0.782608695652174
+    },
+    {
+      "mapper": "kd-only",
+      "seed": 1,
+      "n_pairs": 46,
+      "mean_gA_plus_gB": 0.23573369565217392,
+      "median_abs_gA_plus_gB": 1.2578125,
+      "dual": 0.6521739130434783,
+      "centered_dual": 0.8695652173913043,
+      "dA": 0.782608695652174,
+      "dB": 0.8260869565217391
+    },
+    {
+      "mapper": "kd-only",
+      "seed": 2,
+      "n_pairs": 46,
+      "mean_gA_plus_gB": 0.2125509510869565,
+      "median_abs_gA_plus_gB": 0.8828125,
+      "dual": 0.6956521739130435,
+      "centered_dual": 0.9130434782608695,
+      "dA": 0.8695652173913043,
+      "dB": 0.8043478260869565
+    }
+  ],
+  "normalized_auc": [
+    {
+      "mapper": "Affine",
+      "seed": 0,
+      "excluded": [],
+      "point": 0.792,
+      "ci95_family": [
+        0.4986,
+        0.9622
+      ],
+      "n_families": 8,
+      "n_pairs": 60
+    },
+    {
+      "mapper": "Affine",
+      "seed": 0,
+      "excluded": [
+        "F5"
+      ],
+      "point": 0.7111,
+      "ci95_family": [
+        0.4118,
+        0.9366
+      ],
+      "n_families": 7,
+      "n_pairs": 53
+    },
+    {
+      "mapper": "Affine",
+      "seed": 0,
+      "excluded": [
+        "F5",
+        "F6"
+      ],
+      "point": 0.6786,
+      "ci95_family": [
+        0.3504,
+        0.9265
+      ],
+      "n_families": 6,
+      "n_pairs": 46
+    },
+    {
+      "mapper": "Affine",
+      "seed": 1,
+      "excluded": [],
+      "point": 0.8851,
+      "ci95_family": [
+        0.731,
+        0.9814
+      ],
+      "n_families": 8,
+      "n_pairs": 60
+    },
+    {
+      "mapper": "Affine",
+      "seed": 1,
+      "excluded": [
+        "F5"
+      ],
+      "point": 0.8047,
+      "ci95_family": [
+        0.6717,
+        0.9432
+      ],
+      "n_families": 7,
+      "n_pairs": 53
+    },
+    {
+      "mapper": "Affine",
+      "seed": 1,
+      "excluded": [
+        "F5",
+        "F6"
+      ],
+      "point": 0.7972,
+      "ci95_family": [
+        0.641,
+        0.961
+      ],
+      "n_families": 6,
+      "n_pairs": 46
+    },
+    {
+      "mapper": "Affine",
+      "seed": 2,
+      "excluded": [],
+      "point": 0.8543,
+      "ci95_family": [
+        0.726,
+        0.9598
+      ],
+      "n_families": 8,
+      "n_pairs": 60
+    },
+    {
+      "mapper": "Affine",
+      "seed": 2,
+      "excluded": [
+        "F5"
+      ],
+      "point": 0.7905,
+      "ci95_family": [
+        0.6864,
+        0.906
+      ],
+      "n_families": 7,
+      "n_pairs": 53
+    },
+    {
+      "mapper": "Affine",
+      "seed": 2,
+      "excluded": [
+        "F5",
+        "F6"
+      ],
+      "point": 0.7786,
+      "ci95_family": [
+        0.6504,
+        0.9216
+      ],
+      "n_families": 6,
+      "n_pairs": 46
+    },
+    {
+      "mapper": "kd-only",
+      "seed": 0,
+      "excluded": [],
+      "point": 0.746,
+      "ci95_family": [
+        0.461,
+        0.9582
+      ],
+      "n_families": 8,
+      "n_pairs": 60
+    },
+    {
+      "mapper": "kd-only",
+      "seed": 0,
+      "excluded": [
+        "F5"
+      ],
+      "point": 0.6952,
+      "ci95_family": [
+        0.4203,
+        0.938
+      ],
+      "n_families": 7,
+      "n_pairs": 53
+    },
+    {
+      "mapper": "kd-only",
+      "seed": 0,
+      "excluded": [
+        "F5",
+        "F6"
+      ],
+      "point": 0.7044,
+      "ci95_family": [
+        0.4357,
+        0.9493
+      ],
+      "n_families": 6,
+      "n_pairs": 46
+    },
+    {
+      "mapper": "kd-only",
+      "seed": 1,
+      "excluded": [],
+      "point": 0.7855,
+      "ci95_family": [
+        0.6223,
+        0.9295
+      ],
+      "n_families": 8,
+      "n_pairs": 60
+    },
+    {
+      "mapper": "kd-only",
+      "seed": 1,
+      "excluded": [
+        "F5"
+      ],
+      "point": 0.7449,
+      "ci95_family": [
+        0.6026,
+        0.9013
+      ],
+      "n_families": 7,
+      "n_pairs": 53
+    },
+    {
+      "mapper": "kd-only",
+      "seed": 1,
+      "excluded": [
+        "F5",
+        "F6"
+      ],
+      "point": 0.7271,
+      "ci95_family": [
+        0.5938,
+        0.8646
+      ],
+      "n_families": 6,
+      "n_pairs": 46
+    },
+    {
+      "mapper": "kd-only",
+      "seed": 2,
+      "excluded": [],
+      "point": 0.6786,
+      "ci95_family": [
+        0.5305,
+        0.8221
+      ],
+      "n_families": 8,
+      "n_pairs": 60
+    },
+    {
+      "mapper": "kd-only",
+      "seed": 2,
+      "excluded": [
+        "F5"
+      ],
+      "point": 0.6209,
+      "ci95_family": [
+        0.4872,
+        0.7143
+      ],
+      "n_families": 7,
+      "n_pairs": 53
+    },
+    {
+      "mapper": "kd-only",
+      "seed": 2,
+      "excluded": [
+        "F5",
+        "F6"
+      ],
+      "point": 0.6295,
+      "ci95_family": [
+        0.4818,
+        0.7329
+      ],
+      "n_families": 6,
+      "n_pairs": 46
+    }
+  ]
+}

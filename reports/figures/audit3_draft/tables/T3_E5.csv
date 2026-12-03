@@ -1,0 +1,16 @@
+cell,seed,run_id,Joint_dual_a,Joint_dual_b,Self_dual_a,Self_dual_b,L_a,L_b,n_eval,sample_insufficient,note
+V0_legacyall,0,audit3_E5_legacyall_s0,0.6667,0.6226,0.6833,0.6415,-0.0167,-0.0189,48,,
+V0_legacyall,1,audit3_E5_legacyall_s1,0.6500,0.6038,0.6000,0.5472,0.0500,0.0566,49,,
+V0_legacyall,2,audit3_E5_legacyall_s2,0.6167,0.5660,0.6500,0.6038,-0.0333,-0.0377,48,,
+V1_dropq,0,audit3_E5_dropq_s0,0.7000,0.6604,0.6833,0.6415,0.0167,0.0189,48,,
+V1_dropq,1,audit3_E5_dropq_s1,0.5833,0.5283,0.6000,0.5472,-0.0167,-0.0189,49,,
+V1_dropq,2,audit3_E5_dropq_s2,0.6500,0.6038,0.6500,0.6038,0.0000,0.0000,48,,cv_lam=1.0;drop_overlap=query;drop_n=93;zero_re_prefill=true;sample_insufficient
+V2_dropd,0,audit3_E5_dropd_s0,0.6667,0.6226,0.6833,0.6415,-0.0167,-0.0189,48,,
+V2_dropd,1,audit3_E5_dropd_s1,0.6333,0.5849,0.6000,0.5472,0.0333,0.0377,49,,
+V2_dropd,2,audit3_E5_dropd_s2,0.6167,0.5660,0.6500,0.6038,-0.0333,-0.0377,48,,
+V3_drop_entity,0,NULL,NA,NA,NA,NA,NA,NA,NA,YES (V3/V4 无产物),训练对=0，无法拟合
+V3_drop_entity,1,NULL,NA,NA,NA,NA,NA,NA,NA,YES (V3/V4 无产物),训练对=0，无法拟合
+V3_drop_entity,2,NULL,NA,NA,NA,NA,NA,NA,NA,YES (V3/V4 无产物),训练对=0，无法拟合
+V4_drop_all,0,NULL,NA,NA,NA,NA,NA,NA,NA,YES (V3/V4 无产物),训练对=0，无法拟合
+V4_drop_all,1,NULL,NA,NA,NA,NA,NA,NA,NA,YES (V3/V4 无产物),训练对=0，无法拟合
+V4_drop_all,2,NULL,NA,NA,NA,NA,NA,NA,NA,YES (V3/V4 无产物),训练对=0，无法拟合

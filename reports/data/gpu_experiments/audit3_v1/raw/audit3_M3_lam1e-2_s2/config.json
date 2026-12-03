@@ -1,0 +1,350 @@
+{
+  "run_id": "audit3_M3_lam1e-2_s2",
+  "protocol_version": "4.0-draft",
+  "git_hash": "d6b1a09",
+  "created_at": "2026-12-03T02:45:38+00:00",
+  "seed": 2,
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "kernel": "sdpa",
+  "zero_re_prefill": true,
+  "experiment_config": {
+    "protocol_version": "4.0-draft",
+    "criteria_source": "configs/prereg/gpu_followup_v4.0.yaml (frozen; read-only)",
+    "stage": "audit3_ablate_mapper",
+    "backend": "gpu",
+    "teacher": "/root/.cache/modelscope/models/Qwen--Qwen3-1.7B/snapshots/master",
+    "student": "/root/.cache/modelscope/models/Qwen--Qwen3-0.6B/snapshots/master",
+    "train": "data/audit_2x2/fixed/train_seed2.jsonl",
+    "val": "data/audit_2x2/fixed/val_seed2.jsonl",
+    "train_sha256": "53258777ab214fb9226b85389673672c9c4b1b17c8cb9d07cf1a97beddcf3e6e",
+    "val_sha256": "5633a8bf052f33c44ec694704baef64c96898a1548fc313abc2fb537a5e5b475",
+    "dtype": "bfloat16",
+    "kernel": "sdpa",
+    "zero_re_prefill": true,
+    "control": "none",
+    "mapper": "affine_per_head",
+    "lam_requested": "1e-2",
+    "seed": 2,
+    "n_train_requested": null,
+    "drop_overlap": {
+      "mode": "none",
+      "n_train_in": 120,
+      "n_drop_query": 0,
+      "n_drop_doc": 0,
+      "n_drop_entity": 0,
+      "n_drop_union": 0,
+      "n_train_out": 120
+    },
+    "head_perm_seed": 0,
+    "smoke": false,
+    "lam_effective": 0.01,
+    "lam_cv": {
+      "selected_lam": 1.0,
+      "cv_scores": [
+        {
+          "lam": 1e-05,
+          "cv_sse": 836349107.3469696
+        },
+        {
+          "lam": 0.0001,
+          "cv_sse": 836110072.0016785
+        },
+        {
+          "lam": 0.001,
+          "cv_sse": 835329321.0529633
+        },
+        {
+          "lam": 0.01,
+          "cv_sse": 836488984.1816635
+        },
+        {
+          "lam": 0.1,
+          "cv_sse": 825341897.9928894
+        },
+        {
+          "lam": 1.0,
+          "cv_sse": 786897548.0757446
+        }
+      ],
+      "n_folds": 5,
+      "n_families": 16,
+      "grouping": "template_family",
+      "selection_metric": "heldout_reconstruction_sse",
+      "n_docs": 240
+    },
+    "n_train_pairs": 120,
+    "n_train_before_subsample": 120,
+    "n_train_full": 120,
+    "n_val": 60,
+    "drop_overlap_mode": "none",
+    "sample_insufficient": false,
+    "head_perm": null,
+    "layer_perm": null,
+    "target_mode": null,
+    "params": 7397376,
+    "fit_seconds": 3.0444178581237793,
+    "fit_info": {
+      "lam_cv": {
+        "selected_lam": 1.0,
+        "cv_scores": [
+          {
+            "lam": 1e-05,
+            "cv_sse": 836349107.3469696
+          },
+          {
+            "lam": 0.0001,
+            "cv_sse": 836110072.0016785
+          },
+          {
+            "lam": 0.001,
+            "cv_sse": 835329321.0529633
+          },
+          {
+            "lam": 0.01,
+            "cv_sse": 836488984.1816635
+          },
+          {
+            "lam": 0.1,
+            "cv_sse": 825341897.9928894
+          },
+          {
+            "lam": 1.0,
+            "cv_sse": 786897548.0757446
+          }
+        ],
+        "n_folds": 5,
+        "n_families": 16,
+        "grouping": "template_family",
+        "selection_metric": "heldout_reconstruction_sse",
+        "n_docs": 240
+      },
+      "lam": 0.01,
+      "params": 7397376,
+      "fit_seconds": 3.0444178581237793,
+      "lam_effective": 0.01,
+      "n_docs": 240,
+      "n_train_pairs": 120
+    },
+    "reconstruction_r2": {
+      "per_layer": {
+        "0": {
+          "K": 0.9971031757383089,
+          "K_min": 0.9765395277942437,
+          "V": 0.9974308226295552,
+          "V_min": 0.97670182786361
+        },
+        "1": {
+          "K": 0.9020640746015737,
+          "K_min": 0.7787062572472734,
+          "V": 0.8946402132759272,
+          "V_min": 0.7775634574446739
+        },
+        "2": {
+          "K": 0.8779471707227181,
+          "K_min": 0.6654180337765265,
+          "V": 0.866519900810815,
+          "V_min": 0.6876165076002958
+        },
+        "3": {
+          "K": 0.8325847520203735,
+          "K_min": 0.19964617266842766,
+          "V": 0.8098368012170052,
+          "V_min": 0.6475631385088818
+        },
+        "4": {
+          "K": 0.827905947066593,
+          "K_min": 0.182431597145169,
+          "V": 0.8013076157992379,
+          "V_min": 0.6354134495105205
+        },
+        "5": {
+          "K": 0.8372109726186989,
+          "K_min": 0.49551877948019385,
+          "V": 0.8212972934680022,
+          "V_min": 0.6426281291076752
+        },
+        "6": {
+          "K": 0.8340105252156494,
+          "K_min": 0.21842205857199992,
+          "V": 0.7702851741805155,
+          "V_min": 0.6227306189354396
+        },
+        "7": {
+          "K": 0.7992317628974444,
+          "K_min": 0.1379415115404269,
+          "V": 0.7281307187798127,
+          "V_min": 0.5663560266385084
+        },
+        "8": {
+          "K": 0.7582941511017334,
+          "K_min": 0.17629865959723034,
+          "V": 0.710274791219028,
+          "V_min": 0.5135909696639243
+        },
+        "9": {
+          "K": 0.7703875940889195,
+          "K_min": 0.1687228315528383,
+          "V": 0.6856846277664832,
+          "V_min": 0.4937614897015161
+        },
+        "10": {
+          "K": 0.7663724565481758,
+          "K_min": 0.2093665152562052,
+          "V": 0.6933131498947994,
+          "V_min": 0.4857352992578611
+        },
+        "11": {
+          "K": 0.7866221189727057,
+          "K_min": 0.22323166267348693,
+          "V": 0.7271514790179194,
+          "V_min": 0.5303210040721729
+        },
+        "12": {
+          "K": 0.7504929636105951,
+          "K_min": 0.19249074087903206,
+          "V": 0.6482006104134814,
+          "V_min": 0.4939057572575398
+        },
+        "13": {
+          "K": 0.7729430752460049,
+          "K_min": 0.1966423453049817,
+          "V": 0.648395547083203,
+          "V_min": 0.531560762713439
+        },
+        "14": {
+          "K": 0.7507923214878856,
+          "K_min": 0.2841000823393919,
+          "V": 0.641636901907549,
+          "V_min": 0.5043970579109283
+        },
+        "15": {
+          "K": 0.8063600783548244,
+          "K_min": 0.2122386862058433,
+          "V": 0.7257102015739666,
+          "V_min": 0.5388487381300975
+        },
+        "16": {
+          "K": 0.8325449190586294,
+          "K_min": 0.2064282403940746,
+          "V": 0.7718339540714882,
+          "V_min": 0.5796661699920781
+        },
+        "17": {
+          "K": 0.8324747561484815,
+          "K_min": 0.2882079851856634,
+          "V": 0.7693320840902663,
+          "V_min": 0.5253768136924135
+        },
+        "18": {
+          "K": 0.859624345775635,
+          "K_min": 0.21253419549713393,
+          "V": 0.8188553761050081,
+          "V_min": 0.5675057255102292
+        },
+        "19": {
+          "K": 0.867489086719915,
+          "K_min": 0.26385859721169636,
+          "V": 0.8324300929540327,
+          "V_min": 0.6161035462075088
+        },
+        "20": {
+          "K": 0.8590253092734935,
+          "K_min": 0.25555604405743093,
+          "V": 0.8501937014009708,
+          "V_min": 0.5979659303919854
+        },
+        "21": {
+          "K": 0.8483497794148941,
+          "K_min": 0.16141584458117586,
+          "V": 0.8394309293788396,
+          "V_min": 0.652348106170817
+        },
+        "22": {
+          "K": 0.8531945764145795,
+          "K_min": 0.16511258212166569,
+          "V": 0.8535833036228666,
+          "V_min": 0.6383581691449087
+        },
+        "23": {
+          "K": 0.860695339862413,
+          "K_min": 0.18085604773985153,
+          "V": 0.8423883025309711,
+          "V_min": 0.6135526054541348
+        },
+        "24": {
+          "K": 0.8675453633472756,
+          "K_min": 0.23660203861940732,
+          "V": 0.8658382435289749,
+          "V_min": 0.5901838452621779
+        },
+        "25": {
+          "K": 0.8651764534570365,
+          "K_min": 0.13594796222405614,
+          "V": 0.8629175470894614,
+          "V_min": 0.5789132682965406
+        },
+        "26": {
+          "K": 0.8534437539993587,
+          "K_min": 0.278506104858413,
+          "V": 0.8497457608020497,
+          "V_min": 0.6952317308625788
+        },
+        "27": {
+          "K": 0.781181665532763,
+          "K_min": 0.2943480363401708,
+          "V": 0.7108484181982213,
+          "V_min": 0.5489451708170283
+        }
+      },
+      "median_r2": 0.8301680200103129,
+      "min_r2": 0.641636901907549,
+      "n_channels_counted": 56,
+      "median_r2_per_output_dim": 0.8142469419113854,
+      "min_r2_per_output_dim": 0.13594796222405614
+    },
+    "teacher_sha256": "1a645cd8e67b7392dfd3c97075c574f15e78c956f41f8c79052023d6f48199f0",
+    "student_sha256": "4bb6e0274e470c8857724b3966cf1fd592ad04c5e636ba963b4228d0e67485a0",
+    "tokenizer_sha256": {
+      "teacher": "1a645cd8e67b7392dfd3c97075c574f15e78c956f41f8c79052023d6f48199f0",
+      "student": "4bb6e0274e470c8857724b3966cf1fd592ad04c5e636ba963b4228d0e67485a0"
+    },
+    "data_manifest_sha256": {
+      "train": "53258777ab214fb9226b85389673672c9c4b1b17c8cb9d07cf1a97beddcf3e6e",
+      "val": "5633a8bf052f33c44ec694704baef64c96898a1548fc313abc2fb537a5e5b475"
+    },
+    "n_layers": 28,
+    "n_kv_heads": 8,
+    "head_dim": 128,
+    "layer_map": {
+      "kind": "identity",
+      "n_student_layers": 28,
+      "n_teacher_layers": 28,
+      "offset": 0,
+      "permutation": null
+    },
+    "scoring": "first_token",
+    "tau": 1.0,
+    "self_threshold": 0.1,
+    "n_resamples": 10000,
+    "smoke_n_val": 6,
+    "non_authoritative": false,
+    "score_state": null,
+    "dump_caches": null,
+    "fit_from_cache": null,
+    "sample_order_audit": "sequential; no shuffling of val; self prefill + injected prefill separate; candidate order as in data (v2.1 swap_candidates retained)",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.25.0",
+    "cuda_available": true,
+    "cuda_version": "13.2",
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "cuda_driver": "580.142",
+    "git_commit": "d6b1a0934980ba2d6126fb88dde8b832a5f42846"
+  },
+  "metadata": {
+    "stage": "audit3_ablate_mapper",
+    "backend": "gpu",
+    "non_authoritative": false,
+    "protocol_version": "4.0-draft"
+  }
+}

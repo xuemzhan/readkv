@@ -1,0 +1,165 @@
+% ============================================================================
+% DRAFT — 待 PI 决定是否并入 canonical 稿（papers/readkv_v2_arxiv/）
+% 状态：lab-lead 草稿，未经科学家、审稿人与 PI 审核；不得作为投稿文本直接使用。
+% 数字来源：reports/figures/audit3_draft/tables/T1–T4（子代理生成，dual 已按两种口径并列）
+%          与 reports/audit3_reanalysis.json（族簇 CI 与逐格点估计）。
+% 口径：dual 主口径为 口径 a（F5 负控计入全体指标，PI 2026-12-03 确认）；
+%       口径 b（排除 F5）仅作敏感性披露。G6 六项未决不一致按 PI 裁定全部保留为披露项，不择一。
+% 依赖：需要 main 稿的导言区（booktabs、amsmath）。本片段不可单独编译。
+% ============================================================================
+
+\section{Detailed audit3 wave: design, results, and disclosures}
+\label{sec:audit3detail}
+
+\paragraph{Scope and status.}
+The audit3 GPU runs are exploratory. The control comparisons and mapper results
+below use development data and are reported separately by seed. E4, a planned
+evaluation on a sealed benchmark, is pending external registration approval.
+The E4 evaluation has yet to run.
+
+\subsection{Design of the wave}
+
+The runs reported here span E1, E2, E3 and E5. E1 uses Qwen3-0.6B for both teacher and student. The other runs use Qwen3-1.7B as teacher and Qwen3-0.6B as student. Scoring uses bf16 and strict zero re-prefill.
+
+\begin{itemize}
+  \item \textbf{E1 (controls).} C1 is a positive control (teacher and student share the 0.6B machinery; no permutation). C2 applies a fixed derangement of the eight KV heads to the teacher cache (three permutations, $\pi_0$, $\pi_1$, $\pi_2$), using the per-head affine mapper. C3 applies the same permutations with the full-width linear mapper, to test whether the permutation is recoverable.
+  \item \textbf{E2 (mapper family).} M0 is the per-head affine mapper with $\lambda=10^{-3}$. M1 is the full-width linear mapper ($\lambda$ chosen by family-grouped cross-validation). M2 is the per-head ridge without intercept. M3 sweeps $\lambda$. M4 varies the calibration size ($n\in\{30,60,120\}$). M5 uses a shuffled target. M6 applies a fixed layer permutation.
+  \item \textbf{E3 (kd-only interpretation).} K1 is the kd-only mapper evaluated on a wrong-document control.
+  \item \textbf{E5 (leakage).} V0 is the legacy split. V1 drops query-overlapping training pairs, V2 drops document-overlapping pairs, and V3 and V4 drop entity-overlapping pairs. V3 and V4 produced no training pairs and are reported as null.
+\end{itemize}
+
+Each E1 and E2 run reports 120 scored records and 60 evaluated pairs per seed. Families are the template clusters ($n_{\mathrm{fam}}=8$ in the development split), so every E1 and E2 cell is flagged \texttt{exploratory}.
+
+\subsection{Two conventions for dual correctness}
+
+Dual correctness is the proportion of pairs in which both documents are answered correctly. The F5 negative-control records have $\mathrm{correct}_A=\mathrm{correct}_B=\text{``A/B''}$ and are answered as correct by construction. We therefore report two conventions.
+\begin{description}
+  \item[Convention a (primary, PI-confirmed 2026-12-03).] All records, including F5, enter the mean. This is the convention used in the archived artefacts.
+  \item[Convention b (sensitivity only).] F5 records are excluded.
+\end{description}
+In the audit3 development split, F5 contributes 7 of 60 pairs. For M6 seed 1 this moves the joint dual-correctness from $18/60=0.3000$ (convention a) to $11/53=0.2075$ (convention b). Convention b is a sensitivity analysis.
+
+\subsection{E1: controls}
+
+\begin{table}[t]
+\centering
+\caption{E1 control cells (seed 0 only; joint dual-correctness under both conventions; $n_{\mathrm{pairs}}=60$, 8 families, \texttt{exploratory}).}
+\label{tab:e1}
+\begin{tabular}{lcccc}
+\toprule
+Cell & Self (a) & Joint (a) & Joint (b) & max$|E_{CF}|$ \\
+\midrule
+C1 (positive) & 0.8167 & 0.8333 & 0.8113 & 0.25 \\
+C2 $\pi_0$ & 0.8167 & 0.4500 & 0.3774 & 21.49 \\
+C2 $\pi_1$ & 0.8167 & 0.3500 & 0.2642 & 18.45 \\
+C2 $\pi_2$ & 0.8167 & 0.3167 & 0.2264 & 18.98 \\
+C3 $\pi_0$ & 0.8167 & 0.8333 & 0.8113 & 0.25 \\
+C3 $\pi_1$ & 0.8167 & 0.8333 & 0.8113 & 0.25 \\
+C3 $\pi_2$ & 0.8167 & 0.8333 & 0.8113 & 0.25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under convention a, the three C2 permutations all lie above the 0.30 floor, which is the basis of the intermediate-state reading recorded in the PI ruling D12. Under convention b, $\pi_1$ and $\pi_2$ fall at or below 0.30. The reading of C2 therefore depends on the convention, and this dependence is disclosed rather than resolved. C3 reaches the C1 joint Dual value for all three recorded permutations. The C2 and C3 outcomes characterize the head-permutation controls for the single-model E1 setup.
+
+\subsection{E2: mapper family}
+
+\begin{table}[t]
+\centering
+\caption{E2 joint dual-correctness by seed (convention a; convention b in parentheses). M3 at $\lambda=10^{-3}$ is missing from the unified table and is reported as NA (see G6 item 3). M4 at $n=120$ reuses M0.}
+\label{tab:e2}
+\small
+\begin{tabular}{lccc}
+\toprule
+Cell & seed 0 & seed 1 & seed 2 \\
+\midrule
+M0 (affine, $\lambda=10^{-3}$) & 0.4167 (0.3396) & 0.4167 (0.3396) & 0.4000 (0.3208) \\
+M1 (linear, cv) & 0.4500 (0.3774) & 0.5000 (0.4340) & 0.5333 (0.4717) \\
+M2 (ridge per head, cv) & 0.6667 (0.6226) & 0.6500 (0.6038) & 0.5167 (0.4528) \\
+M3 $\lambda=10^{-5}$ & 0.4000 (0.3208) & 0.2667 (0.1698) & 0.3667 (0.2830) \\
+M3 $\lambda=10^{-4}$ & 0.4000 (0.3208) & 0.3000 (0.2075) & 0.3833 (0.3019) \\
+M3 $\lambda=10^{-3}$ & NA & NA & NA \\
+M3 $\lambda=10^{-2}$ & 0.6000 (0.5472) & 0.4667 (0.3962) & 0.3000 (0.2075) \\
+M3 $\lambda=10^{-1}$ & 0.5333 (0.4717) & 0.5167 (0.4528) & 0.4833 (0.4151) \\
+M3 $\lambda=1$ & 0.5667 (0.5094) & 0.6167 (0.5660) & 0.4667 (0.3962) \\
+M4 $n=30$ & 0.6333 (0.5849) & 0.6000 (0.5472) & 0.4833 (0.4151) \\
+M4 $n=60$ & 0.4833 (0.4151) & 0.4000 (0.3208) & 0.3167 (0.2264) \\
+M5 shuffled target & 0.2167 (0.1132) & 0.2500 (0.1509) & 0.2333 (0.1321) \\
+M6 layer permutation & 0.2167 (0.1132) & 0.3000 (0.2075) & 0.2333 (0.1321) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In M1, the median calibration-set reconstruction $R^2$ across 56 layer--channel
+entries (28 layers, K and V scored separately) is $0.9831$, $0.9818$, and $0.9825$
+for seeds 0--2. Each median comes from \texttt{reconstruction\_r2.median\_r2}
+in the corresponding run's \texttt{metrics.json}. Development-set Joint Dual
+is $0.450$--$0.533$ under convention a and $0.377$--$0.472$ under b. In M2,
+seeds 0 and 1 reach $0.60$ under both conventions, and seed 2 falls below it.
+M6 seed 1 reaches $0.30$ under convention a, the boundary case documented in D13.
+The sensitivity estimate under b is $0.2075$.
+
+\subsection{E3: kd-only interpretation (K1)}
+
+\begin{table}[t]
+\centering
+\caption{K1 wrong-document control for the kd-only mapper (3 seeds). Convention a includes F5; convention b excludes it.}
+\label{tab:k1}
+\begin{tabular}{lccc}
+\toprule
+Quantity & seed 0 & seed 1 & seed 2 \\
+\midrule
+kd wrong-doc dual (a, $n=60$) & 0.1667 & 0.2500 & 0.2000 \\
+kd wrong-doc dual (b, $n=53$) & 0.0566 & 0.1509 & 0.0943 \\
+Self dual (a) & 0.8167 & 0.9000 & 0.8000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The scratch K1 runs report the wrong-document arm and its Self anchor. The unified analysis also contains a summary that combines the two arms. G6 records the discrepancy pending resolution.
+
+\subsection{E5: leakage controls}
+
+\begin{table}[t]
+\centering
+\caption{E5 joint dual-correctness (convention a; convention b in parentheses). V3 and V4 produced zero training pairs and are null. The seed-2 entry for V1 is flagged as below the sample minimum of 30 outputs (27 outputs).}
+\label{tab:e5}
+\small
+\begin{tabular}{lccc}
+\toprule
+Cell & seed 0 & seed 1 & seed 2 \\
+\midrule
+V0 legacy all & 0.6667 (0.6226) & 0.6500 (0.6038) & 0.6167 (0.5660) \\
+V1 drop query & 0.7000 (0.6604) & 0.5833 (0.5283) & 0.6500 (0.6038) \\
+V2 drop document & 0.6667 (0.6226) & 0.6333 (0.5849) & 0.6167 (0.5660) \\
+V3 drop entity & NA & NA & NA \\
+V4 drop all & NA & NA & NA \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+V0 matches the aggregate Joint Dual of archived A00 when both use the same denominator, under either convention. Seed 1 has two pair-level disagreements despite its matching aggregate. V3 and V4 have zero training pairs, so the corresponding overlap effects remain unidentified.
+
+\subsection{Disclosures and open items}
+
+The following six items remain open in the unified analysis. Per the PI ruling of 2026-12-03, each is retained as a disclosure and none is resolved by the authors.
+\begin{enumerate}
+  \item K1 scope: whether Self rows enter the kd arm (0.17 vs 0.49 for seed 0).
+  \item M0 source: the archived A11 values and the audit3 M0 re-run are listed side by side.
+  \item M3 $\lambda=10^{-3}$: missing from the unified table; the M0 value is not substituted.
+  \item K3/K4 and E5 V3/V4: no run artefact is available as input; reported as null or pending.
+  \item E5 family count: \texttt{n\_train\_families\_actual} is null in the unified output.
+  \item E4: external registration approval pending. Evaluation has yet to run.
+\end{enumerate}
+
+\subsection{Environment}
+
+Hardware: NVIDIA GeForce RTX 5090 (32\,GB). Software: transformers 5.25.0, torch 2.15.0+cu132, CUDA 13.2, driver 580.142. The original plan recorded an RTX 4090 with transformers 5.24.0. The two environments are not mixed: M0 was re-run in the audit3 environment and not silently merged with the archived A11 values. The environment is recorded in each run's \texttt{config.json}.
+
+\subsection{Interpretation}
+
+In this development setting, M1 has high in-sample reconstruction $R^2$ alongside
+lower Joint Dual than the M2 estimates for seeds 0 and 1. The E1 comparisons
+characterize the behavior of the specific head-permutation controls. The sealed
+E4 evaluation is the planned test of whether the exploratory mapper ordering
+recurs on a different benchmark.

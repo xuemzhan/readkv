@@ -1,0 +1,12 @@
+{
+  "mapper": "ridge_per_head",
+  "lam": 1.0,
+  "affine": false,
+  "fullwidth": false,
+  "n_heads": 8,
+  "head_dim": 128,
+  "params": 7340032,
+  "fit_seconds": 5.821566104888916,
+  "control": "none",
+  "n_train_pairs": 120
+}

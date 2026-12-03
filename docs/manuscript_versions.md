@@ -11,6 +11,8 @@
 | `papers/readkv_v2_draft/` | HISTORICAL-REFERENCE | 长稿，停留在 v2.8 口径；`notes.md` 曾误记锚点「已补入」，不再作数字来源 | 否 |
 | `papers/readkv_v2_tmlr_anonymous/` | DERIVED-SUPERSEDED | 曾为 TMLR 匿名候选；摘要含已修正前的事实错误表述；权威源已改为 arXiv 稿 | 否 |
 | `papers/readkv_v2_zh/` | DERIVED-NON-AUTHORITATIVE | 中文说明版；**署名仍为单作者，已与 canonical 稿的五作者不一致**（不改派生版）；摘要措辞同步；不作投稿源 | 否 |
+| `papers/readkv_v2_arxiv_cetc/` | SUBMISSION-COPY | 2026-12-03 canonical 稿的逐字副本，**仅署名邮箱改为 `姓名全拼@cetc.com.cn`**（如 `zhangxuemin@cetc.com.cn`；Yu Junpeng 原邮箱已符合规则）；正文、数字、图、文献零改动；19 页 | 是（邮箱版） |
+| `papers/readkv_v2_arxiv_zh/` | DERIVED-TRANSLATION | 据 2026-12-03 修订的中文译写版（非逐句直译）；18 张表数值逐表核对一致、正文数字与英文版对应；6 张中文图由同一作图管线重绘；署名邮箱 `cetc.com.cn`；20 页；不作英文投稿源 | 否（中文稿） |
 | `papers/readkv_v2_zh/白话版.*` | DERIVED-NON-AUTHORITATIVE | 白话版含非冻结数字（21.78/0.82/0.14），仅供说明，不得引用 | 否 |
 
 ## 2. 数字单一来源

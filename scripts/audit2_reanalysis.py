@@ -204,7 +204,7 @@ def phase0(fact):
                 "mean/std per (layer,head) of the mapped cache, axis=1) + rng.standard_normal",
         "seeding": "A-side cache seeded 0, B-side cache seeded 1; a fresh Generator per arm call, "
                    "so the random draw is identical across pairs (same layer/head shapes)",
-        "not_a_permutation": "keys/values are replaced by moment-matched Gaussian noise; no index shuffle",
+        "not_a_permutation": "mapped keys are replaced by moment-matched Gaussian noise; mapped values are retained",
         "verdict": "fully specified in code; not an anomaly in kind",
     }
 

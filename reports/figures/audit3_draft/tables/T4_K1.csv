@@ -1,0 +1,4 @@
+seed,run_id,arms_present,n_total,Self_dual_a,Self_n_a,Joint_dual_a,Joint_n_a,kd_wrong_doc_dual_a,kd_wrong_doc_n_a,kd_wrong_doc_dual_b,kd_wrong_doc_n_b,calA_dual_a,calA_n_a,calA_dual_b,calA_n_b,calB_dual_a,calB_n_a,calB_dual_b,calB_n_b
+0,audit3_K1_s0,kd_wrong_doc|self,120,0.8167,60,NA,0,0.1667,60,0.0566,53,0.4917,120,0.4245,106,0.1667,60,0.0566,53
+1,audit3_K1_s1,kd_wrong_doc|self,120,0.9000,60,NA,0,0.2500,60,0.1509,53,0.5750,120,0.5189,106,0.2500,60,0.1509,53
+2,audit3_K1_s2,kd_wrong_doc|self,120,0.8000,60,NA,0,0.2000,60,0.0943,53,0.5000,120,0.4340,106,0.2000,60,0.0943,53

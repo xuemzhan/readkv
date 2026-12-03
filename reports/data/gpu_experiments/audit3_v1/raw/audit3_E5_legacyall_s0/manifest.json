@@ -1,0 +1,30 @@
+{
+  "run_id": "audit3_E5_legacyall_s0",
+  "files": [
+    {
+      "name": "config.json",
+      "sha256": "1b6165268124e278cf1d65c823d87262a7cad54d3a0c39f4137682b349563a02",
+      "size": 10172
+    },
+    {
+      "name": "mapper_state.json",
+      "sha256": "980af8a47807d93d818384a764bad03cda2fb6a91f75d0c69fcd00ab96cb70ac",
+      "size": 226
+    },
+    {
+      "name": "mapper_state.npz",
+      "sha256": "48b2a7f84febca142d73361319b5f5343ca889bf1aeaa331f11d48d06730a7ec",
+      "size": 59288022
+    },
+    {
+      "name": "metrics.json",
+      "sha256": "4261b52ad853b98ed744926458422bbefc07f967a33d9a08008fcbd6bc67bf4a",
+      "size": 215988
+    },
+    {
+      "name": "scores.jsonl",
+      "sha256": "eefaf55011cc5efccd8b6cb0d0fb1a843ce06b6b007295b06b47d4118d33ccd7",
+      "size": 117470
+    }
+  ]
+}

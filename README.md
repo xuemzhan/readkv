@@ -1,3 +1,5 @@
+> **2026-12-03 audit4 修订**：当前主稿题为 *Corpus-Version Sensitivity in Paired Counterfactual KV Transfer: A Case Study*，定位为单一合成模型对的探索性案例。2×2 对比表明结论依赖语料版本，尚未识别某个缺陷的独立因果贡献。v2.1 test 已于 2026-11-25 的 `v3_E2_heldout_s0s1s2` 评测，300 对、16 族，三个 seed 共用同一测试集。该成绩在附录 A 披露，当前切分已被观察。留一族及等效界限核查命令为 `python -m scripts.audit4_sensitivity`。主稿见 `papers/readkv_v2_arxiv/`，状态更新见 `docs/reproducibility.md` 顶部。下文涉及旧投稿标题与旧完成状态的内容保留为历史记录。
+
 # readkv
 
 跨模型 KV 迁移的**可复现实验平台**（现状：**负面 / 边界实证研究**）。

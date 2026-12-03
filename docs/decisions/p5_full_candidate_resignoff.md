@@ -1,3 +1,5 @@
+> **2026-12-03 状态更新（audit4）**：下文“test 未评测”的表述描述 2026-11-23/24 的历史证据边界。后续运行 `v3_E2_heldout_s0s1s2`（config 时间 2026-11-25 18:50:34 UTC）已在 `data/tasks/cf_pairs.jsonl` v2.1 的 `test` 上产生 1,800 行分数（300 对 × 2 mapper × 3 seed，16 族）。全文件哈希 `f910f1f1196a21041765834654af8233d216ef4bf4f28f4c60abbd0641aa894a`。运行配置中的 `sealed_test_read=false` 与实际 `eval_splits=[test]` 并存，应以被评分切分为准。当前论文附录 A 将其披露为已观察的探索性测试，无法再称为完全未使用的封存测试。新 E4 使用另一套 stimuli。本注补充历史状态，不构成新的 PI 签署。证据见 `papers/readkv_v2_arxiv/supplement/v3_gpu/runs/v3_E2_heldout_s0s1s2/`。
+
 > **STATUS: ACTIVE (latest sign-off)** as of 2026-11-24, supplemented by PI directive `2026-11-27` (`docs/decisions/pi_directive_2026-11-27.md`: v3.0 results marked preliminary, arXiv package made canonical, SQuAD anchor added). Compilation by the real PI remains the outstanding mechanical condition. See `docs/decisions/DECISION_LOG.md`.
 
 # P5 完整候选评分后重新签 off（V2.0 · TMLR · 终局条件性放行）

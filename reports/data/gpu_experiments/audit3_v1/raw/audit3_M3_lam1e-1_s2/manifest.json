@@ -1,0 +1,30 @@
+{
+  "run_id": "audit3_M3_lam1e-1_s2",
+  "files": [
+    {
+      "name": "config.json",
+      "sha256": "1924994f9533847e39f41b74bfacbd4d72b7108b4a372182492dffe1ab29d6ba",
+      "size": 10139
+    },
+    {
+      "name": "mapper_state.json",
+      "sha256": "cbe51c8c2a5578eb7f63e01e7d50f9aecdb62b9b0e0497b7e441f252ac9f0b83",
+      "size": 225
+    },
+    {
+      "name": "mapper_state.npz",
+      "sha256": "62b3f6c0785387688468d480c851e22efcf18c435c11530c49bf4c4a5f4221fe",
+      "size": 59288022
+    },
+    {
+      "name": "metrics.json",
+      "sha256": "45a4e8a21174b3dc9700d7491797d596914511b796f96df4d7be03421549e2a8",
+      "size": 216047
+    },
+    {
+      "name": "scores.jsonl",
+      "sha256": "a1d0df56269c01390eab4377bd65ccdb5abad9849506bf3d0fed7bca48f36dea",
+      "size": 118001
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "main.pdf": {
+    "sha256": "f9d73cd552922d849e9e7d3e60116f9a5d80c3016353b786bbe0be81d5c2453f",
+    "bytes": 751455
+  },
+  "arxiv_source.zip": {
+    "sha256": "05f8ac7250f4f0ab2bedc7da6537b9c47ebbdd6d34199b7292512d2607c59f19",
+    "bytes": 275557
+  },
+  "cpu_replay.zip": {
+    "sha256": "bf9d7d8e7c913a7e3f4be0b62239e80bfce947af03a103ace85c6b5e93d075e2",
+    "bytes": 79312344
+  }
+}

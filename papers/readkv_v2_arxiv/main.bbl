@@ -1,4 +1,4 @@
-\begin{thebibliography}{19}
+\begin{thebibliography}{18}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -6,7 +6,7 @@
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
 \bibitem[Ai et~al.(2026)Ai, He, and Guo]{acc_evidence}
-X.~Ai, H.~He, and W.~Guo.
+Mengting Ai, Jingrui He, and Yue Guo.
 \newblock {Does accuracy equal evidence? Reasoning faithfulness under KV cache
   compression}.
 \newblock In \emph{Findings of the 2026 Conference on Empirical Methods in
@@ -62,8 +62,8 @@ M.~Gardner, Y.~Artzi, V.~Basmov, J.~Berant, B.~Bogin, S.~Chen, P.~Dasigi,
 
 \bibitem[Heo et~al.(2026)Heo, Shafipour, Zhao, Golub, Kamani, Borkar, Chandran,
   Zardoshti, and Rouhani]{heo2026}
-T.~Heo, R.~Shafipour, R.~Zhao, M.~Golub, M.~M. Kamani, R.~Borkar, M.~T.
-  Chandran, P.~Zardoshti, and B.~D. Rouhani.
+T.~Heo, R.~Shafipour, R.~Zhao, M.~Golub, M.~M. Kamani, Ritika Borkar,
+  Makesh~Tarun Chandran, Pantea Zardoshti, and Bita~Darvish Rouhani.
 \newblock {Cross-model KV cache transfer in LLM families: A closed-form linear
   mapping for prefill reuse}, 2026.
 \newblock arXiv preprint arXiv:2608.03893 [cs.LG]; submitted 4 Aug 2026.
@@ -112,6 +112,13 @@ H.~Qiu, Y.~Tang, Z.~Song, R.~Han, Z.~Qiao, and M.~Zhang.
   context handoff}, 2026.
 \newblock arXiv preprint arXiv:2610.15509; doi:10.48550/arXiv.2610.15509.
 
+\bibitem[Rajpurkar et~al.(2018)Rajpurkar, Jia, and Liang]{squad18}
+Pranav Rajpurkar, Robin Jia, and Percy Liang.
+\newblock {Know What You Don't Know: Unanswerable Questions for SQuAD}.
+\newblock In \emph{Proceedings of the 56th Annual Meeting of the Association
+  for Computational Linguistics (ACL)}, 2018.
+\newblock \doi{10.18653/v1/P18-2124}.
+
 \bibitem[Sarkar et~al.(2026)Sarkar, Mitra, Huang, Kundu, and
   Beerel]{sarkar2026}
 S.~Sarkar, S.~Mitra, S.~Huang, S.~Kundu, and P.~A. Beerel.
@@ -124,19 +131,5 @@ Z.~Tao, F.~Jin, and J.~Zhao.
 \newblock {Can KV cache be reused across model updates? A DeepSeek-V4-Flash
   case study}, 2026.
 \newblock arXiv preprint arXiv:2611.14051.
-
-\bibitem[Zhang et~al.(2026{\natexlab{a}})Zhang, Hu, Yi, Zhong, and
-  Yu]{zhang2026cache}
-X.~Zhang, L.~Hu, K.~Yi, L.~Zhong, and J.~Yu.
-\newblock {Cache translation across model scale: An audit with identity
-  controls and teacher-content probes}.
-\newblock Manuscript, 2026{\natexlab{a}}.
-
-\bibitem[Zhang et~al.(2026{\natexlab{b}})Zhang, Zhong, Hu, Yu, and
-  Yi]{zhang2026beyond}
-X.~Zhang, L.~Zhong, L.~Hu, J.~Yu, and K.~Yi.
-\newblock {Beyond representation fidelity: Functional compatibility for
-  cross-model KV transfer}.
-\newblock Manuscript, 2026{\natexlab{b}}.
 
 \end{thebibliography}

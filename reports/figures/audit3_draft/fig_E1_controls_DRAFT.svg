@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" font-family="Arial, sans-serif">
+  <rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="bold">DRAFT — 待 G6 与 dual 分母核查（E1 控制组，joint dual，seed 0）</text>
+  <text x="360" y="44" text-anchor="middle" font-size="12" fill="#555">exploratory（8 族 &lt; 24）；n_pairs=60；数字来自 reports/audit3_reanalysis.json</text>
+  <line x1="50" y1="360" x2="690" y2="360" stroke="#333"/>
+  <line x1="50" y1="60" x2="50" y2="360" stroke="#333"/>
+  <g font-size="11" fill="#333" text-anchor="end">
+    <text x="44" y="364">0.0</text>
+    <text x="44" y="309">0.2</text>
+    <text x="44" y="254">0.4</text>
+    <text x="44" y="199">0.6</text>
+    <text x="44" y="144">0.8</text>
+    <text x="44" y="89">1.0</text>
+  </g>
+  <line x1="50" y1="115" x2="690" y2="115" stroke="#c0392b" stroke-dasharray="6,4"/>
+  <text x="686" y="108" text-anchor="end" font-size="11" fill="#c0392b">self 锚点 0.817</text>
+  <rect x="70" y="110" width="60" height="250" fill="#5b7fa6"/>
+  <text x="100" y="104" text-anchor="middle" font-size="11">0.833</text>
+  <rect x="160" y="225" width="60" height="135" fill="#5b7fa6"/>
+  <text x="190" y="219" text-anchor="middle" font-size="11">0.450</text>
+  <rect x="250" y="255" width="60" height="105" fill="#5b7fa6"/>
+  <text x="280" y="249" text-anchor="middle" font-size="11">0.350</text>
+  <rect x="340" y="265" width="60" height="95" fill="#5b7fa6"/>
+  <text x="370" y="259" text-anchor="middle" font-size="11">0.317</text>
+  <rect x="430" y="110" width="60" height="250" fill="#8fb08a"/>
+  <text x="460" y="104" text-anchor="middle" font-size="11">0.833</text>
+  <rect x="520" y="110" width="60" height="250" fill="#8fb08a"/>
+  <text x="550" y="104" text-anchor="middle" font-size="11">0.833</text>
+  <rect x="610" y="110" width="60" height="250" fill="#8fb08a"/>
+  <text x="640" y="104" text-anchor="middle" font-size="11">0.833</text>
+  <g font-size="11" fill="#333" text-anchor="middle">
+    <text x="100" y="378">C1 (none)</text>
+    <text x="190" y="378">C2 p0</text>
+    <text x="280" y="378">C2 p1</text>
+    <text x="370" y="378">C2 p2</text>
+    <text x="460" y="378">C3 p0</text>
+    <text x="550" y="378">C3 p1</text>
+    <text x="640" y="378">C3 p2</text>
+  </g>
+  <text x="370" y="400" text-anchor="middle" font-size="11" fill="#333">蓝：affine_per_head（C1/C2）　绿：linear_fw（C3）　头置换 C2 为 per-head 失败对照；C3 恢复</text>
+</svg>

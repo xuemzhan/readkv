@@ -75,7 +75,7 @@ def build(d: dict) -> str:
     for seed in range(3):
         s = perm[str(seed)]
         order = (("Self", "self"), ("Joint (affine)", "joint"), ("kd-only", "kd"),
-                 ("Mismatched", "mismatch"), ("Zero-cache", "zero"), ("Random", "random"))
+                 ("Mismatched", "mismatch"), ("Random K", "random"))
         for label, key in order:
             e = s[key]
             pd = s.get(f"{key}_per_doc") or {"d_A": None, "d_B": None}
